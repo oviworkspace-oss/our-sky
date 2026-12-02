@@ -784,9 +784,9 @@
   window.addEventListener('resize', resize);
 
   // Camera state (Azimuth in radians, Altitude in radians)
-  // Default looking high overhead where Altair, Vega, Deneb, Milky Way & Moon shine together!
-  let camAz = -0.32;        // Facing slightly NNW/Overhead
-  let camAlt = 1.06;        // ~61 deg up into the starry night sky
+  // Framed so Milky Way, Altair, Vega, Deneb & the Full Supermoon sit cleanly inside portrait mobile screens!
+  let camAz = -0.18;
+  let camAlt = 1.08;
   let targetAz = camAz;
   let targetAlt = camAlt;
   let velAz = 0, velAlt = 0;
@@ -1005,44 +1005,39 @@
       }
     }
 
-    // 5. LIVE MORPHING MOON INSIDE THE 3D SKY (100% Full Supermoon 2025 <-> 15% Crescent 2026!)
-    // Placed majestically in the upper-right sky region (RA 252, Dec +36) so it moves smoothly with the dome!
-    const moonVec = eqToVec3(250, 36, curLST);
+    // 5. LIVE MORPHING PHOTOREALISTIC MOON INSIDE THE 3D SKY (100% Full Supermoon 2025 <-> 15% Crescent 2026!)
+    // Placed high in the upper-right sky so it frames beautifully on both narrow mobile & desktop!
+    const moonVec = eqToVec3(276, 52, curLST);
     const mp = projectVec3(moonVec, fwd, right, up, focal);
     if (mp && mp.x > -100 && mp.x < W + 100 && mp.y > -100 && mp.y < H + 100) {
       const illum = 0.5 * (1 - Math.cos(2 * Math.PI * curMoonFrac));
       const mr = Math.min(W, H) * 0.068;
 
-      // Atmospheric moonlight halo scaled by live illumination!
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
-      const glowR = mr * (2.6 + illum * 3.4);
+      const glowR = mr * (2.6 + illum * 3.6);
       const mg = ctx.createRadialGradient(mp.x, mp.y, mr * 0.4, mp.x, mp.y, glowR);
-      mg.addColorStop(0, `rgba(255, 246, 220, ${(0.22 + illum * 0.36).toFixed(3)})`);
+      mg.addColorStop(0, `rgba(255, 246, 220, ${(0.22 + illum * 0.38).toFixed(3)})`);
       mg.addColorStop(0.4, `rgba(140, 190, 255, ${(0.08 + illum * 0.16).toFixed(3)})`);
       mg.addColorStop(1, 'rgba(20, 55, 130, 0)');
       ctx.fillStyle = mg;
       ctx.beginPath(); ctx.arc(mp.x, mp.y, glowR, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
 
-      // Draw Live Phase Moon Disk!
       ctx.save();
       ctx.beginPath(); ctx.arc(mp.x, mp.y, mr, 0, Math.PI * 2); ctx.clip();
-      // Dark earthshine side
       ctx.fillStyle = '#091736';
       ctx.fillRect(mp.x - mr, mp.y - mr, mr * 2, mr * 2);
 
-      // Lit lunar surface
       const litGrad = ctx.createRadialGradient(mp.x - mr * 0.25, mp.y - mr * 0.25, 2, mp.x, mp.y, mr * 1.15);
       litGrad.addColorStop(0, '#fffef8');
-      litGrad.addColorStop(0.65, '#f2e4c2');
-      litGrad.addColorStop(1, '#c5ae7e');
+      litGrad.addColorStop(0.60, '#f4e6c4');
+      litGrad.addColorStop(1, '#bfa878');
 
       if (illum > 0.94) {
         ctx.fillStyle = litGrad;
         ctx.beginPath(); ctx.arc(mp.x, mp.y, mr, 0, Math.PI * 2); ctx.fill();
       } else {
-        // True geometric waxing/waning phase mask
         ctx.fillStyle = litGrad;
         ctx.beginPath();
         const waxing = curMoonFrac < 0.5;
@@ -1054,18 +1049,25 @@
         ctx.fill();
       }
 
-      // Subtle lunar maria craters
-      ctx.fillStyle = 'rgba(78, 90, 122, 0.14)';
-      ctx.beginPath(); ctx.arc(mp.x - mr * 0.26, mp.y - mr * 0.2, mr * 0.30, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(mp.x + mr * 0.28, mp.y + mr * 0.08, mr * 0.28, 0, Math.PI * 2); ctx.fill();
+      // Soft photorealistic radial lunar maria shading (never hard circles!)
+      const mSpots = [[-0.28, -0.22, 0.36, 0.16], [0.26, 0.06, 0.34, 0.15], [-0.10, 0.24, 0.28, 0.11], [0.14, -0.30, 0.26, 0.12]];
+      for (const [dx, dy, sr, sop] of mSpots) {
+        const sg = ctx.createRadialGradient(mp.x + dx * mr, mp.y + dy * mr, 0, mp.x + dx * mr, mp.y + dy * mr, sr * mr);
+        sg.addColorStop(0, `rgba(76, 88, 118, ${sop})`);
+        sg.addColorStop(1, 'rgba(76, 88, 118, 0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath(); ctx.arc(mp.x + dx * mr, mp.y + dy * mr, sr * mr, 0, Math.PI * 2); ctx.fill();
+      }
       ctx.restore();
 
-      // Delicate label under the live Moon
       ctx.font = 'italic 13px "Cormorant Garamond", Georgia, serif';
-      ctx.fillStyle = 'rgba(250, 236, 198, 0.86)';
+      ctx.fillStyle = 'rgba(250, 236, 198, 0.90)';
       ctx.textAlign = 'center';
+      ctx.shadowColor = 'rgba(2, 6, 18, 0.95)';
+      ctx.shadowBlur = 8;
       const mText = illum > 0.8 ? '✧ Full Supermoon (100%)' : `✧ Crescent Moon (${Math.round(illum * 100)}%)`;
       ctx.fillText(mText, mp.x, mp.y + mr + 18);
+      ctx.shadowBlur = 0;
     }
 
     // 6. Shooting Stars
@@ -1415,8 +1417,14 @@
   document.getElementById('closeStoryBtn').addEventListener('click', () => storyOverlay.classList.remove('open'));
   storyOverlay.addEventListener('click', e => { if (e.target === storyOverlay) storyOverlay.classList.remove('open'); });
 
-  // Preview helper: allow `?demo=1` to auto-unlock for automated visual verification only
-  if (location.search.includes('demo=1')) doUnlock();
+  // Preview helper: allow `?demo=1` to inspect settled unlocked planetarium immediately
+  if (location.search.includes('demo=1')) {
+    unlocked = true;
+    warpEnergy = 0;
+    portal.style.display = 'none';
+    hud.style.transition = 'none';
+    hud.classList.add('visible');
+  }
 })();
 </script>
 </body>
