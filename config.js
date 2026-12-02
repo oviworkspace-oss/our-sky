@@ -1,125 +1,122 @@
 // ============================================================================
 // OUR LIVING SKY — EASY CUSTOMIZATION FILE (Prattasha & Ovi)
-// Every anniversary, just add a new year to `milestones` and new stars to `memories`!
-// Put your photos inside the `photos/` folder (e.g. photos/1.jpg, photos/2.jpg).
+// Add new years to `milestones` every 5 December, and drop photos into `photos/`!
 // ============================================================================
 
 window.OUR_SKY_CONFIG = {
   coupleNames: "Prattasha & Ovi",
   fullNames: "Prattasha Nawar Islam & Mohammed Iftekhar Ovi",
-  weddingDateISO: "2025-12-05T15:00:00+06:00", // 5 Dec 2025, 3:00 PM BST
-  venue: "Ascott Palace, Dhaka, Bangladesh",
+  weddingDateISO: "2025-12-05T15:00:00+06:00",
+  venue: "Ascott Palace, Dhaka",
   lat: 23.80352,
   lon: 90.41992,
 
-  // Secret unlock passcode (DDMMYY of wedding day)
+  // Secret Passcode (DDMMYY of Qubool day)
   passcode: "051225",
-  passcodeHint: "Hint: The date we said Qubool (DDMMYY)",
+  passcodeHint: "Hint: The day we said Qubool (DDMMYY)",
 
-  // Optional: drop an mp3 file named `song.mp3` in this folder to play her favorite song!
-  // If no file is found, a gentle celestial piano melody plays automatically.
+  // Optional: drop her favorite song as `our-sky/song.mp3` (fallback: built-in celestial piano!)
   customSongPath: "song.mp3",
 
   // --------------------------------------------------------------------------
-  // LIVING SKY TIMELINE — Add a new entry every 5 December!
+  // LIVING SKY TIMELINE (Switch years to watch the real sky & Moon evolve!)
   // --------------------------------------------------------------------------
   milestones: [
     {
       id: "year-0",
       badge: "YEAR 0",
-      label: "5 Dec 2025",
-      title: "The Day We Said Qubool",
-      subtitle: "Ascott Palace, Dhaka • 3:00 PM",
+      shortLabel: "2025 · Qubool",
+      dateLabel: "5 December 2025 • 3:00 PM",
+      title: "The Sky Above Us When We Said Qubool",
       year: 2025,
       month: 12,
       day: 5,
-      hourUTC: 9.0, // 3:00 PM BST
-      moonLabel: "Full Supermoon (100%)",
-      story:
-        "It was 3:00 PM in broad daylight — we couldn't see the sky above Ascott Palace. Yet hidden behind the afternoon blue, it was a 100% Full Moon and thousands of stars aligned right over our heads the moment we said Qubool."
+      hourUTC: 9.0,
+      moonName: "Full Supermoon",
+      moonPct: "100% Illuminated",
+      whisper: "Even in the afternoon daylight, a 100% Full Supermoon and thousands of stars aligned above Ascott Palace."
     },
     {
       id: "year-1",
       badge: "YEAR I",
-      label: "5 Dec 2026",
-      title: "Our First Anniversary",
-      subtitle: "365 Days of Us • Still Written in the Stars",
+      shortLabel: "2026 · Year I",
+      dateLabel: "5 December 2026 • 3:00 PM",
+      title: "One Year Later — Still Written in the Stars",
       year: 2026,
       month: 12,
       day: 5,
-      hourUTC: 9.0, // 3:00 PM BST
-      moonLabel: "Waning Crescent (15%)",
-      story:
-        "One full orbit around the Sun later. The Moon shifted from a radiant Full Moon to a quiet silver crescent, and 365 days brought laughter, lessons, and home — yet the same Milky Way still watches over us."
+      hourUTC: 9.0,
+      moonName: "Silver Waning Crescent",
+      moonPct: "15% Illuminated",
+      whisper: "365 sunrises later, the Full Moon became a quiet silver crescent — and our love grew deeper beneath the same Milky Way."
     }
-    // Next year, simply uncomment & add Year II:
-    // {
-    //   id: "year-2",
-    //   badge: "YEAR II",
-    //   label: "5 Dec 2027",
-    //   title: "Our Second Anniversary",
-    //   subtitle: "730 Days of Us",
-    //   year: 2027, month: 12, day: 5, hourUTC: 9.0,
-    //   moonLabel: "Waxing Crescent",
-    //   story: "Another year of growing together..."
-    // }
+    // Every future anniversary, simply add Year II (2027), Year III (2028)... right here!
   ],
 
   // --------------------------------------------------------------------------
-  // MEMORY STARS — Tap any glowing star to open a memory!
-  // Add photos in `our-sky/photos/` (e.g. `photos/1.jpg`) and set `photo: "photos/1.jpg"`
+  // FLOATING MEMORY STARS (Anchored to REAL stars in your 5 Dec 2025 sky!)
+  // Drop photos into `our-sky/photos/` and set `photo: "photos/your-photo.jpg"`
   // --------------------------------------------------------------------------
   memories: [
     {
-      starName: "Vega",
-      constellation: "LYRA",
-      date: "5 December 2025",
-      title: "The Moment Everything Changed",
-      caption:
-        "Dupur 3-tay Ascott Palace-e jokhon 'Qubool' bollam — oi ekta shobde amar puro prithibi-ta notun kore shuru holo.",
-      photo: "" // Example: "photos/1.jpg"
-    },
-    {
       starName: "Altair",
       constellation: "AQUILA",
+      ra: 297.70,
+      dec: 8.87,
+      date: "5 December 2025 • 3:00 PM",
+      title: "When We Said Qubool",
+      caption:
+        "Dupur 3-tay Ascott Palace-e jokhon tomar hat dhore 'Qubool' bollam — oi ekta muhurte amar puro prithibi-ta notun kore shuru holo.",
+      photo: "photos/qubool-hands.jpg"
+    },
+    {
+      starName: "Vega",
+      constellation: "LYRA",
+      ra: 279.23,
+      dec: 38.78,
       date: "Our First Days",
       title: "Turning a House Into Home",
       caption:
-        "Choto choto kotha, eksathe cha khawa, ar tomar hashi — bujhlam 'home' kono jayga na, 'home' holo tumi.",
-      photo: "" // Example: "photos/2.jpg"
+        "Choto choto golpo, eksathe cha khawa, ar tomar hashi — bujhlam 'home' kono char dewal na, 'home' holo tumi.",
+      photo: ""
     },
     {
       starName: "Deneb",
       constellation: "CYGNUS",
+      ra: 310.36,
+      dec: 45.28,
       date: "Through Every Season",
       title: "My Quiet Strength",
       caption:
         "Shob din shoman jaini, kintu bhalo-mondo shob shomoy tumi pashe chile bole kono kichui kothin lageni.",
-      photo: "" // Example: "photos/3.jpg"
+      photo: ""
     },
     {
-      starName: "Antares",
-      constellation: "SCORPIUS",
-      date: "Countless Little Moments",
+      starName: "Rasalhague",
+      constellation: "OPHIUCHUS",
+      ra: 263.73,
+      dec: 12.56,
+      date: "Everyday Magic",
       title: "My Favorite Part of Every Day",
       caption:
-        "Boro kono kichu na — diner sheshe tomar sathe golpo kora ar tomar chokher chokkho-ta dekhei amar shob klanti dure jay.",
-      photo: "" // Example: "photos/4.jpg"
+        "Boro kono kichu na — diner sheshe tomar sathe golpo kora ar tomar hashi dekhei amar shob klanti dure jay.",
+      photo: ""
     },
     {
-      starName: "Polaris",
-      constellation: "URSA MINOR",
+      starName: "Markab",
+      constellation: "PEGASUS",
+      ra: 346.19,
+      dec: 15.21,
       date: "5 December 2026 & Forever",
-      title: "My Constant North Star",
+      title: "Every Year Ahead of Us",
       caption:
-        "Jemon Dhruvotara (Polaris) kokhono jayga bodlay na, temni tomar jonno amar bhalobasha protibochor aro gobhir hobe.",
-      photo: "" // Example: "photos/5.jpg"
+        "Ei akash-ta shudhu amader shurur din-er na — protibochor 5 December ei akashe amader notun notun tara ar smriti jog hobe, InshaAllah.",
+      photo: ""
     }
   ],
 
   // --------------------------------------------------------------------------
-  // ANNIVERSARY LETTER (Sealed Envelope Reveal)
-  // Edit this anytime with your own personal words!
+  // SEALED 1ST ANNIVERSARY LETTER
   // --------------------------------------------------------------------------
   letter: {
     greeting: "Dear Prattasha,",
