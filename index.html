@@ -191,13 +191,16 @@
   /* ==================== FLOATING PLANETARIUM HUD ==================== */
   .hud {
     position: fixed;
-    inset: 0;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100%;
+    max-width: 100vw;
+    overflow: hidden;
     z-index: 10;
     pointer-events: none;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: max(14px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+    padding: max(12px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
     opacity: 0;
     transition: opacity 1.2s ease 0.4s;
   }
@@ -205,10 +208,11 @@
 
   /* Top Whisper Bar */
   .hud-top {
+    width: 100%;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
   .brand-pill {
     pointer-events: auto;
@@ -216,42 +220,46 @@
     border: 1px solid var(--glass-border);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-radius: 16px;
-    padding: 9px 14px;
+    border-radius: 14px;
+    padding: 8px 12px;
+    min-width: 0;
   }
   .brand-names {
     font-family: 'Cinzel', serif;
-    font-size: 12.5px;
-    letter-spacing: 2.6px;
+    font-size: 11.5px;
+    letter-spacing: 2px;
     color: var(--ivory);
+    white-space: nowrap;
   }
   .brand-counter {
-    font-size: 10px;
-    letter-spacing: 1.4px;
+    font-size: 9.5px;
+    letter-spacing: 1px;
     color: var(--gold);
-    margin-top: 3px;
+    margin-top: 2px;
     opacity: 0.92;
+    white-space: nowrap;
   }
 
   .top-actions {
     pointer-events: auto;
     display: flex;
-    gap: 8px;
+    gap: 6px;
+    flex-shrink: 0;
   }
   .icon-pill {
-    height: 38px;
-    padding: 0 12px;
+    height: 36px;
+    padding: 0 10px;
     border-radius: 999px;
     border: 1px solid var(--glass-border);
     background: var(--glass-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     color: var(--gold);
-    font-size: 11px;
-    letter-spacing: 1.4px;
+    font-size: 10.5px;
+    letter-spacing: 1px;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     cursor: pointer;
     transition: all 0.2s ease;
   }
@@ -272,52 +280,45 @@
   .icon-pill.playing .eq-bars span:nth-child(3) { animation: eq 1.0s infinite ease-in-out 0.3s; }
   @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 11px; } }
 
-  /* Center Floating Poetic Whisper (fades out gently after user drags) */
-  .center-whisper {
-    text-align: center;
+  /* Subtle floating interaction hint pill (leaves center 100% unobstructed pure sky!) */
+  .drag-hint-pill {
     pointer-events: none;
-    padding: 0 14px;
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-  .center-whisper.quiet {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  .whisper-title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
-    font-size: clamp(22px, 5.5vw, 30px);
-    color: #faecc6;
-    text-shadow: 0 2px 20px rgba(2, 6, 18, 0.95);
-  }
-  .whisper-hint {
-    margin-top: 6px;
-    font-size: 10.5px;
-    letter-spacing: 2.6px;
+    align-self: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(5, 14, 34, 0.56);
+    border: 1px solid rgba(240, 215, 158, 0.22);
+    font-size: 9.5px;
+    letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--sky-ice);
-    opacity: 0.86;
-    text-shadow: 0 2px 14px rgba(2, 6, 18, 0.95);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .drag-hint-pill.quiet {
+    opacity: 0;
+    transform: translateY(6px);
   }
 
   /* Bottom Floating Time-Travel & Story Dock */
   .hud-bottom {
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
 
   .year-caption {
     pointer-events: none;
     text-align: center;
-    max-width: 480px;
-    padding: 0 10px;
+    width: 100%;
+    max-width: 440px;
+    padding: 0 8px;
     transition: opacity 0.35s ease;
   }
   .year-caption-date {
-    font-size: 10px;
-    letter-spacing: 3px;
+    font-size: 9.5px;
+    letter-spacing: 2px;
     color: var(--gold);
     text-transform: uppercase;
     text-shadow: 0 2px 12px rgba(2, 6, 18, 0.95);
@@ -325,21 +326,22 @@
   .year-caption-line {
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-style: italic;
-    font-size: clamp(16.5px, 4.1vw, 20px);
+    font-size: clamp(15.5px, 3.8vw, 19px);
     color: var(--ivory);
     margin-top: 3px;
+    line-height: 1.35;
     text-shadow: 0 2px 16px rgba(2, 6, 18, 0.95);
   }
 
   .dock {
     pointer-events: auto;
-    width: min(100%, 440px);
-    background: rgba(5, 14, 34, 0.74);
+    width: min(100%, 420px);
+    background: rgba(5, 14, 34, 0.76);
     border: 1px solid rgba(240, 215, 158, 0.28);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border-radius: 22px;
-    padding: 10px;
+    border-radius: 20px;
+    padding: 8px;
     box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
   }
 
@@ -641,12 +643,8 @@
     </div>
   </div>
 
-  <div class="center-whisper" id="centerWhisper">
-    <div class="whisper-title">The sky above us when we said Qubool</div>
-    <div class="whisper-hint">Drag to look around • Tap any golden star</div>
-  </div>
-
   <div class="hud-bottom">
+    <div class="drag-hint-pill" id="centerWhisper">✦ Drag to explore sky • Tap any golden star</div>
     <div class="year-caption" id="yearCaption">
       <div class="year-caption-date" id="capDate">5 DECEMBER 2025 • 3:00 PM • FULL SUPERMOON</div>
       <div class="year-caption-line" id="capLine">Even in the daylight, the stars aligned for us.</div>
