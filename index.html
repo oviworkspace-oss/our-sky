@@ -55,7 +55,7 @@
     justify-content: center;
     padding: 28px 28px;
     text-align: center;
-    background: radial-gradient(circle at 50% 48%, rgba(7, 18, 44, 0.36), rgba(2, 6, 18, 0.78));
+    background: radial-gradient(circle at 50% 48%, rgba(7, 18, 44, 0.34), rgba(2, 6, 18, 0.76));
     transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1),
                 transform 1.6s cubic-bezier(0.22, 1, 0.36, 1),
                 visibility 1.5s;
@@ -130,7 +130,7 @@
   }
   @keyframes btnPulse {
     0%, 100% { box-shadow: 0 0 26px rgba(245, 214, 144, 0.18); }
-    50% { box-shadow: 0 0 42px rgba(245, 214, 144, 0.38); }
+    50% { box-shadow: 0 0 42px rgba(245, 214, 144, 0.40); }
   }
 
   /* ==================== SUBTLE TINY ASCOTT PALACE CUTOUT AT VERY BOTTOM ==================== */
@@ -158,7 +158,7 @@
     bottom: 0;
     left: 0;
     right: 0;
-    height: 160px;
+    height: 155px;
     background: radial-gradient(ellipse at 50% 100%, rgba(70, 128, 224, 0.24) 0%, rgba(6, 16, 38, 0.85) 55%, rgba(2, 6, 18, 0) 100%);
     z-index: 0;
   }
@@ -174,7 +174,7 @@
   .ascott-img {
     position: relative;
     z-index: 1;
-    height: clamp(86px, 13vh, 122px);
+    height: clamp(78px, 11.5vh, 112px);
     width: auto;
     display: block;
     margin-bottom: 4px;
@@ -182,51 +182,105 @@
     opacity: 0.94;
   }
 
-  /* ==================== FINALE HERO TITLE (Above tiny Ascott cutout) ==================== */
-  .finale-stage {
+  /* ==================== SCENE 2 TIME-LAPSE CHRONOMETER (Visible only during 365-day spin!) ==================== */
+  .timelapse-hud {
     position: fixed;
     left: 0;
     right: 0;
-    bottom: clamp(104px, 15.5vh, 146px);
-    z-index: 7;
+    bottom: clamp(112px, 16vh, 156px);
+    z-index: 8;
     pointer-events: none;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px 24px 12px;
     text-align: center;
+    padding: 0 24px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.0s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .timelapse-hud.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .tl-eyebrow {
+    font-size: clamp(9px, 2.3vw, 11px);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: rgba(196, 220, 255, 0.82);
+    margin-bottom: 8px;
+    text-shadow: 0 2px 14px rgba(1, 5, 16, 0.95);
+  }
+  .tl-date {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(24px, 6.4vw, 42px);
+    font-weight: 400;
+    letter-spacing: 5px;
+    color: #fffaf0;
+    text-shadow: 0 0 32px rgba(245, 214, 146, 0.42), 0 4px 20px rgba(1, 5, 16, 0.98);
+    font-variant-numeric: tabular-nums;
+  }
+  .tl-day {
+    margin-top: 8px;
+    font-size: clamp(10px, 2.6vw, 12px);
+    letter-spacing: 3.8px;
+    text-transform: uppercase;
+    color: #f6dc9e;
+    text-shadow: 0 2px 16px rgba(1, 5, 16, 0.96);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ==================== FINALE HERO TITLE (Scene 1 & Scene 2) ==================== */
+  .finale-stage {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: clamp(92px, 13.5vh, 132px);
+    z-index: 9;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 24px 8px;
+    text-align: center;
+    transition: opacity 0.85s ease, transform 0.95s ease;
+  }
+  .finale-stage.dissolve {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.98);
   }
 
   .finale-eyebrow {
-    font-size: clamp(9.5px, 2.5vw, 12px);
+    font-size: clamp(9px, 2.3vw, 11.5px);
     font-weight: 400;
-    letter-spacing: 5.5px;
+    letter-spacing: clamp(2.8px, 0.9vw, 4.8px);
     text-transform: uppercase;
     color: rgba(244, 218, 158, 0.92);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     opacity: 0;
     transform: translateY(12px);
     filter: blur(5px);
-    transition: opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 1.6s ease;
+    transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.7s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 1.5s ease;
     text-shadow: 0 2px 18px rgba(2, 6, 18, 0.98);
   }
   .finale-eyebrow.show { opacity: 1; transform: translateY(0); filter: blur(0); }
 
   .finale-main {
     font-family: 'Cinzel', Georgia, serif;
-    font-size: clamp(22px, 5.8vw, 44px);
+    font-size: clamp(21px, 5.5vw, 42px);
     font-weight: 400;
-    letter-spacing: 4px;
-    line-height: 1.30;
+    letter-spacing: 3.8px;
+    line-height: 1.28;
     color: #fdfaf2;
     opacity: 0;
     transform: translateY(16px) scale(0.98);
     filter: blur(7px);
-    transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 1.9s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 1.7s ease;
+    transition: opacity 1.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 1.6s ease;
     text-shadow: 0 0 36px rgba(245, 214, 146, 0.30), 0 4px 26px rgba(2, 6, 18, 0.98);
   }
   .finale-main.show { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
@@ -234,18 +288,18 @@
   .finale-sub {
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-style: italic;
-    font-size: clamp(27px, 7.2vw, 52px);
+    font-size: clamp(26px, 6.8vw, 50px);
     font-weight: 400;
     letter-spacing: 1.2px;
-    line-height: 1.2;
+    line-height: 1.18;
     color: #f7dfa4;
-    margin-top: 6px;
+    margin-top: 4px;
     opacity: 0;
     transform: translateY(18px);
     filter: blur(7px);
-    transition: opacity 1.9s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 2.0s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 1.8s ease;
+    transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.9s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 1.7s ease;
     text-shadow: 0 0 34px rgba(244, 212, 140, 0.40), 0 4px 26px rgba(2, 6, 18, 0.98);
   }
   .finale-sub.show { opacity: 1; transform: translateY(0); filter: blur(0); }
@@ -253,12 +307,47 @@
   .finale-hairline {
     width: 0;
     height: 1px;
-    margin-top: 16px;
+    margin-top: 14px;
     background: linear-gradient(90deg, transparent, rgba(245, 216, 148, 0.85), transparent);
     opacity: 0;
-    transition: width 1.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.5s ease;
+    transition: width 1.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s ease;
   }
   .finale-hairline.show { width: min(210px, 50vw); opacity: 1; }
+
+  /* Luminous CTA button below Scene 1 finale -> triggers Scene 2 365-day spin! */
+  .next-scene-btn {
+    margin-top: 18px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(246, 220, 160, 0.62);
+    background: linear-gradient(135deg, rgba(245, 216, 148, 0.16), rgba(56, 112, 212, 0.22));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #fffaf0;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(10.5px, 2.7vw, 12.5px);
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(14px);
+    box-shadow: 0 0 28px rgba(245, 214, 144, 0.22);
+    transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+                background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .next-scene-btn.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    animation: btnPulse 3.4s ease-in-out infinite;
+  }
+  .next-scene-btn:hover, .next-scene-btn:active {
+    background: rgba(245, 218, 156, 0.30);
+    border-color: #fae4b0;
+    box-shadow: 0 0 42px rgba(245, 214, 144, 0.45);
+  }
 
   /* Subtle top-right controls (shown only after journey begins) */
   .top-controls {
@@ -267,7 +356,7 @@
     right: 14px;
     z-index: 15;
     display: flex;
-    gap: 8px;
+    gap: 7px;
     opacity: 0;
     pointer-events: none;
     transition: opacity 1.0s ease;
@@ -293,6 +382,7 @@
     color: #fff;
     background: rgba(244, 218, 158, 0.14);
   }
+  .pill-btn.hidden { display: none; }
 </style>
 </head>
 <body>
@@ -300,7 +390,7 @@
 <canvas id="cosmos"></canvas>
 <div class="cinema-vignette"></div>
 
-<!-- OPENING CENTER HOOK (Zero bottom clutter — unlocks full cinema audio + launches flight!) -->
+<!-- OPENING CENTER HOOK (Unlocks full cinema audio + launches Scene 1) -->
 <div class="intro-hook" id="introHook">
   <div class="hook-eyebrow">5 December 2025 &nbsp;&#x2022;&nbsp; 3:00 PM</div>
   <div class="hook-line">You never saw the sky the moment we said Qubool… <em>until now.</em></div>
@@ -308,22 +398,31 @@
   <div class="sound-note">♪ Turn up your sound</div>
 </div>
 
-<!-- Tiny Dark Silhouette of Real Ascott Palace Rising at Very Bottom at Finale -->
+<!-- Tiny Dark Silhouette of Real Ascott Palace Rising at Very Bottom -->
 <div class="ascott-horizon" id="ascottHorizon">
   <div class="ascott-mist"></div>
   <img class="ascott-img" src="photos/ascott-silhouette.png" alt="Ascott Palace, Dhaka" />
   <div class="ascott-ground"></div>
 </div>
 
-<!-- Finale Hero Title (Cleanly above tiny Ascott cutout) -->
+<!-- Scene 2: Floating 365-Day Time-Lapse Chronometer (Visible ONLY during the 1-year sky orbit!) -->
+<div class="timelapse-hud" id="timelapseHud">
+  <div class="tl-eyebrow">1 Orbit Around The Sun</div>
+  <div class="tl-date" id="tlDate">5 DEC 2025</div>
+  <div class="tl-day" id="tlDay">Day 1 of 365</div>
+</div>
+
+<!-- Finale Hero Title (Morphs cleanly between Scene 1 [2025] and Scene 2 [2026]) -->
 <div class="finale-stage" id="finaleStage">
   <div class="finale-eyebrow" id="finEye">5 December 2025 &nbsp;&#x2022;&nbsp; 3:00 PM &nbsp;&#x2022;&nbsp; Dhaka</div>
   <div class="finale-main" id="finMain">The Sky of 5th December 2025</div>
   <div class="finale-sub" id="finSub">when we said Qubool</div>
   <div class="finale-hairline" id="finLine"></div>
+  <button class="next-scene-btn" id="oneYearBtn">&#x2726;&nbsp; See the Sky, One Year Later &nbsp;&#x2192;</button>
 </div>
 
 <div class="top-controls" id="topControls">
+  <button class="pill-btn hidden" id="back2025Btn">&#x2190; 2025</button>
   <button class="pill-btn active" id="muteBtn">♪ Sound On</button>
   <button class="pill-btn" id="replayBtn">↻ Replay</button>
 </div>
@@ -336,9 +435,11 @@
   const ctx = canvas.getContext('2d');
 
   // =========================================================================
-  // 1. EXACT ASTRONOMY OF 5 DECEMBER 2025, 3:00 PM BST AT ASCOTT PALACE, DHAKA
+  // 1. EXACT ASTRONOMY ENGINE — DHAKA (ASCOTT PALACE) FOR ANY DATE/TIME
   // =========================================================================
   const LAT = 23.80352 * Math.PI / 180;
+  const SIN_LAT = Math.sin(LAT);
+  const COS_LAT = Math.cos(LAT);
   const LON = 90.41992;
   const DEG = Math.PI / 180;
 
@@ -349,40 +450,65 @@
     const B = 2 - A + Math.floor(A / 4);
     return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + dayFrac + B - 1524.5;
   }
-  const JD = julianDate(2025, 12, 5 + 9.0 / 24.0);
-  const T = (JD - 2451545.0) / 36525.0;
-  const GMST = (280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000.0) % 360.0;
-  const LST = ((GMST + LON) % 360 + 360) % 360;
+  function calcLST(year, month, dayFracUtc) {
+    const JD = julianDate(year, month, dayFracUtc);
+    const T = (JD - 2451545.0) / 36525.0;
+    const GMST = (280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000.0) % 360.0;
+    return ((GMST + LON) % 360 + 360) % 360;
+  }
 
-  function eqToNorm(raDeg, decDeg) {
-    const ha = (((LST - raDeg) % 360 + 360) % 360) * DEG;
+  // Scene 1: 5 Dec 2025, 3:00 PM BST (09:00 UTC) — Moment of Qubool
+  const LST_2025 = calcLST(2025, 12, 5 + 9.0 / 24.0);   // 299.84°
+  // Scene 2: 5 Dec 2026, 10:00 PM BST (16:00 UTC) — 1st Anniversary Night Sky over Dhaka!
+  const LST_2026 = calcLST(2026, 12, 5 + 16.0 / 24.0);  // 44.90°
+  // Total smooth rotation during 365-day time-lapse: 2 full sky revolutions (720°) + 105.06° shift
+  const LST_DELTA_SPIN = 720.0 + ((LST_2026 - LST_2025 + 360) % 360);
+
+  function eqToNormAt(raDeg, decDeg, lstDeg) {
+    const ha = (((lstDeg - raDeg) % 360 + 360) % 360) * DEG;
     const dec = decDeg * DEG;
-    let sinAlt = Math.sin(dec) * Math.sin(LAT) + Math.cos(dec) * Math.cos(LAT) * Math.cos(ha);
+    const sinDec = Math.sin(dec), cosDec = Math.cos(dec);
+    let sinAlt = sinDec * SIN_LAT + cosDec * COS_LAT * Math.cos(ha);
     sinAlt = Math.max(-1, Math.min(1, sinAlt));
     const alt = Math.asin(sinAlt);
     if (alt < 0.02) return null;
     const cosAlt = Math.cos(alt);
     let az = 0;
     if (cosAlt > 1e-8) {
-      const sinAz = -Math.cos(dec) * Math.sin(ha) / cosAlt;
-      const cosAz = (Math.sin(dec) - sinAlt * Math.sin(LAT)) / (cosAlt * Math.cos(LAT));
+      const sinAz = -cosDec * Math.sin(ha) / cosAlt;
+      const cosAz = (sinDec - sinAlt * SIN_LAT) / (cosAlt * COS_LAT);
       az = Math.atan2(sinAz, cosAz);
     }
     const r = Math.tan((Math.PI / 2 - alt) / 2);
     return { nx: -r * Math.sin(az), ny: -r * Math.cos(az), alt };
   }
 
+  // Ultra-fast projection using precomputed trig for 60FPS live star-trail rotation!
+  function fastProject(star, lstRad) {
+    const ha = lstRad - star.raRad;
+    const sinAlt = star.sinDec * SIN_LAT + star.cosDec * COS_LAT * Math.cos(ha);
+    if (sinAlt < 0.02) return null;
+    const alt = Math.asin(sinAlt > 1 ? 1 : sinAlt);
+    const cosAlt = Math.cos(alt);
+    if (cosAlt < 1e-6) return { nx: 0, ny: 0, alt };
+    const sinAz = -star.cosDec * Math.sin(ha) / cosAlt;
+    const cosAz = (star.sinDec - sinAlt * SIN_LAT) / (cosAlt * COS_LAT);
+    const az = Math.atan2(sinAz, cosAz);
+    const r = Math.tan((Math.PI * 0.5 - alt) * 0.5);
+    return { nx: -r * Math.sin(az) * 0.86, ny: -r * Math.cos(az) * 0.86, alt };
+  }
+
   function warmStarRgb(bv) {
-    if (bv < 0.0)  return [226, 238, 255];
+    if (bv < 0.0)  return [222, 236, 255];
     if (bv < 0.35) return [255, 246, 224];
-    if (bv < 0.85) return [255, 234, 188];
-    return [255, 210, 146];
+    if (bv < 0.85) return [255, 232, 184];
+    return [255, 198, 134];
   }
 
   // =========================================================================
-  // 2. HERO STARS + MOON + REAL 3D SKY DEPTH
+  // 2. HERO STARS (2025 QUBOOL + 2026 ANNIVERSARY), MOONS & LIVE STAR CATALOG
   // =========================================================================
-  const HERO_SPECS = [
+  const HERO_SPECS_2025 = [
     { id: 'deneb',      name: 'Deneb',      distLabel: '2,600 LIGHT-YEARS', ra: 310.36, dec: 45.28, z: 96,  bv: 0.09, note: 261.63 },
     { id: 'schedar',    name: 'Schedar',    distLabel: '228 LIGHT-YEARS',   ra: 10.13,  dec: 56.54, z: 82,  bv: 1.17, note: 293.66 },
     { id: 'markab',     name: 'Markab',     distLabel: '133 LIGHT-YEARS',   ra: 346.19, dec: 15.21, z: 68,  bv: -0.04, note: 329.63 },
@@ -392,36 +518,72 @@
     { id: 'altair',     name: 'Altair',     distLabel: '16.7 LIGHT-YEARS',  ra: 297.70, dec: 8.87,  z: 22,  bv: 0.22, note: 523.25 },
   ];
 
-  const heroStars = HERO_SPECS.map((h) => {
-    const real = eqToNorm(h.ra, h.dec);
+  const heroStars2025 = HERO_SPECS_2025.map((h) => {
+    const real = eqToNormAt(h.ra, h.dec, LST_2025);
     const nx = real ? Math.max(-0.36, Math.min(0.36, real.nx * 0.72)) : 0;
     const ny = real ? Math.max(-0.34, Math.min(0.30, real.ny * 0.70)) : 0;
     return { ...h, nx, ny, rgb: warmStarRgb(h.bv), glowSeed: Math.random() * Math.PI * 2, triggered: false };
   });
 
-  const MOON_OBJ = { id: 'moon', name: 'Full Supermoon', nx: 0.27, ny: -0.25, z: 11.5, triggered: false };
+  // Real bright stars shining above Dhaka on 5 December 2026 (1st Anniversary Night!)
+  const HERO_SPECS_2026 = [
+    { id: 'capella',    name: 'Capella',    distLabel: '43 LIGHT-YEARS',    ra: 79.17,  dec: 46.00, bv: 0.80, note: 329.63, delay: 0.00 },
+    { id: 'schedar26',  name: 'Schedar',    distLabel: '228 LIGHT-YEARS',   ra: 10.13,  dec: 56.54, bv: 1.17, note: 369.99, delay: 0.18 },
+    { id: 'pleiades',   name: 'Pleiades',   distLabel: '444 LIGHT-YEARS',   ra: 56.87,  dec: 24.11, bv: -0.09, note: 440.00, delay: 0.36 },
+    { id: 'alpheratz26',name: 'Alpheratz',  distLabel: '97 LIGHT-YEARS',    ra: 2.10,   dec: 29.09, bv: -0.11, note: 493.88, delay: 0.54 },
+    { id: 'betelgeuse', name: 'Betelgeuse', distLabel: '548 LIGHT-YEARS',   ra: 88.79,  dec: 7.41,  bv: 1.85, note: 554.37, delay: 0.72 },
+    { id: 'sirius',     name: 'Sirius',     distLabel: '8.6 LIGHT-YEARS',   ra: 101.29, dec: -16.72, bv: 0.00, note: 659.25, delay: 0.90 },
+    { id: 'diphda',     name: 'Diphda',     distLabel: '96 LIGHT-YEARS',    ra: 10.90,  dec: -17.99, bv: 1.02, note: 587.33, delay: 1.08 },
+  ];
 
-  const bgStars = [];
+  const heroStars2026 = HERO_SPECS_2026.map((h) => {
+    const real = eqToNormAt(h.ra, h.dec, LST_2026);
+    const nx = real ? Math.max(-0.37, Math.min(0.37, real.nx * 0.72)) : 0;
+    const ny = real ? Math.max(-0.34, Math.min(0.30, real.ny * 0.70)) : 0;
+    return { ...h, nx, ny, rgb: warmStarRgb(h.bv), glowSeed: Math.random() * Math.PI * 2, chimed: false };
+  });
+
+  const MOON_2025 = { id: 'moon', name: 'Full Supermoon', nx: 0.27, ny: -0.25, z: 11.5, triggered: false };
+  const MOON_2026 = { nx: -0.30, ny: -0.23, phase: 0.885 }; // Real ~12% Waning Crescent Moon on 5 Dec 2026!
+
+  // Precomputed Scene 1 3D stars (exact 5 Dec 2025 sky)
+  const bgStars2025 = [];
+  // Live spherical star catalog for Scene 2 real-time celestial rotation & curved star trails!
+  const liveCatalog = [];
   for (let i = 0; i < DATA.stars.length; i++) {
     const [ra, dec, mag, bv] = DATA.stars[i];
-    const p = eqToNorm(ra, dec);
-    if (!p) continue;
     const hash = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
-    const z = 14 + Math.pow(hash, 1.35) * 92 + (mag / 5.5) * 26;
-    bgStars.push({
-      nx: p.nx * 0.86, ny: p.ny * 0.86, z, mag,
-      rgb: warmStarRgb(bv),
-      phase: hash * Math.PI * 2,
-      twSpeed: 0.025 + (i % 7) * 0.005
-    });
+    const rgb = warmStarRgb(bv);
+    const phase = hash * Math.PI * 2;
+    const twSpeed = 0.025 + (i % 7) * 0.005;
+
+    const p25 = eqToNormAt(ra, dec, LST_2025);
+    if (p25) {
+      const z = 14 + Math.pow(hash, 1.35) * 92 + (mag / 5.5) * 26;
+      bgStars2025.push({ nx: p25.nx * 0.86, ny: p25.ny * 0.86, z, mag, rgb, phase, twSpeed });
+    }
+
+    if (mag < 5.15) {
+      const decRad = dec * DEG;
+      liveCatalog.push({
+        raRad: ra * DEG,
+        sinDec: Math.sin(decRad),
+        cosDec: Math.cos(decRad),
+        mag, rgb, phase, twSpeed,
+        baseR: Math.max(0.65, (5.4 - mag) * 0.44)
+      });
+    }
   }
 
-  const constLines = [];
+  // Constellation lines for both 2025 (Summer Triangle / Cygnus / Pegasus) & 2026 (Orion / Taurus / Auriga / Cassiopeia)
+  const constLines2025 = [];
+  const constLines2026 = [];
   for (let i = 0; i < DATA.lines.length; i++) {
     const l = DATA.lines[i];
-    const p1 = eqToNorm(l[0], l[1]);
-    const p2 = eqToNorm(l[2], l[3]);
-    if (p1 && p2) constLines.push([p1.nx * 0.86, p1.ny * 0.86, p2.nx * 0.86, p2.ny * 0.86]);
+    const a25 = eqToNormAt(l[0], l[1], LST_2025), b25 = eqToNormAt(l[2], l[3], LST_2025);
+    if (a25 && b25) constLines2025.push([a25.nx * 0.86, a25.ny * 0.86, b25.nx * 0.86, b25.ny * 0.86]);
+    const a26 = eqToNormAt(l[0], l[1], LST_2026), b26 = eqToNormAt(l[2], l[3], LST_2026);
+    if (a26 && b26) constLines2026.push([a26.nx * 0.86, a26.ny * 0.86, b26.nx * 0.86, b26.ny * 0.86]);
   }
 
   const deepDust = Array.from({ length: 160 }, (_, i) => {
@@ -431,17 +593,21 @@
     return { fx: h1, fy: h2, r: 0.45 + h3 * 1.15, phase: h1 * Math.PI * 2, speed: 0.018 + h2 * 0.025, warm: h3 > 0.45 };
   });
 
-  const mwClouds = [
+  // Milky Way galactic clouds (projected dynamically during Scene 2 spin too!)
+  const MW_RAW = [
     [328, 56, 0.24, 118], [316, 48, 0.30, 108], [306, 40, 0.36, 98],
     [298, 28, 0.34, 92],  [292, 16, 0.32, 86],  [286, 4, 0.36, 82],
-    [280, -8, 0.38, 78],  [274, -20, 0.40, 74], [268, -30, 0.36, 70]
-  ].map(([ra, dec, s, z]) => {
-    const p = eqToNorm(ra, dec);
+    [280, -8, 0.38, 78],  [274, -20, 0.40, 74], [268, -30, 0.36, 70],
+    [15, 60, 0.28, 95],   [48, 52, 0.32, 92],   [75, 36, 0.34, 88],
+    [92, 16, 0.32, 85],   [104, -6, 0.30, 82]
+  ];
+  const mwClouds2025 = MW_RAW.map(([ra, dec, s, z]) => {
+    const p = eqToNormAt(ra, dec, LST_2025);
     return p ? { nx: p.nx * 0.84, ny: p.ny * 0.84, s, z } : null;
   }).filter(Boolean);
 
   // =========================================================================
-  // 3. CINEMA SPACE SOUNDSCAPE + 3D PASS-BY WHOOSH + ECHOING STAR VOICEOVER!
+  // 3. CINEMA SOUNDSCAPE (SCENE 1 PASS-BY + SCENE 2 TIME-WARP & VOICEOVERS)
   // =========================================================================
   let audioCtx = null;
   let masterGain = null;
@@ -452,9 +618,8 @@
   let muted = false;
   const rawVoiceData = {};
   const voiceBuffers = {};
-  const VOICE_IDS = [...heroStars.map(h => h.id), 'moon'];
+  const VOICE_IDS = [...heroStars2025.map(h => h.id), 'moon', 'one_year', 'crescent_moon'];
 
-  // Prefetch all spoken star-name clips immediately while user reads the Opening Hook!
   VOICE_IDS.forEach((id) => {
     fetch(`audio/${id}.m4a`)
       .then(r => r.ok ? r.arrayBuffer() : null)
@@ -485,6 +650,7 @@
       }
     });
   }
+
   function buildCosmicReverb(ac) {
     const len = ac.sampleRate * 2.6;
     const buf = ac.createBuffer(2, len, ac.sampleRate);
@@ -503,7 +669,6 @@
     const len = ac.sampleRate * 3.0;
     const buf = ac.createBuffer(1, len, ac.sampleRate);
     const data = buf.getChannelData(0);
-    // Warm pink-ish noise for deep cinema space whooshes
     let b0 = 0, b1 = 0, b2 = 0;
     for (let i = 0; i < len; i++) {
       const w = Math.random() * 2 - 1;
@@ -538,7 +703,25 @@
     if (audioCtx.state === 'suspended') audioCtx.resume();
   }
 
-  // Deep Interstellar-style warm sub-bass spacecraft cabin hum & cosmic pad
+  function playVoiceClip(id, gainVal, delaySec) {
+    if (!audioCtx || muted) return;
+    const vBuf = voiceBuffers[id];
+    if (!vBuf) return;
+    const now = audioCtx.currentTime;
+    const vs = audioCtx.createBufferSource();
+    vs.buffer = vBuf;
+    const vFilter = audioCtx.createBiquadFilter();
+    vFilter.type = 'lowpass';
+    vFilter.frequency.setValueAtTime(4200, now);
+    const vg = audioCtx.createGain();
+    vg.gain.setValueAtTime(gainVal, now);
+    vs.connect(vFilter);
+    vFilter.connect(vg);
+    vg.connect(masterGain);
+    vg.connect(reverbNode);
+    vs.start(now + (delaySec || 0));
+  }
+
   function startSpaceDrone() {
     stopSpaceDrone();
     if (!audioCtx) return;
@@ -556,7 +739,6 @@
     lp.Q.setValueAtTime(1.8, now);
     lp.connect(droneGain);
 
-    // Warm 5th cosmic organ chord: A1 (55Hz), E2 (82.4Hz), A2 (110Hz), C#3/E3 shimmer
     const freqs = [55.0, 82.41, 110.0, 164.81];
     freqs.forEach((f, idx) => {
       const osc = audioCtx.createOscillator();
@@ -570,7 +752,6 @@
       droneNodes.push(osc);
     });
 
-    // Subtle deep space wind layer (very quiet filtered pink noise)
     const wind = audioCtx.createBufferSource();
     wind.buffer = noiseBuf;
     wind.loop = true;
@@ -592,12 +773,10 @@
     if (pianoTimer) { clearInterval(pianoTimer); pianoTimer = null; }
   }
 
-  // Movie-grade 3D Star Pass-By Whoosh + Warm Golden Chime + Echoing Spoken Star Name!
   function playStarPassBy(id, freq, screenNx, isMoon) {
     if (!audioCtx || muted) return;
     const now = audioCtx.currentTime;
 
-    // 1. Cinematic Doppler Space Whoosh (filtered pink noise sweeping up & down like passing a giant star!)
     if (noiseBuf) {
       const src = audioCtx.createBufferSource();
       src.buffer = noiseBuf;
@@ -614,7 +793,6 @@
       wg.gain.exponentialRampToValueAtTime(isMoon ? 0.34 : 0.22, now + (isMoon ? 0.85 : 0.42));
       wg.gain.exponentialRampToValueAtTime(0.0001, now + (isMoon ? 2.5 : 1.55));
 
-      // Stereo pan slightly matching whether the star passes left or right of the camera!
       let outNode = wg;
       if (audioCtx.createStereoPanner) {
         const pan = audioCtx.createStereoPanner();
@@ -629,9 +807,8 @@
       src.stop(now + 2.6);
     }
 
-    // 2. Warm Golden Celestial Chime (or Grand Orchestral Chord Swell for the Full Supermoon!)
     if (isMoon) {
-      const moonChord = [110.0, 164.81, 220.0, 277.18, 329.63, 440.0]; // Warm A Major cosmic swell!
+      const moonChord = [110.0, 164.81, 220.0, 277.18, 329.63, 440.0];
       moonChord.forEach((f, idx) => {
         const osc = audioCtx.createOscillator();
         osc.type = idx < 2 ? 'sine' : 'triangle';
@@ -655,27 +832,111 @@
       osc.start(now + 0.12); osc.stop(now + 2.5);
     }
 
-    // 3. Soft Echoing Documentary Voice speaking the Star's / Moon's name through Cosmic Reverb!
-    const vBuf = voiceBuffers[id];
-    if (vBuf) {
-      const vs = audioCtx.createBufferSource();
-      vs.buffer = vBuf;
-      // Gentle warm documentary tone (subtle low-pass to remove harsh sibilance)
-      const vFilter = audioCtx.createBiquadFilter();
-      vFilter.type = 'lowpass';
-      vFilter.frequency.setValueAtTime(4200, now);
-      const vg = audioCtx.createGain();
-      vg.gain.setValueAtTime(isMoon ? 0.68 : 0.56, now);
-
-      vs.connect(vFilter);
-      vFilter.connect(vg);
-      vg.connect(masterGain);
-      vg.connect(reverbNode);
-      vs.start(now + (isMoon ? 0.35 : 0.16));
-    }
+    playVoiceClip(id, isMoon ? 0.68 : 0.56, isMoon ? 0.35 : 0.16);
   }
 
-  // Gentle lingering celestial piano shimmer after the Finale Title blooms
+  // Scene 2 Audio: Rising 365-Day Celestial Time-Warp Swell + Cosmic Clock Ticks + Anniversary Bloom!
+  function playTimeWarpSwell() {
+    if (!audioCtx || muted) return;
+    const now = audioCtx.currentTime;
+
+    // 1. Deep sweeping cosmic orbital wind rising to mid-year crescendo then settling softly
+    if (noiseBuf) {
+      const src = audioCtx.createBufferSource();
+      src.buffer = noiseBuf;
+      src.loop = true;
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.Q.setValueAtTime(1.6, now);
+      bp.frequency.setValueAtTime(120, now);
+      bp.frequency.exponentialRampToValueAtTime(760, now + 4.4);
+      bp.frequency.exponentialRampToValueAtTime(140, now + 8.8);
+
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.24, now + 4.2);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 9.0);
+      src.connect(bp); bp.connect(g); g.connect(masterGain); g.connect(reverbNode);
+      src.start(now); src.stop(now + 9.2);
+    }
+
+    // 2. Ethereal upward orbital shimmer chord (A -> D -> E -> A across 8.6 seconds!)
+    const voices = [
+      [110.0, 146.83],
+      [164.81, 220.0],
+      [220.0, 293.66],
+      [329.63, 440.0]
+    ];
+    voices.forEach(([f0, f1], idx) => {
+      const osc = audioCtx.createOscillator();
+      osc.type = idx < 2 ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(f0, now);
+      osc.frequency.exponentialRampToValueAtTime(f1, now + 4.8);
+      osc.frequency.exponentialRampToValueAtTime(f0 * 1.5, now + 8.6);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(idx < 2 ? 0.075 : 0.036, now + 3.8);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 9.0);
+      osc.connect(g); g.connect(reverbNode); g.connect(masterGain);
+      osc.start(now); osc.stop(now + 9.2);
+    });
+
+    // 3. Echoing documentary narrator opening the 1-year leap!
+    playVoiceClip('one_year', 0.65, 0.35);
+  }
+
+  // Hans Zimmer / Interstellar soft crystalline time-lapse clock tick!
+  function playCosmicTick(progress) {
+    if (!audioCtx || muted) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    osc.type = 'sine';
+    const f = 880 + Math.sin(progress * Math.PI) * 520;
+    osc.frequency.setValueAtTime(f, now);
+    osc.frequency.exponentialRampToValueAtTime(f * 0.62, now + 0.045);
+
+    const g = audioCtx.createGain();
+    const vol = 0.025 + Math.sin(progress * Math.PI) * 0.032;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(vol, now + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+    osc.connect(g); g.connect(masterGain); g.connect(reverbNode);
+    osc.start(now); osc.stop(now + 0.08);
+  }
+
+  function playSoftChime(freq) {
+    if (!audioCtx || muted) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.048, now + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+    osc.connect(g); g.connect(reverbNode); g.connect(masterGain);
+    osc.start(now); osc.stop(now + 2.3);
+  }
+
+  // Warm lush Anniversary Major-9th Chord when 5 Dec 2026 locks into stillness!
+  function playAnniversaryBloom() {
+    if (!audioCtx || muted) return;
+    const now = audioCtx.currentTime;
+    const chord = [110.0, 164.81, 220.0, 277.18, 329.63, 493.88, 659.25];
+    chord.forEach((f, idx) => {
+      const osc = audioCtx.createOscillator();
+      osc.type = idx < 3 ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(f, now);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(idx < 2 ? 0.075 : 0.038, now + 1.0 + idx * 0.08);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 5.6);
+      osc.connect(g); g.connect(reverbNode); g.connect(masterGain);
+      osc.start(now); osc.stop(now + 5.8);
+    });
+    playVoiceClip('crescent_moon', 0.62, 0.35);
+  }
+
   function startFinalePiano() {
     if (!audioCtx || pianoTimer) return;
     const notes = [[220.0, 277.18, 329.63, 440.0], [174.61, 220.0, 261.63, 329.63], [196.0, 246.94, 293.66, 392.0], [164.81, 220.0, 277.18, 329.63]];
@@ -701,7 +962,7 @@
   }
 
   // =========================================================================
-  // 4. REVERSE PULL-BACK CURVE (14.2s snappy cinema pace + slow-mo beats!)
+  // 4. SCENE 1 REVERSE PULL-BACK CURVE (14.2s)
   // =========================================================================
   const TOTAL_DUR = 14.2;
   const Z_START = 103.0;
@@ -709,8 +970,8 @@
   const zCurve = new Float32Array(SAMPLES + 1);
 
   (function buildCurve() {
-    const slowAnchors = heroStars.map(h => ({ z: h.z - 4.2, dip: 0.52, width: 3.4 }));
-    slowAnchors.push({ z: MOON_OBJ.z - 2.8, dip: 0.65, width: 3.8 });
+    const slowAnchors = heroStars2025.map(h => ({ z: h.z - 4.2, dip: 0.52, width: 3.4 }));
+    slowAnchors.push({ z: MOON_2025.z - 2.8, dip: 0.65, width: 3.8 });
 
     const rawZ = [Z_START];
     let cur = Z_START;
@@ -742,61 +1003,142 @@
   }
 
   // =========================================================================
-  // 5. SCENE STATE, CONTROLS & RENDERER
+  // 5. SCENE STATE, CONTROLS & CALENDAR HELPER
   // =========================================================================
   const introHook = document.getElementById('introHook');
   const beginBtn = document.getElementById('beginBtn');
   const topControls = document.getElementById('topControls');
+  const back2025Btn = document.getElementById('back2025Btn');
   const muteBtn = document.getElementById('muteBtn');
   const replayBtn = document.getElementById('replayBtn');
   const ascottHorizon = document.getElementById('ascottHorizon');
+  const timelapseHud = document.getElementById('timelapseHud');
+  const tlDate = document.getElementById('tlDate');
+  const tlDay = document.getElementById('tlDay');
+  const finaleStage = document.getElementById('finaleStage');
   const finEye = document.getElementById('finEye');
   const finMain = document.getElementById('finMain');
   const finSub = document.getElementById('finSub');
   const finLine = document.getElementById('finLine');
+  const oneYearBtn = document.getElementById('oneYearBtn');
 
   const urlParams = new URLSearchParams(location.search);
   const forcedTime = urlParams.has('t') ? parseFloat(urlParams.get('t')) : null;
+  const forcedS2 = urlParams.has('s2') ? parseFloat(urlParams.get('s2')) : null;
   const previewHook = urlParams.has('hook');
+  const isForced = forcedTime !== null || forcedS2 !== null;
 
-  let journeyActive = forcedTime !== null;
+  const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  const START_DATE_MS = Date.UTC(2025, 11, 5); // 5 Dec 2025
+  function formatDayOffset(dayIdx) {
+    const d = new Date(START_DATE_MS + Math.round(dayIdx) * 86400000);
+    return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  }
+
+  let activeScene = forcedS2 !== null ? 2 : 1;
+  let journeyActive = isForced;
   let startTime = performance.now();
+  let s2StartTime = performance.now();
   let ascottShown = false;
-  let finaleShown = false;
+  let finale1Shown = false;
+  let finale2Shown = false;
+  let s2BloomTriggered = false;
+  let lastTickBucket = -1;
   let finaleTimers = [];
   let tick = 0;
 
-  if (forcedTime !== null && !previewHook) {
+  function clearFinaleTimers() {
+    finaleTimers.forEach(clearTimeout);
+    finaleTimers = [];
+  }
+
+  function setFinaleCopy(year) {
+    if (year === 2025) {
+      finEye.innerHTML = '5 December 2025 &nbsp;&#x2022;&nbsp; 3:00 PM &nbsp;&#x2022;&nbsp; Dhaka';
+      finMain.textContent = 'The Sky of 5th December 2025';
+      finSub.textContent = 'when we said Qubool';
+    } else {
+      finEye.innerHTML = '5 Dec 2026 &nbsp;&#x2022;&nbsp; 1st Anniversary &nbsp;&#x2022;&nbsp; Dhaka';
+      finMain.textContent = 'The Sky After One Year';
+      finSub.textContent = '365 nights later, still you';
+    }
+  }
+
+  function resetFinaleEls() {
+    finaleStage.classList.remove('dissolve');
+    [finEye, finMain, finSub, finLine, oneYearBtn].forEach(el => el.classList.remove('show'));
+  }
+
+  if (isForced && !previewHook) {
     introHook.style.display = 'none';
     topControls.classList.add('visible');
+    if (forcedS2 !== null) {
+      ascottHorizon.style.transition = 'none';
+      ascottHorizon.classList.add('show');
+      ascottShown = true;
+      back2025Btn.classList.remove('hidden');
+    }
   }
   if (previewHook) {
     document.querySelectorAll('.hook-eyebrow, .hook-line').forEach(el => { el.style.animation = 'none'; });
   }
 
-  function startJourney() {
-    finaleTimers.forEach(clearTimeout);
-    finaleTimers = [];
+  function startScene1() {
+    clearFinaleTimers();
     initCinemaAudio();
     startSpaceDrone();
+    activeScene = 1;
     journeyActive = true;
     startTime = performance.now();
     ascottShown = false;
-    finaleShown = false;
-    heroStars.forEach(h => { h.triggered = false; });
-    MOON_OBJ.triggered = false;
+    finale1Shown = false;
+    finale2Shown = false;
+    s2BloomTriggered = false;
+    heroStars2025.forEach(h => { h.triggered = false; });
+    MOON_2025.triggered = false;
     meteors = [];
     introHook.classList.add('started');
     topControls.classList.add('visible');
+    back2025Btn.classList.add('hidden');
+    timelapseHud.classList.remove('show');
     ascottHorizon.classList.remove('show');
-    finEye.classList.remove('show');
-    finMain.classList.remove('show');
-    finSub.classList.remove('show');
-    finLine.classList.remove('show');
+    setFinaleCopy(2025);
+    resetFinaleEls();
   }
 
-  beginBtn.addEventListener('click', startJourney);
-  replayBtn.addEventListener('click', startJourney);
+  function startScene2() {
+    clearFinaleTimers();
+    initCinemaAudio();
+    if (pianoTimer) { clearInterval(pianoTimer); pianoTimer = null; }
+    activeScene = 2;
+    journeyActive = true;
+    s2StartTime = performance.now();
+    finale2Shown = false;
+    s2BloomTriggered = false;
+    lastTickBucket = -1;
+    heroStars2026.forEach(h => { h.chimed = false; });
+    meteors = [];
+
+    // Dissolve 2025 title gently before switching copy
+    finaleStage.classList.add('dissolve');
+    oneYearBtn.classList.remove('show');
+    back2025Btn.classList.remove('hidden');
+
+    playTimeWarpSwell();
+
+    finaleTimers.push(setTimeout(() => {
+      resetFinaleEls();
+      setFinaleCopy(2026);
+    }, 900));
+  }
+
+  beginBtn.addEventListener('click', startScene1);
+  oneYearBtn.addEventListener('click', startScene2);
+  back2025Btn.addEventListener('click', startScene1);
+  replayBtn.addEventListener('click', () => {
+    if (activeScene === 2) startScene2();
+    else startScene1();
+  });
 
   muteBtn.addEventListener('click', () => {
     muted = !muted;
@@ -831,7 +1173,7 @@
   let meteors = [];
   function spawnMeteor() {
     meteors.push({
-      x: W * (0.20 + Math.random() * 0.60),
+      x: W * (0.18 + Math.random() * 0.64),
       y: H * (0.08 + Math.random() * 0.25),
       vx: -(5.2 + Math.random() * 3.4),
       vy: 2.1 + Math.random() * 1.8,
@@ -839,13 +1181,20 @@
       life: 1.0
     });
   }
-  setInterval(() => { if (finaleShown && Math.random() < 0.5) spawnMeteor(); }, 4200);
+  setInterval(() => { if ((finale1Shown || finale2Shown) && Math.random() < 0.5) spawnMeteor(); }, 4200);
 
   function smoothstep(e0, e1, x) {
     const u = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
     return u * u * (3 - 2 * u);
   }
+  function smootherstep(u) {
+    const x = Math.max(0, Math.min(1, u));
+    return x * x * x * (x * (x * 6 - 15) + 10);
+  }
 
+  // =========================================================================
+  // 6. HIGH-PRECISION CELESTIAL RENDERERS (STARS + REAL PHASED MOON)
+  // =========================================================================
   function drawRealDepthStar(x, y, coreR, auraR, rgb, alpha, closeness) {
     const [r, g, b] = rgb;
     const g1 = ctx.createRadialGradient(x, y, 0, x, y, auraR);
@@ -881,30 +1230,97 @@
     ctx.beginPath(); ctx.arc(x, y, coreR * (1.2 + closeness * 0.9), 0, Math.PI * 2); ctx.fill();
   }
 
+  // Photorealistic Moon renderer supporting ANY lunar phase (0.0 New -> 0.5 Full -> 0.885 12% Waning Crescent!)
+  function drawPhasedMoon(mx, my, mr, phaseCycle, mAlpha, tiltRad) {
+    const p = ((phaseCycle % 1) + 1) % 1;
+    const illum = (1 - Math.cos(p * Math.PI * 2)) * 0.5; // 0 = New, 1 = Full, ~0.12 = 12% Crescent
+
+    // 1. Atmospheric lunar aura (scales naturally with illumination!)
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    const auraRadius = mr * (2.8 + illum * 2.4);
+    const auraStrength = 0.22 + illum * 0.38;
+    const mg = ctx.createRadialGradient(mx, my, mr * 0.35, mx, my, auraRadius);
+    mg.addColorStop(0.00, `rgba(255, 246, 218, ${(auraStrength * mAlpha).toFixed(3)})`);
+    mg.addColorStop(0.28, `rgba(245, 226, 184, ${(auraStrength * 0.48 * mAlpha).toFixed(3)})`);
+    mg.addColorStop(0.60, `rgba(145, 192, 252, ${(auraStrength * 0.22 * mAlpha).toFixed(3)})`);
+    mg.addColorStop(1.00, 'rgba(15, 38, 90, 0)');
+    ctx.fillStyle = mg;
+    ctx.beginPath(); ctx.arc(mx, my, auraRadius, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // 2. Moon disc with Earthshine + exact spherical geometric terminator
+    ctx.save();
+    ctx.translate(mx, my);
+    ctx.rotate(tiltRad || 0);
+    ctx.globalAlpha = mAlpha;
+    ctx.beginPath();
+    ctx.arc(0, 0, mr, 0, Math.PI * 2);
+    ctx.clip();
+
+    // Soft silver-indigo Earthshine dark side (gives realistic 3D crescent depth!)
+    const darkGrad = ctx.createRadialGradient(-mr * 0.15, -mr * 0.15, 1, 0, 0, mr * 1.15);
+    darkGrad.addColorStop(0, '#18274a');
+    darkGrad.addColorStop(0.7, '#0d1730');
+    darkGrad.addColorStop(1, '#070e20');
+    ctx.fillStyle = darkGrad;
+    ctx.fillRect(-mr, -mr, mr * 2, mr * 2);
+
+    // Subtle rim glow on earthshine edge
+    ctx.strokeStyle = 'rgba(176, 206, 255, 0.22)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(0, 0, mr - 0.6, 0, Math.PI * 2); ctx.stroke();
+
+    // Build exact lit silhouette path
+    if (illum > 0.005) {
+      ctx.save();
+      ctx.beginPath();
+      if (illum > 0.992) {
+        ctx.arc(0, 0, mr + 0.5, 0, Math.PI * 2);
+      } else {
+        const isWaxing = p < 0.5;
+        const termX = Math.cos(p * Math.PI * 2) * mr; // +mr at New, 0 at Quarter, -mr at Full
+        const absTerm = Math.max(0.4, Math.abs(termX));
+        if (isWaxing) {
+          // Right limb sunlit
+          ctx.arc(0, 0, mr, -Math.PI * 0.5, Math.PI * 0.5, false);
+          // Terminator from bottom to top
+          ctx.ellipse(0, 0, absTerm, mr, 0, Math.PI * 0.5, -Math.PI * 0.5, p < 0.25);
+        } else {
+          // Left limb sunlit (Waning Crescent lives here!)
+          ctx.arc(0, 0, mr, Math.PI * 0.5, -Math.PI * 0.5, false);
+          // Terminator from top to bottom
+          ctx.ellipse(0, 0, absTerm, mr, 0, -Math.PI * 0.5, Math.PI * 0.5, p > 0.75);
+        }
+        ctx.closePath();
+      }
+      ctx.clip();
+
+      const md = ctx.createRadialGradient(-mr * 0.25, -mr * 0.25, 2, 0, 0, mr * 1.15);
+      md.addColorStop(0, '#fffef8');
+      md.addColorStop(0.58, '#f7e9c7');
+      md.addColorStop(1, '#c5ad7b');
+      ctx.fillStyle = md;
+      ctx.fillRect(-mr, -mr, mr * 2, mr * 2);
+
+      const mSpots = [[-0.28, -0.22, 0.36, 0.15], [0.26, 0.06, 0.34, 0.14], [-0.10, 0.24, 0.28, 0.10], [0.14, -0.30, 0.26, 0.11]];
+      for (const [dx, dy, sr, sop] of mSpots) {
+        const sg = ctx.createRadialGradient(dx * mr, dy * mr, 0, dx * mr, dy * mr, sr * mr);
+        sg.addColorStop(0, `rgba(76, 88, 118, ${sop})`);
+        sg.addColorStop(1, 'rgba(76, 88, 118, 0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath(); ctx.arc(dx * mr, dy * mr, sr * mr, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 7. MAIN RENDER LOOP (SCENE 1 + SCENE 2 365-DAY TIME-LAPSE)
+  // =========================================================================
   function render() {
     tick++;
-    const t = !journeyActive ? 0 : (forcedTime !== null ? forcedTime : (performance.now() - startTime) / 1000);
-    const camZ = getCamZ(t);
-    const journeyProgress = 1.0 - (camZ / Z_START);
-
-    // Finale triggers cleanly once the Full Supermoon finishes sweeping in!
-    if (journeyActive && t >= 13.4 && !ascottShown) {
-      ascottShown = true;
-      if (forcedTime !== null) ascottHorizon.style.transition = 'none';
-      ascottHorizon.classList.add('show');
-    }
-    if (journeyActive && t >= 13.9 && !finaleShown) {
-      finaleShown = true;
-      if (forcedTime !== null) {
-        [finEye, finMain, finSub, finLine].forEach(el => { el.style.transition = 'none'; el.classList.add('show'); });
-      } else {
-        finaleTimers.push(setTimeout(() => finEye.classList.add('show'), 120));
-        finaleTimers.push(setTimeout(() => finMain.classList.add('show'), 520));
-        finaleTimers.push(setTimeout(() => { finSub.classList.add('show'); spawnMeteor(); }, 1050));
-        finaleTimers.push(setTimeout(() => { finLine.classList.add('show'); startFinalePiano(); }, 1550));
-      }
-    }
-
     lookX += (targetLookX - lookX) * 0.04;
     lookY += (targetLookY - lookY) * 0.04;
     const swayX = Math.sin(tick * 0.0065) * 9 + lookX;
@@ -913,8 +1329,56 @@
     const cy = H * 0.34 + swayY;
     const span = Math.min(W, H) * 0.92;
 
+    if (activeScene === 1) {
+      renderScene1(cx, cy, span, swayX, swayY);
+    } else {
+      renderScene2(cx, cy, span, swayX, swayY);
+    }
+
+    // Shooting Stars after either Scene settles
+    for (let i = meteors.length - 1; i >= 0; i--) {
+      const m = meteors[i];
+      m.x += m.vx; m.y += m.vy; m.life -= 0.017;
+      if (m.life <= 0) { meteors.splice(i, 1); continue; }
+      const tx = m.x - m.vx * (m.len / 8);
+      const ty = m.y - m.vy * (m.len / 8);
+      const mg = ctx.createLinearGradient(tx, ty, m.x, m.y);
+      mg.addColorStop(0, 'rgba(200,230,255,0)');
+      mg.addColorStop(1, `rgba(255,246,218,${(m.life * 0.9).toFixed(2)})`);
+      ctx.strokeStyle = mg;
+      ctx.lineWidth = 1.7;
+      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(m.x, m.y); ctx.stroke();
+    }
+
+    if (!isForced) requestAnimationFrame(render);
+  }
+
+  // ---------------- SCENE 1: 5 DEC 2025 3D REVERSE SPACE PULL-BACK ----------------
+  function renderScene1(cx, cy, span, swayX, swayY) {
+    const t = !journeyActive ? 0 : (forcedTime !== null ? forcedTime : (performance.now() - startTime) / 1000);
+    const camZ = getCamZ(t);
+    const journeyProgress = 1.0 - (camZ / Z_START);
+
+    if (journeyActive && t >= 13.4 && !ascottShown) {
+      ascottShown = true;
+      if (forcedTime !== null) ascottHorizon.style.transition = 'none';
+      ascottHorizon.classList.add('show');
+    }
+    if (journeyActive && t >= 13.9 && !finale1Shown) {
+      finale1Shown = true;
+      if (forcedTime !== null) {
+        [finEye, finMain, finSub, finLine, oneYearBtn].forEach(el => { el.style.transition = 'none'; el.classList.add('show'); });
+      } else {
+        finaleTimers.push(setTimeout(() => finEye.classList.add('show'), 120));
+        finaleTimers.push(setTimeout(() => finMain.classList.add('show'), 520));
+        finaleTimers.push(setTimeout(() => { finSub.classList.add('show'); spawnMeteor(); }, 1050));
+        finaleTimers.push(setTimeout(() => { finLine.classList.add('show'); startFinalePiano(); }, 1550));
+        finaleTimers.push(setTimeout(() => oneYearBtn.classList.add('show'), 2500));
+      }
+    }
+
     // 1. Deep Velvet Cosmic Sky
-    const moonPresence = smoothstep(MOON_OBJ.z + 2.0, 1.0, camZ);
+    const moonPresence = smoothstep(MOON_2025.z + 2.0, 1.0, camZ);
     const bg = ctx.createRadialGradient(cx, cy * 0.9, 0, W * 0.5, H * 0.45, Math.max(W, H) * 0.95);
     bg.addColorStop(0.0, `rgb(${Math.round(5 + journeyProgress * 7 + moonPresence * 5)}, ${Math.round(12 + journeyProgress * 20 + moonPresence * 8)}, ${Math.round(30 + journeyProgress * 38 + moonPresence * 14)})`);
     bg.addColorStop(0.55, `rgb(${Math.round(3 + journeyProgress * 4)}, ${Math.round(8 + journeyProgress * 12)}, ${Math.round(22 + journeyProgress * 24)})`);
@@ -922,7 +1386,7 @@
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // 1b. Ultra-deep tranquil star dust (visible even on the Opening Hook screen!)
+    // 1b. Ultra-deep star dust
     for (let i = 0; i < deepDust.length; i++) {
       const d = deepDust[i];
       const tw = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(tick * d.speed + d.phase));
@@ -937,7 +1401,7 @@
     // 2. Real 3D Milky Way Nebulae
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
-    for (const m of mwClouds) {
+    for (const m of mwClouds2025) {
       const dz = m.z - camZ;
       if (dz <= 4) continue;
       const pScale = m.z / dz;
@@ -954,9 +1418,9 @@
     }
     ctx.restore();
 
-    // 3. REAL 3D BACKGROUND STARS (Big soft bokeh close to lens -> crisp pinpoints in distance!)
-    for (let i = 0; i < bgStars.length; i++) {
-      const s = bgStars[i];
+    // 3. Real 3D Background Stars
+    for (let i = 0; i < bgStars2025.length; i++) {
+      const s = bgStars2025[i];
       const dz = s.z - camZ;
       if (dz <= 0.55) continue;
 
@@ -988,14 +1452,14 @@
       }
     }
 
-    // 4. Whisper-thin Real Constellation Lines
+    // 4. Whisper-thin 2025 Constellation Lines
     const lineAlpha = smoothstep(15, 1.5, camZ) * 0.15;
     if (lineAlpha > 0.004) {
       ctx.save();
       ctx.strokeStyle = `rgba(205, 228, 255, ${lineAlpha.toFixed(3)})`;
       ctx.lineWidth = 0.85;
       ctx.beginPath();
-      for (const l of constLines) {
+      for (const l of constLines2025) {
         ctx.moveTo(cx + l[0] * span, cy + l[1] * span);
         ctx.lineTo(cx + l[2] * span, cy + l[3] * span);
       }
@@ -1003,16 +1467,15 @@
       ctx.restore();
     }
 
-    // 5. THE 7 HERO STARS — PASS HUGE BY THE LENS + TRIGGER MOVIE WHOOSH & SPOKEN STAR NAME!
+    // 5. The 7 Hero Stars of 5 Dec 2025
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
-    for (let i = 0; i < heroStars.length; i++) {
-      const h = heroStars[i];
+    for (let i = 0; i < heroStars2025.length; i++) {
+      const h = heroStars2025[i];
       const dz = h.z - camZ;
       if (dz <= 0.7) continue;
 
-      // Trigger cinematic Doppler whoosh + warm chime + echoing spoken star name the moment it sweeps in!
-      if (journeyActive && forcedTime === null && !h.triggered && dz > 1.2) {
+      if (journeyActive && !isForced && !h.triggered && dz > 1.2) {
         h.triggered = true;
         playStarPassBy(h.id, h.note, h.nx, false);
       }
@@ -1052,53 +1515,24 @@
     }
     ctx.restore();
 
-    // 6. FINALE: FULL SUPERMOON SWEEPING MASSIVE PAST THE LENS + GRAND SWELL + SPOKEN "FULL SUPERMOON"
-    const moonDz = MOON_OBJ.z - camZ;
+    // 6. Full Supermoon of 5 Dec 2025
+    const moonDz = MOON_2025.z - camZ;
     if (moonDz > 0.65) {
-      if (journeyActive && forcedTime === null && !MOON_OBJ.triggered && moonDz > 1.0) {
-        MOON_OBJ.triggered = true;
-        playStarPassBy('moon', 220, MOON_OBJ.nx, true);
+      if (journeyActive && !isForced && !MOON_2025.triggered && moonDz > 1.0) {
+        MOON_2025.triggered = true;
+        playStarPassBy('moon', 220, MOON_2025.nx, true);
       }
 
-      const rawMScale = MOON_OBJ.z / moonDz;
+      const rawMScale = MOON_2025.z / moonDz;
       const xyMScale = 1.0 + (rawMScale - 1.0) * 0.42;
-      const mx = cx + MOON_OBJ.nx * span * xyMScale;
-      const my = cy + MOON_OBJ.ny * span * xyMScale;
+      const mx = cx + MOON_2025.nx * span * xyMScale;
+      const my = cy + MOON_2025.ny * span * xyMScale;
       const baseMoonR = Math.min(W, H) * 0.068;
       const mr = baseMoonR * Math.min(4.2, Math.pow(rawMScale, 0.92));
       const mAlpha = smoothstep(0.65, 2.4, moonDz);
 
       if (mx + mr * 4 > 0 && mx - mr * 4 < W && my + mr * 4 > 0 && my - mr * 4 < H) {
-        ctx.save();
-        ctx.globalCompositeOperation = 'screen';
-        const mg = ctx.createRadialGradient(mx, my, mr * 0.45, mx, my, mr * 5.2);
-        mg.addColorStop(0.00, `rgba(255, 246, 218, ${(0.60 * mAlpha).toFixed(3)})`);
-        mg.addColorStop(0.24, `rgba(245, 226, 184, ${(0.28 * mAlpha).toFixed(3)})`);
-        mg.addColorStop(0.55, `rgba(145, 192, 252, ${(0.12 * mAlpha).toFixed(3)})`);
-        mg.addColorStop(1.00, 'rgba(15, 38, 90, 0)');
-        ctx.fillStyle = mg;
-        ctx.beginPath(); ctx.arc(mx, my, mr * 5.2, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-
-        ctx.save();
-        ctx.globalAlpha = mAlpha;
-        ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.clip();
-        const md = ctx.createRadialGradient(mx - mr * 0.25, my - mr * 0.25, 2, mx, my, mr * 1.15);
-        md.addColorStop(0, '#fffef8');
-        md.addColorStop(0.60, '#f5e7c5');
-        md.addColorStop(1, '#bfa776');
-        ctx.fillStyle = md;
-        ctx.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
-
-        const mSpots = [[-0.28, -0.22, 0.36, 0.15], [0.26, 0.06, 0.34, 0.14], [-0.10, 0.24, 0.28, 0.10], [0.14, -0.30, 0.26, 0.11]];
-        for (const [dx, dy, sr, sop] of mSpots) {
-          const sg = ctx.createRadialGradient(mx + dx * mr, my + dy * mr, 0, mx + dx * mr, my + dy * mr, sr * mr);
-          sg.addColorStop(0, `rgba(76, 88, 118, ${sop})`);
-          sg.addColorStop(1, 'rgba(76, 88, 118, 0)');
-          ctx.fillStyle = sg;
-          ctx.beginPath(); ctx.arc(mx + dx * mr, my + dy * mr, sr * mr, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.restore();
+        drawPhasedMoon(mx, my, mr, 0.5, mAlpha, 0);
 
         const mLabelAlpha = smoothstep(5.2, 9.8, moonDz);
         if (mLabelAlpha > 0.02) {
@@ -1116,23 +1550,308 @@
         }
       }
     }
+  }
 
-    // 7. Shooting Stars after arrival
-    for (let i = meteors.length - 1; i >= 0; i--) {
-      const m = meteors[i];
-      m.x += m.vx; m.y += m.vy; m.life -= 0.017;
-      if (m.life <= 0) { meteors.splice(i, 1); continue; }
-      const tx = m.x - m.vx * (m.len / 8);
-      const ty = m.y - m.vy * (m.len / 8);
-      const mg = ctx.createLinearGradient(tx, ty, m.x, m.y);
-      mg.addColorStop(0, 'rgba(200,230,255,0)');
-      mg.addColorStop(1, `rgba(255,246,218,${(m.life * 0.9).toFixed(2)})`);
-      ctx.strokeStyle = mg;
-      ctx.lineWidth = 1.7;
-      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(m.x, m.y); ctx.stroke();
+  // ---------------- SCENE 2: IMMERSIVE 365-DAY CELESTIAL TIME-LAPSE -> 5 DEC 2026 ----------------
+  function renderScene2(cx, cy, span, swayX, swayY) {
+    const s2 = forcedS2 !== null ? forcedS2 : (performance.now() - s2StartTime) / 1000;
+    const SPIN_START = 0.45;
+    const SPIN_DUR = 8.4;
+    const rawU = Math.max(0, Math.min(1, (s2 - SPIN_START) / SPIN_DUR));
+    const p = smootherstep(rawU); // 0 -> 1 smoothly with 0 velocity at start & end!
+    const spinSpeed = rawU > 0 && rawU < 1 ? 30 * rawU * rawU * (1 - rawU) * (1 - rawU) : 0; // peaks at 1.875 at u=0.5
+
+    const curLstDeg = LST_2025 + LST_DELTA_SPIN * p;
+    const curLstRad = curLstDeg * DEG;
+
+    // Floating 365-Day Chronometer HUD (shown cleanly ONLY during the spin!)
+    const showHud = s2 >= 0.4 && s2 <= 8.85;
+    if (showHud) {
+      if (!timelapseHud.classList.contains('show')) {
+        if (forcedS2 !== null) timelapseHud.style.transition = 'none';
+        timelapseHud.classList.add('show');
+      }
+      const dayVal = Math.max(1, Math.min(365, Math.round(1 + p * 364)));
+      tlDate.textContent = formatDayOffset(p * 365);
+      tlDay.textContent = dayVal >= 365 ? 'Day 365 of 365  •  1 Year Complete' : `Day ${dayVal} of 365`;
+
+      // Trigger crisp Interstellar cosmic clock ticks synchronized with orbital velocity!
+      const bucket = Math.floor(p * 34);
+      if (!isForced && bucket > lastTickBucket && rawU > 0.03 && rawU < 0.97) {
+        lastTickBucket = bucket;
+        playCosmicTick(rawU);
+      }
+    } else if (timelapseHud.classList.contains('show')) {
+      timelapseHud.classList.remove('show');
     }
 
-    if (forcedTime === null) requestAnimationFrame(render);
+    // Trigger 2026 Anniversary Chord + Waning Crescent Voice right as the sky locks in!
+    if (!s2BloomTriggered && s2 >= 8.75) {
+      s2BloomTriggered = true;
+      if (!isForced) playAnniversaryBloom();
+    }
+
+    // Trigger 2026 Finale Title cleanly once the new winter sky settles!
+    if (!finale2Shown && s2 >= 9.4) {
+      finale2Shown = true;
+      setFinaleCopy(2026);
+      finaleStage.classList.remove('dissolve');
+      if (forcedS2 !== null) {
+        [finEye, finMain, finSub, finLine].forEach(el => { el.style.transition = 'none'; el.classList.add('show'); });
+        oneYearBtn.classList.remove('show');
+      } else {
+        finaleTimers.push(setTimeout(() => finEye.classList.add('show'), 120));
+        finaleTimers.push(setTimeout(() => finMain.classList.add('show'), 520));
+        finaleTimers.push(setTimeout(() => { finSub.classList.add('show'); spawnMeteor(); }, 1050));
+        finaleTimers.push(setTimeout(() => { finLine.classList.add('show'); startFinalePiano(); }, 1550));
+      }
+    }
+
+    // 1. Atmospheric Sky Palette — subtly deepens from 2025 royal sapphire to 2026 crisp winter indigo + orbital glow!
+    const bg = ctx.createRadialGradient(cx, cy * 0.88, 0, W * 0.5, H * 0.45, Math.max(W, H) * 0.95);
+    const warpGlow = spinSpeed * 8;
+    const r0 = Math.round(17 - p * 6 + warpGlow * 0.5);
+    const g0 = Math.round(40 - p * 12 + warpGlow * 0.8);
+    const b0 = Math.round(82 - p * 10 + warpGlow * 1.4);
+    bg.addColorStop(0.0, `rgb(${r0}, ${g0}, ${b0})`);
+    bg.addColorStop(0.55, `rgb(${Math.round(7 - p * 2)}, ${Math.round(20 - p * 6)}, ${Math.round(46 - p * 4)})`);
+    bg.addColorStop(1.0, '#010510');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // 1b. Ultra-deep tranquil star dust
+    for (let i = 0; i < deepDust.length; i++) {
+      const d = deepDust[i];
+      const tw = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(tick * d.speed + d.phase));
+      ctx.fillStyle = d.warm
+        ? `rgba(255, 240, 205, ${(tw * 0.58).toFixed(2)})`
+        : `rgba(205, 226, 255, ${(tw * 0.52).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(d.fx * W + swayX * 0.25, d.fy * H + swayY * 0.25, d.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 2. Real Rotating Milky Way Nebulae (projected live at curLstDeg!)
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    for (let i = 0; i < MW_RAW.length; i++) {
+      const [ra, dec, s] = MW_RAW[i];
+      const proj = eqToNormAt(ra, dec, curLstDeg);
+      if (!proj) continue;
+      const mx = cx + proj.nx * 0.84 * span;
+      const my = cy + proj.ny * 0.84 * span;
+      const rad = Math.min(W, H) * 0.38;
+      const g = ctx.createRadialGradient(mx, my, 0, mx, my, rad);
+      g.addColorStop(0.0, `rgba(116, 168, 246, ${(s * 0.30).toFixed(3)})`);
+      g.addColorStop(0.5, `rgba(54, 102, 208, ${(s * 0.14).toFixed(3)})`);
+      g.addColorStop(1.0, 'rgba(12, 32, 80, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(mx, my, rad, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+
+    // 3. REAL ROTATING STARS + SILKY CURVED GOLDEN-SAPPHIRE STAR TRAILS!
+    const trailDeg = Math.min(30, spinSpeed * 13.5);
+    const trailRad = trailDeg * DEG;
+    const isSpinning = trailDeg > 0.35;
+
+    ctx.lineCap = 'round';
+    for (let i = 0; i < liveCatalog.length; i++) {
+      const s = liveCatalog[i];
+      const pNow = fastProject(s, curLstRad);
+      if (!pNow) continue;
+      const sx = cx + pNow.nx * span;
+      const sy = cy + pNow.ny * span;
+      if (sx < -60 || sx > W + 60 || sy < -60 || sy > H + 60) continue;
+
+      const tw = 0.80 + 0.20 * Math.sin(tick * s.twSpeed + s.phase);
+      const [r, g, b] = s.rgb;
+      const op = Math.min(0.95, (0.32 + (5.4 - s.mag) * 0.14) * tw);
+
+      if (isSpinning && s.mag < 4.55) {
+        const pMid = fastProject(s, curLstRad - trailRad * 0.5);
+        const pTail = fastProject(s, curLstRad - trailRad);
+        if (pMid && pTail) {
+          const tx = cx + pTail.nx * span;
+          const ty = cy + pTail.ny * span;
+          const mx = cx + pMid.nx * span;
+          const my = cy + pMid.ny * span;
+          // Control point for true smooth curve through midpoint
+          const cpx = 2 * mx - 0.5 * (sx + tx);
+          const cpy = 2 * my - 0.5 * (sy + ty);
+          const grad = ctx.createLinearGradient(tx, ty, sx, sy);
+          grad.addColorStop(0.0, `rgba(${r}, ${g}, ${b}, 0)`);
+          grad.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, ${(op * 0.45).toFixed(2)})`);
+          grad.addColorStop(1.0, `rgba(255, 250, 236, ${Math.min(1, op * 0.96).toFixed(2)})`);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = Math.max(0.85, s.baseR * 1.15);
+          ctx.beginPath();
+          ctx.moveTo(tx, ty);
+          ctx.quadraticCurveTo(cpx, cpy, sx, sy);
+          ctx.stroke();
+        }
+      }
+
+      // Crisp star head
+      if (s.mag <= 2.35 && !isSpinning) {
+        const halo = s.baseR * 3.4;
+        const hg = ctx.createRadialGradient(sx, sy, 0, sx, sy, halo);
+        hg.addColorStop(0.0, `rgba(255, 251, 240, ${op.toFixed(2)})`);
+        hg.addColorStop(0.35, `rgba(${r}, ${g}, ${b}, ${(op * 0.45).toFixed(2)})`);
+        hg.addColorStop(1.0, `rgba(${r}, ${g}, ${b}, 0)`);
+        ctx.fillStyle = hg;
+        ctx.beginPath(); ctx.arc(sx, sy, halo, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${op.toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(sx, sy, s.baseR * (isSpinning ? 0.95 : 1.0), 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // 4. Constellation Lines: 2025 fades out at takeoff -> 2026 winter constellations fade in on lock-in!
+    const line25Alpha = (1 - smoothstep(0.0, 0.9, s2)) * 0.15;
+    if (line25Alpha > 0.004) {
+      ctx.save();
+      ctx.strokeStyle = `rgba(205, 228, 255, ${line25Alpha.toFixed(3)})`;
+      ctx.lineWidth = 0.85;
+      ctx.beginPath();
+      for (const l of constLines2025) {
+        ctx.moveTo(cx + l[0] * span, cy + l[1] * span);
+        ctx.lineTo(cx + l[2] * span, cy + l[3] * span);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    const line26Alpha = smoothstep(8.3, 9.8, s2) * 0.17;
+    if (line26Alpha > 0.004) {
+      ctx.save();
+      ctx.strokeStyle = `rgba(210, 232, 255, ${line26Alpha.toFixed(3)})`;
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      for (const l of constLines2026) {
+        ctx.moveTo(cx + l[0] * span, cy + l[1] * span);
+        ctx.lineTo(cx + l[2] * span, cy + l[3] * span);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 5a. 2025 Hero Stars fade gracefully into the spinning sky at takeoff
+    const hero25Fade = 1 - smoothstep(0.1, 1.0, s2);
+    if (hero25Fade > 0.01) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      for (const h of heroStars2025) {
+        const sx = cx + h.nx * span;
+        const sy = cy + h.ny * span;
+        drawRealDepthStar(sx, sy, 2.7, 32, h.rgb, hero25Fade, 0);
+      }
+      ctx.restore();
+    }
+
+    // 5b. 2026 Hero Stars bloom warmly one-by-one as 5 December 2026 locks into stillness!
+    if (s2 >= 8.35) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      for (let i = 0; i < heroStars2026.length; i++) {
+        const h = heroStars2026[i];
+        const bloom = smoothstep(8.45 + h.delay, 9.45 + h.delay, s2);
+        if (bloom <= 0.01) continue;
+
+        if (!isForced && !h.chimed && bloom > 0.15) {
+          h.chimed = true;
+          playSoftChime(h.note);
+        }
+
+        const sx = cx + h.nx * span;
+        const sy = cy + h.ny * span;
+        const pulse = 0.90 + 0.10 * Math.sin(tick * 0.045 + h.glowSeed);
+        const popGlow = Math.sin(Math.min(1, bloom) * Math.PI) * 0.35; // brief warm bloom pulse on arrival!
+        const coreR = (h.id === 'sirius' ? 3.4 : 2.8) * (1 + popGlow) * pulse;
+        const auraR = (28 + coreR * 5.2) * (1 + popGlow * 0.5) * pulse;
+
+        // Pleiades special subtle 7-sister diamond cluster sparkle!
+        if (h.id === 'pleiades') {
+          const sisters = [[-6, -3], [5, -4], [-4, 5], [6, 3], [0, -7], [-8, 2]];
+          for (const [ox, oy] of sisters) {
+            ctx.fillStyle = `rgba(215, 236, 255, ${(bloom * 0.72).toFixed(2)})`;
+            ctx.beginPath(); ctx.arc(sx + ox, sy + oy, 1.35, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        drawRealDepthStar(sx, sy, coreR, auraR, h.rgb, bloom, popGlow * 0.5);
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.textAlign = 'center';
+        ctx.shadowColor = 'rgba(2, 6, 18, 0.98)';
+        ctx.shadowBlur = 10;
+        ctx.font = 'italic 500 14.5px "Cormorant Garamond", Georgia, serif';
+        ctx.fillStyle = `rgba(253, 236, 192, ${(bloom * 0.92).toFixed(3)})`;
+        ctx.fillText(`✧ ${h.name}`, sx, sy - Math.min(36, coreR * 2.2) - 10);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    // 6. THE MOON'S 12-MONTH METAMORPHOSIS: 100% Full Supermoon (2025) -> 12% Waning Crescent Moon (2026)!
+    // Sweeps in a graceful celestial arc from upper-right to upper-left while cycling through lunar phases!
+    const moonNx = MOON_2025.nx + (MOON_2026.nx - MOON_2025.nx) * p;
+    const moonArcLift = Math.sin(p * Math.PI) * -0.14;
+    const moonNy = MOON_2025.ny + (MOON_2026.ny - MOON_2025.ny) * p + moonArcLift;
+    const mx = cx + moonNx * span;
+    const my = cy + moonNy * span;
+    const mr = Math.min(W, H) * 0.068;
+
+    // 4 visible complete lunar cycles + arrival at 0.885 (~12% Waning Crescent Moon on 5 Dec 2026!)
+    const curMoonPhase = 0.5 + p * (4.0 + (MOON_2026.phase - 0.5));
+    const crescentTilt = p * -0.42; // Natural graceful Dhaka December crescent tilt!
+
+    // Subtle luminous orbital ribbon trail behind the Moon while moving
+    if (spinSpeed > 0.08) {
+      ctx.save();
+      const prevP = Math.max(0, p - 0.045 * spinSpeed);
+      const pmx = cx + (MOON_2025.nx + (MOON_2026.nx - MOON_2025.nx) * prevP) * span;
+      const pmy = cy + (MOON_2025.ny + (MOON_2026.ny - MOON_2025.ny) * prevP + Math.sin(prevP * Math.PI) * -0.14) * span;
+      const mg = ctx.createLinearGradient(pmx, pmy, mx, my);
+      mg.addColorStop(0, 'rgba(245, 224, 172, 0)');
+      mg.addColorStop(1, `rgba(255, 240, 200, ${(Math.min(0.32, spinSpeed * 0.18)).toFixed(3)})`);
+      ctx.strokeStyle = mg;
+      ctx.lineWidth = mr * 0.55;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(pmx, pmy); ctx.lineTo(mx, my); ctx.stroke();
+      ctx.restore();
+    }
+
+    drawPhasedMoon(mx, my, mr, curMoonPhase, 1.0, crescentTilt);
+
+    // 2025 Moon label fades out at takeoff; 2026 Waning Crescent label blooms cleanly on lock-in!
+    const m25Lbl = 1 - smoothstep(0.0, 0.65, s2);
+    if (m25Lbl > 0.02) {
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.shadowColor = 'rgba(2, 6, 18, 0.96)';
+      ctx.shadowBlur = 10;
+      ctx.font = 'italic 500 14.5px "Cormorant Garamond", Georgia, serif';
+      ctx.fillStyle = `rgba(252, 238, 200, ${(0.92 * m25Lbl).toFixed(3)})`;
+      ctx.fillText('✧ Full Supermoon', mx, my + mr + 19);
+      ctx.restore();
+    }
+
+    const m26Lbl = smoothstep(8.6, 9.6, s2);
+    if (m26Lbl > 0.02) {
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.shadowColor = 'rgba(2, 6, 18, 0.96)';
+      ctx.shadowBlur = 10;
+      ctx.font = 'italic 500 14.5px "Cormorant Garamond", Georgia, serif';
+      ctx.fillStyle = `rgba(252, 238, 200, ${(0.94 * m26Lbl).toFixed(3)})`;
+      ctx.fillText('✧ Waning Crescent', mx, my + mr + 19);
+      ctx.font = '400 8.5px Montserrat, sans-serif';
+      ctx.fillStyle = `rgba(202, 224, 255, ${(0.82 * m26Lbl).toFixed(3)})`;
+      ctx.fillText('12% ILLUMINATED', mx, my + mr + 33);
+      ctx.restore();
+    }
   }
 
   ready = true;
