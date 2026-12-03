@@ -304,6 +304,50 @@
   }
   .finale-sub.show { opacity: 1; transform: translateY(0); filter: blur(0); }
 
+  /* Scene 2 Poetic Typewriter Mode */
+  .finale-sub.poetic-type {
+    font-size: clamp(17.5px, 4.5vw, 26px);
+    line-height: 1.46;
+    letter-spacing: 0.4px;
+    max-width: min(460px, 88vw);
+    margin-top: 10px;
+    min-height: 4.5em;
+    color: rgba(248, 244, 234, 0.93);
+    text-shadow: 0 2px 22px rgba(2, 6, 18, 0.98);
+    transition: opacity 0.6s ease;
+    transform: none;
+    filter: none;
+  }
+  .poem-l1 {
+    display: block;
+    color: rgba(242, 238, 228, 0.90);
+    font-weight: 400;
+  }
+  .poem-l2 {
+    display: block;
+    margin-top: 7px;
+    font-size: 1.12em;
+    font-weight: 500;
+    color: #fae1a4;
+    text-shadow: 0 0 32px rgba(245, 214, 144, 0.48), 0 3px 22px rgba(2, 6, 18, 0.98);
+  }
+  .type-caret {
+    display: inline-block;
+    width: 1.8px;
+    height: 0.95em;
+    margin-left: 3px;
+    vertical-align: -0.1em;
+    background: #fae2a6;
+    box-shadow: 0 0 10px rgba(250, 226, 166, 0.9);
+    animation: caretBlink 0.78s ease-in-out infinite;
+    transition: opacity 1.1s ease;
+  }
+  .type-caret.done { opacity: 0; animation: none; }
+  @keyframes caretBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.12; }
+  }
+
   .finale-hairline {
     width: 0;
     height: 1px;
@@ -904,6 +948,48 @@
     osc.start(now); osc.stop(now + 0.08);
   }
 
+  // Tactile vintage cinema typewriter keystroke sound (soft mechanical click + warm woody resonance)
+  function playTypeKeySound(isSoftSpace) {
+    if (!audioCtx || muted) return;
+    const now = audioCtx.currentTime;
+    const pitchJitter = 0.92 + Math.random() * 0.16;
+
+    // 1. Delicate crisp keystroke click from noise burst
+    if (noiseBuf) {
+      const src = audioCtx.createBufferSource();
+      src.buffer = noiseBuf;
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime((isSoftSpace ? 1450 : 2750) * pitchJitter, now);
+      bp.Q.setValueAtTime(3.2, now);
+
+      const ng = audioCtx.createGain();
+      const amp = (isSoftSpace ? 0.055 : 0.11) * (0.85 + Math.random() * 0.3);
+      ng.gain.setValueAtTime(0.0001, now);
+      ng.gain.exponentialRampToValueAtTime(amp, now + 0.0025);
+      ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.024);
+
+      src.connect(bp); bp.connect(ng);
+      ng.connect(masterGain);
+      ng.connect(reverbNode);
+      src.start(now, Math.random() * 1.8, 0.04);
+    }
+
+    // 2. Subtle warm woody typewriter body resonance
+    if (!isSoftSpace) {
+      const osc = audioCtx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(215 * pitchJitter, now);
+      osc.frequency.exponentialRampToValueAtTime(98, now + 0.022);
+      const og = audioCtx.createGain();
+      og.gain.setValueAtTime(0.0001, now);
+      og.gain.exponentialRampToValueAtTime(0.042, now + 0.002);
+      og.gain.exponentialRampToValueAtTime(0.0001, now + 0.026);
+      osc.connect(og); og.connect(masterGain);
+      osc.start(now); osc.stop(now + 0.032);
+    }
+  }
+
   function playSoftChime(freq) {
     if (!audioCtx || muted) return;
     const now = audioCtx.currentTime;
@@ -1047,20 +1133,94 @@
   let finaleTimers = [];
   let tick = 0;
 
+  const POEM_LINE_1 = 'Tonight, new stars shine above us — the ones from a year ago have drifted away.';
+  const POEM_LINE_2 = 'Yet here you are… and here we will stay, InShaAllah.';
+  let typeRunId = 0;
+
   function clearFinaleTimers() {
+    typeRunId++;
     finaleTimers.forEach(clearTimeout);
     finaleTimers = [];
+  }
+
+  function renderPoemInstant() {
+    finSub.classList.add('poetic-type');
+    finSub.innerHTML = `<span class="poem-l1">${POEM_LINE_1}</span><span class="poem-l2">${POEM_LINE_2}</span>`;
+  }
+
+  function startPoeticTypewriter(onComplete) {
+    const runId = ++typeRunId;
+    finSub.classList.add('poetic-type', 'show');
+    finSub.innerHTML = '<span class="poem-l1" id="poemL1"></span><span class="poem-l2" id="poemL2"></span>';
+    const l1El = document.getElementById('poemL1');
+    const l2El = document.getElementById('poemL2');
+    const caret = document.createElement('span');
+    caret.className = 'type-caret';
+    l1El.appendChild(caret);
+
+    let stage = 1;
+    let idx = 0;
+
+    function step() {
+      if (runId !== typeRunId) return;
+
+      if (stage === 1) {
+        if (idx < POEM_LINE_1.length) {
+          const ch = POEM_LINE_1[idx++];
+          l1El.insertBefore(document.createTextNode(ch), caret);
+          if (ch !== ' ') playTypeKeySound(false);
+          else playTypeKeySound(true);
+
+          let delay = 44 + Math.random() * 24;
+          if (ch === ',' || ch === '—') delay += 260;
+          else if (ch === '.') delay += 180;
+          finaleTimers.push(setTimeout(step, delay));
+        } else {
+          // Heartfelt breath pause before Line 2!
+          stage = 2;
+          idx = 0;
+          finaleTimers.push(setTimeout(() => {
+            if (runId !== typeRunId) return;
+            l2El.appendChild(caret);
+            step();
+          }, 680));
+        }
+      } else {
+        if (idx < POEM_LINE_2.length) {
+          const ch = POEM_LINE_2[idx++];
+          l2El.insertBefore(document.createTextNode(ch), caret);
+          if (ch !== ' ') playTypeKeySound(false);
+          else playTypeKeySound(true);
+
+          let delay = 52 + Math.random() * 28; // Slightly slower, more intimate pacing on the promise!
+          if (ch === '…') delay += 420;
+          else if (ch === ',') delay += 280;
+          finaleTimers.push(setTimeout(step, delay));
+        } else {
+          // Warm closing chord shimmer + caret gently fades away
+          playSoftChime(440.0);
+          finaleTimers.push(setTimeout(() => playSoftChime(554.37), 160));
+          finaleTimers.push(setTimeout(() => playSoftChime(659.25), 320));
+          finaleTimers.push(setTimeout(() => caret.classList.add('done'), 1300));
+          if (onComplete) onComplete();
+        }
+      }
+    }
+
+    finaleTimers.push(setTimeout(step, 260));
   }
 
   function setFinaleCopy(year) {
     if (year === 2025) {
       finEye.innerHTML = '5 December 2025 &nbsp;&#x2022;&nbsp; 3:00 PM &nbsp;&#x2022;&nbsp; Dhaka';
       finMain.textContent = 'The Sky of 5th December 2025';
+      finSub.classList.remove('poetic-type');
       finSub.textContent = 'when we said Qubool';
     } else {
       finEye.innerHTML = '5 Dec 2026 &nbsp;&#x2022;&nbsp; 1st Anniversary &nbsp;&#x2022;&nbsp; Dhaka';
       finMain.textContent = 'The Sky After One Year';
-      finSub.textContent = '365 nights later, still you';
+      finSub.classList.add('poetic-type');
+      finSub.innerHTML = '';
     }
   }
 
@@ -1591,19 +1751,27 @@
       if (!isForced) playAnniversaryBloom();
     }
 
-    // Trigger 2026 Finale Title cleanly once the new winter sky settles!
+    // Trigger 2026 Finale Title + Intimate Poetic Typewriter once the new winter sky settles!
     if (!finale2Shown && s2 >= 9.4) {
       finale2Shown = true;
       setFinaleCopy(2026);
       finaleStage.classList.remove('dissolve');
       if (forcedS2 !== null) {
+        renderPoemInstant();
         [finEye, finMain, finSub, finLine].forEach(el => { el.style.transition = 'none'; el.classList.add('show'); });
         oneYearBtn.classList.remove('show');
       } else {
         finaleTimers.push(setTimeout(() => finEye.classList.add('show'), 120));
         finaleTimers.push(setTimeout(() => finMain.classList.add('show'), 520));
-        finaleTimers.push(setTimeout(() => { finSub.classList.add('show'); spawnMeteor(); }, 1050));
-        finaleTimers.push(setTimeout(() => { finLine.classList.add('show'); startFinalePiano(); }, 1550));
+        finaleTimers.push(setTimeout(() => {
+          startPoeticTypewriter(() => {
+            spawnMeteor();
+            finaleTimers.push(setTimeout(() => {
+              finLine.classList.add('show');
+              startFinalePiano();
+            }, 450));
+          });
+        }, 1250));
       }
     }
 
