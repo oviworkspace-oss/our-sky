@@ -41,15 +41,64 @@
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background: radial-gradient(circle at 50% 48%, transparent 50%, rgba(1, 5, 16, 0.72) 100%);
+    background: radial-gradient(circle at 50% 45%, transparent 48%, rgba(1, 5, 16, 0.72) 100%);
   }
 
-  /* ==================== HOOKED STORYTELLING NARRATION (Bottom-Center) ==================== */
+  /* ==================== SUBTLE TINY ASCOTT PALACE CUTOUT AT VERY BOTTOM ==================== */
+  .ascott-horizon {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity 2.0s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ascott-horizon.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .ascott-mist {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 160px;
+    background: radial-gradient(ellipse at 50% 100%, rgba(70, 128, 224, 0.24) 0%, rgba(6, 16, 38, 0.85) 55%, rgba(2, 6, 18, 0) 100%);
+    z-index: 0;
+  }
+  .ascott-ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 18px;
+    background: linear-gradient(180deg, rgba(3, 8, 20, 0), #030816 55%, #020612 100%);
+    z-index: 2;
+  }
+  .ascott-img {
+    position: relative;
+    z-index: 1;
+    height: clamp(86px, 13vh, 122px);
+    width: auto;
+    display: block;
+    margin-bottom: 4px;
+    filter: drop-shadow(0 -6px 22px rgba(96, 154, 244, 0.25));
+    opacity: 0.94;
+  }
+
+  /* ==================== HOOKED STORYTELLING NARRATION ==================== */
   .narration-stage {
     position: fixed;
     left: 0;
     right: 0;
-    bottom: max(56px, calc(env(safe-area-inset-bottom) + 46px));
+    bottom: max(48px, calc(env(safe-area-inset-bottom) + 38px));
     z-index: 6;
     pointer-events: none;
     display: flex;
@@ -60,132 +109,117 @@
   }
 
   .narration-distance {
-    font-size: clamp(9.5px, 2.5vw, 11.5px);
-    letter-spacing: 4.5px;
+    font-size: clamp(9.5px, 2.4vw, 11.5px);
+    letter-spacing: 4.2px;
     text-transform: uppercase;
-    color: rgba(245, 217, 152, 0.86);
-    margin-bottom: 8px;
-    min-height: 16px;
+    color: rgba(246, 219, 154, 0.88);
+    margin-bottom: 7px;
+    min-height: 15px;
     opacity: 0;
     transform: translateY(6px);
-    transition: opacity 0.9s ease, transform 0.9s ease;
+    transition: opacity 0.75s ease, transform 0.75s ease;
     text-shadow: 0 2px 16px rgba(2, 6, 18, 0.98);
   }
-  .narration-distance.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .narration-distance.show { opacity: 1; transform: translateY(0); }
 
   .narration-line {
-    max-width: 600px;
+    max-width: 580px;
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-style: italic;
-    font-size: clamp(22px, 5.6vw, 34px);
+    font-size: clamp(22px, 5.5vw, 33px);
     font-weight: 400;
-    line-height: 1.38;
+    line-height: 1.35;
     color: #fdf8ec;
     opacity: 0;
-    transform: translateY(10px);
-    filter: blur(5px);
-    transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 1.0s ease;
-    text-shadow: 0 0 28px rgba(245, 212, 138, 0.25), 0 3px 20px rgba(1, 5, 16, 0.98);
+    transform: translateY(9px);
+    filter: blur(4px);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.8s ease;
+    text-shadow: 0 0 26px rgba(245, 212, 138, 0.28), 0 3px 20px rgba(1, 5, 16, 0.98);
   }
-  .narration-line.show {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-  .narration-line em {
-    color: #f6dca0;
-    font-style: italic;
-  }
+  .narration-line.show { opacity: 1; transform: translateY(0); filter: blur(0); }
+  .narration-line em { color: #f7dda2; font-style: italic; }
 
-  /* ==================== FINALE HERO TITLE (Lower-Third Cinema Composition — Zero Overlap with Stars!) ==================== */
+  /* ==================== FINALE HERO TITLE (Sits cleanly right above tiny Ascott silhouette!) ==================== */
   .finale-stage {
     position: fixed;
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: clamp(104px, 15.5vh, 146px);
     z-index: 7;
     pointer-events: none;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-end;
-    padding: 88px 24px max(54px, calc(env(safe-area-inset-bottom) + 42px));
+    padding: 20px 24px 12px;
     text-align: center;
-    background: linear-gradient(180deg, rgba(2, 6, 18, 0) 0%, rgba(2, 6, 18, 0.72) 48%, rgba(2, 6, 18, 0.94) 100%);
-    opacity: 0;
-    transition: opacity 1.8s ease;
   }
-  .finale-stage.show-bg { opacity: 1; }
 
   .finale-eyebrow {
-    font-size: clamp(10px, 2.6vw, 13px);
+    font-size: clamp(9.5px, 2.5vw, 12px);
     font-weight: 400;
-    letter-spacing: 6px;
+    letter-spacing: 5.5px;
     text-transform: uppercase;
     color: rgba(244, 218, 158, 0.92);
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     opacity: 0;
-    transform: translateY(14px);
-    filter: blur(6px);
-    transition: opacity 1.9s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 2.1s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 1.9s ease;
+    transform: translateY(12px);
+    filter: blur(5px);
+    transition: opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 1.6s ease;
     text-shadow: 0 2px 18px rgba(2, 6, 18, 0.98);
   }
   .finale-eyebrow.show { opacity: 1; transform: translateY(0); filter: blur(0); }
 
   .finale-main {
     font-family: 'Cinzel', Georgia, serif;
-    font-size: clamp(24px, 6.2vw, 48px);
+    font-size: clamp(22px, 5.8vw, 44px);
     font-weight: 400;
-    letter-spacing: 4.5px;
-    line-height: 1.32;
+    letter-spacing: 4px;
+    line-height: 1.30;
     color: #fdfaf2;
     opacity: 0;
-    transform: translateY(18px) scale(0.98);
-    filter: blur(8px);
-    transition: opacity 2.2s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 2.3s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 2.0s ease;
-    text-shadow: 0 0 36px rgba(245, 214, 146, 0.28), 0 4px 26px rgba(2, 6, 18, 0.98);
+    transform: translateY(16px) scale(0.98);
+    filter: blur(7px);
+    transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.9s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 1.7s ease;
+    text-shadow: 0 0 36px rgba(245, 214, 146, 0.30), 0 4px 26px rgba(2, 6, 18, 0.98);
   }
   .finale-main.show { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 
   .finale-sub {
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-style: italic;
-    font-size: clamp(29px, 7.6vw, 56px);
+    font-size: clamp(27px, 7.2vw, 52px);
     font-weight: 400;
-    letter-spacing: 1.4px;
-    line-height: 1.22;
-    color: #f6dea2;
-    margin-top: 8px;
+    letter-spacing: 1.2px;
+    line-height: 1.2;
+    color: #f7dfa4;
+    margin-top: 6px;
     opacity: 0;
-    transform: translateY(20px);
-    filter: blur(8px);
-    transition: opacity 2.3s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 2.4s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 2.1s ease;
-    text-shadow: 0 0 34px rgba(244, 212, 140, 0.38), 0 4px 26px rgba(2, 6, 18, 0.98);
+    transform: translateY(18px);
+    filter: blur(7px);
+    transition: opacity 1.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 2.0s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 1.8s ease;
+    text-shadow: 0 0 34px rgba(244, 212, 140, 0.40), 0 4px 26px rgba(2, 6, 18, 0.98);
   }
   .finale-sub.show { opacity: 1; transform: translateY(0); filter: blur(0); }
 
   .finale-hairline {
     width: 0;
     height: 1px;
-    margin-top: 22px;
+    margin-top: 16px;
     background: linear-gradient(90deg, transparent, rgba(245, 216, 148, 0.85), transparent);
     opacity: 0;
-    transition: width 2.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.8s ease;
+    transition: width 1.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.5s ease;
   }
-  .finale-hairline.show { width: min(240px, 56vw); opacity: 1; }
+  .finale-hairline.show { width: min(210px, 50vw); opacity: 1; }
 
-  /* Subtle top-right controls (always tiny & unobtrusive) */
+  /* Subtle top-right controls */
   .top-controls {
     position: fixed;
     top: max(14px, env(safe-area-inset-top));
@@ -214,18 +248,17 @@
     background: rgba(244, 218, 158, 0.14);
   }
 
-  /* Subtle journey progress bar at very bottom edge */
   .progress-track {
     position: fixed;
     left: 24px;
     right: 24px;
-    bottom: max(18px, env(safe-area-inset-bottom));
+    bottom: max(14px, env(safe-area-inset-bottom));
     height: 1.5px;
     background: rgba(244, 218, 158, 0.14);
     z-index: 8;
     border-radius: 2px;
     overflow: hidden;
-    transition: opacity 1.4s ease;
+    transition: opacity 1.2s ease;
   }
   .progress-track.done { opacity: 0; }
   .progress-fill {
@@ -241,13 +274,20 @@
 <canvas id="cosmos"></canvas>
 <div class="cinema-vignette"></div>
 
-<!-- Hooked Storytelling Captions during the Cosmic Pull-Back -->
+<!-- Tiny Dark Silhouette of Real Ascott Palace Rising at Very Bottom at the Finale -->
+<div class="ascott-horizon" id="ascottHorizon">
+  <div class="ascott-mist"></div>
+  <img class="ascott-img" src="photos/ascott-silhouette.png" alt="Ascott Palace, Dhaka" />
+  <div class="ascott-ground"></div>
+</div>
+
+<!-- Hooked Storytelling Narration -->
 <div class="narration-stage" id="narrationStage">
   <div class="narration-distance" id="narDist"></div>
   <div class="narration-line" id="narLine"></div>
 </div>
 
-<!-- Final Reveal Title after the Full Supermoon arrives -->
+<!-- Finale Hero Title (Cleanly above Ascott Palace & below the stars!) -->
 <div class="finale-stage" id="finaleStage">
   <div class="finale-eyebrow" id="finEye">5 December 2025 &nbsp;&#x2022;&nbsp; 3:00 PM &nbsp;&#x2022;&nbsp; Dhaka</div>
   <div class="finale-main" id="finMain">The Sky of 5th December 2025</div>
@@ -290,7 +330,6 @@
   const GMST = (280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000.0) % 360.0;
   const LST = ((GMST + LON) % 360 + 360) % 360;
 
-  // Stereographic sky coordinates (nx, ny) centered around zenith
   function eqToNorm(raDeg, decDeg) {
     const ha = (((LST - raDeg) % 360 + 360) % 360) * DEG;
     const dec = decDeg * DEG;
@@ -309,116 +348,99 @@
     return { nx: -r * Math.sin(az), ny: -r * Math.cos(az), alt };
   }
 
-  // Warm starlight tint palette (gentle warm golden glow!)
   function warmStarRgb(bv) {
-    if (bv < 0.0)  return [224, 236, 255]; // Soft moon-white sapphire
-    if (bv < 0.35) return [252, 246, 232]; // Warm ivory starlight
-    if (bv < 0.85) return [255, 236, 196]; // Warm champagne gold
-    return [255, 214, 152];                // Soft amber gold
+    if (bv < 0.0)  return [226, 238, 255];
+    if (bv < 0.35) return [255, 246, 224];
+    if (bv < 0.85) return [255, 234, 188];
+    return [255, 210, 146];
   }
 
   // =========================================================================
-  // 2. TRUE 3D REVERSE PULL-BACK ARCHITECTURE (FARTHEST -> CLOSEST -> MOON!)
+  // 2. TRUE PHYSICAL 3D DEPTH — STARS PASS HUGE RIGHT BY THE LENS & SHRINK!
   // =========================================================================
-  // Camera pulls smoothly BACKWARD from camZ = 104 down to camZ = 0 (Earth/Dhaka!).
-  // An object placed at world depth Z > camZ has distance d = Z - camZ from camera.
-  // Its world (wx, wy) is chosen as (finalX * Z, finalY * Z) so that:
-  //   - When camZ approaches Z from ahead, the star enters smoothly from the wide periphery!
-  //   - As camZ pulls further back toward 0, projected (wx / (Z - camZ)) glides gracefully
-  //     inward and LOCKS EXACTLY onto its real 5 Dec 2025 sky position (finalX, finalY) at camZ = 0!
-  // NO harsh streaks, 100% pure 3D reverse dolly cinematography!
-
-  // Hero Stars of 5 December 2025 ordered by REAL ASTRONOMICAL DISTANCE (farthest -> closest!)
+  // Each hero star sits at true depth Z (farthest -> closest -> Moon last!).
+  // When camZ pulls back past Z (dz = Z - camZ goes 0.5 -> 2 -> 6 -> Z):
+  //   - TRUE 1/dz perspective ratio pScale = Z / dz starts HUGE (10x - 25x)!
+  //   - So each star literally LOOMS MASSIVE & SOFT-GLOWING RIGHT PAST THE CAMERA EDGE,
+  //     then visibly SHRINKS IN REAL 3D DEPTH down to a crisp jewel in the 5 Dec 2025 sky!
   const HERO_SPECS = [
-    { name: 'Deneb',      distLabel: '2,600 LIGHT-YEARS', ra: 310.36, dec: 45.28, z: 96,  fx: -0.14, fy: -0.14, bv: 0.09 },
-    { name: 'Schedar',    distLabel: '228 LIGHT-YEARS',   ra: 10.13,  dec: 56.54, z: 82,  fx: -0.28, fy: -0.34, bv: 1.17 },
-    { name: 'Markab',     distLabel: '133 LIGHT-YEARS',   ra: 346.19, dec: 15.21, z: 68,  fx: -0.34, fy:  0.05, bv: -0.04 },
-    { name: 'Alpheratz',  distLabel: '97 LIGHT-YEARS',    ra: 2.10,   dec: 29.09, z: 55,  fx: -0.30, fy: -0.18, bv: -0.11 },
-    { name: 'Rasalhague', distLabel: '48 LIGHT-YEARS',    ra: 263.73, dec: 12.56, z: 43,  fx:  0.30, fy:  0.10, bv: 0.15 },
-    { name: 'Vega',       distLabel: '25 LIGHT-YEARS',    ra: 279.23, dec: 38.78, z: 32,  fx:  0.22, fy: -0.16, bv: 0.00 },
-    { name: 'Altair',     distLabel: '16.7 LIGHT-YEARS',  ra: 297.70, dec: 8.87,  z: 22,  fx:  0.04, fy:  0.22, bv: 0.22 },
+    { name: 'Deneb',      distLabel: '2,600 LIGHT-YEARS', ra: 310.36, dec: 45.28, z: 96,  bv: 0.09 },
+    { name: 'Schedar',    distLabel: '228 LIGHT-YEARS',   ra: 10.13,  dec: 56.54, z: 82,  bv: 1.17 },
+    { name: 'Markab',     distLabel: '133 LIGHT-YEARS',   ra: 346.19, dec: 15.21, z: 68,  bv: -0.04 },
+    { name: 'Alpheratz',  distLabel: '97 LIGHT-YEARS',    ra: 2.10,   dec: 29.09, z: 55,  bv: -0.11 },
+    { name: 'Rasalhague', distLabel: '48 LIGHT-YEARS',    ra: 263.73, dec: 12.56, z: 43,  bv: 0.15 },
+    { name: 'Vega',       distLabel: '25 LIGHT-YEARS',    ra: 279.23, dec: 38.78, z: 32,  bv: 0.00 },
+    { name: 'Altair',     distLabel: '16.7 LIGHT-YEARS',  ra: 297.70, dec: 8.87,  z: 22,  bv: 0.22 },
   ];
 
-  // Blend real astronomical sky coordinates cleanly so all 7 hero stars frame gorgeously on both mobile & desktop
   const heroStars = HERO_SPECS.map((h) => {
     const real = eqToNorm(h.ra, h.dec);
-    // Keep true sky quadrant while ensuring every star stays comfortably inside narrow mobile screens!
-    const nx = real ? Math.max(-0.38, Math.min(0.38, real.nx * 0.72)) : h.fx;
-    const ny = real ? Math.max(-0.38, Math.min(0.36, real.ny * 0.72)) : h.fy;
-    return {
-      ...h,
-      nx, ny,
-      rgb: warmStarRgb(h.bv),
-      glowSeed: Math.random() * Math.PI * 2
-    };
+    const nx = real ? Math.max(-0.36, Math.min(0.36, real.nx * 0.72)) : 0;
+    const ny = real ? Math.max(-0.34, Math.min(0.30, real.ny * 0.70)) : 0;
+    return { ...h, nx, ny, rgb: warmStarRgb(h.bv), glowSeed: Math.random() * Math.PI * 2 };
   });
 
-  // Full Supermoon — CLOSEST TO EARTH (~384,400 km / 1.3 light-seconds), so it arrives VERY LAST!
+  // Full Supermoon — CLOSEST TO EARTH (~384,400 km), sweeps HUGE past the lens VERY LAST!
   const MOON_OBJ = {
     name: 'Full Supermoon',
-    distLabel: '384,400 KM • CLOSEST TO US',
     nx: 0.27,
-    ny: -0.28,
-    z: 10.5
+    ny: -0.25,
+    z: 11.5
   };
 
-  // Real 5 December 2025 Background Sky Stars distributed across 3D depth shells (Z = 24 .. 135)
+  // Real 5 Dec 2025 Background Sky Stars across rich 3D depth shells (Z = 14 .. 128)
+  // Closer stars genuinely pass big & soft-bokeh near the lens and shrink into sharp distant points!
   const bgStars = [];
   for (let i = 0; i < DATA.stars.length; i++) {
     const [ra, dec, mag, bv] = DATA.stars[i];
     const p = eqToNorm(ra, dec);
     if (!p) continue;
-    // Deterministic 3D depth: fainter stars sit further back, brighter stars sit closer!
     const hash = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
-    const z = 24 + (mag / 5.5) * 76 + hash * 38;
+    // Spread some real stars closer (Z=14..45) so you constantly feel 3D depth passing close to the lens!
+    const z = 14 + Math.pow(hash, 1.35) * 92 + (mag / 5.5) * 26;
     bgStars.push({
-      nx: p.nx * 0.88,
-      ny: p.ny * 0.88,
+      nx: p.nx * 0.86,
+      ny: p.ny * 0.86,
       z,
       mag,
       rgb: warmStarRgb(bv),
       phase: hash * Math.PI * 2,
-      twSpeed: 0.022 + (i % 7) * 0.005
+      twSpeed: 0.025 + (i % 7) * 0.005
     });
   }
 
-  // Real IAU Constellation Lines (emerge gently as the camera finishes pulling back!)
+  // Real IAU Constellation Lines
   const constLines = [];
   for (let i = 0; i < DATA.lines.length; i++) {
     const l = DATA.lines[i];
     const p1 = eqToNorm(l[0], l[1]);
     const p2 = eqToNorm(l[2], l[3]);
-    if (p1 && p2) constLines.push([p1.nx * 0.88, p1.ny * 0.88, p2.nx * 0.88, p2.ny * 0.88]);
+    if (p1 && p2) constLines.push([p1.nx * 0.86, p1.ny * 0.86, p2.nx * 0.86, p2.ny * 0.86]);
   }
 
-  // Real Milky Way Luminous Cosmic Clouds along Cygnus -> Aquila -> Sagittarius
+  // Real Milky Way Nebulae
   const mwClouds = [
     [328, 56, 0.24, 118], [316, 48, 0.30, 108], [306, 40, 0.36, 98],
     [298, 28, 0.34, 92],  [292, 16, 0.32, 86],  [286, 4, 0.36, 82],
     [280, -8, 0.38, 78],  [274, -20, 0.40, 74], [268, -30, 0.36, 70]
   ].map(([ra, dec, s, z]) => {
     const p = eqToNorm(ra, dec);
-    return p ? { nx: p.nx * 0.86, ny: p.ny * 0.86, s, z } : null;
+    return p ? { nx: p.nx * 0.84, ny: p.ny * 0.84, s, z } : null;
   }).filter(Boolean);
 
   // =========================================================================
-  // 3. VARIABLE SLOW-MOTION REVERSE PULL-BACK CURVE (Slows at EVERY Hero Star & Moon!)
+  // 3. FASTER, PUNCHIER REVERSE PULL-BACK CURVE (13.8s total + subtle slow-mo beats!)
   // =========================================================================
-  // Build a smooth pre-integrated lookup table of camZ(t) over TOTAL_DURATION = 19.5 seconds:
-  // Every time camZ passes near a hero star's depth or the Moon's depth, the dolly speed
-  // gracefully slows down (~34% speed) so the viewer absorbs each star's warm glow & name!
-  const TOTAL_DUR = 19.5;
-  const Z_START = 104.0;
+  const TOTAL_DUR = 13.8;
+  const Z_START = 103.0;
   const SAMPLES = 1200;
   const zCurve = new Float32Array(SAMPLES + 1);
 
-  (function buildVariablePullbackCurve() {
-    // Define slow-motion anchor depths (right where each star enters comfortably into view!)
-    const slowAnchors = heroStars.map(h => ({ z: h.z - 6.5, dip: 0.62, width: 4.2 }));
-    // Dramatic longer slow-mo breath for the Moon arriving last!
-    slowAnchors.push({ z: MOON_OBJ.z - 3.5, dip: 0.72, width: 4.8 });
+  (function buildCurve() {
+    // Crisp subtle slow-mo breath right as each star sweeps close past the camera lens!
+    const slowAnchors = heroStars.map(h => ({ z: h.z - 4.2, dip: 0.52, width: 3.4 }));
+    slowAnchors.push({ z: MOON_OBJ.z - 2.8, dip: 0.65, width: 3.8 });
 
-    // Integrate dz/ds using speed(z), then re-normalize onto [0, TOTAL_DUR]
     const rawZ = [Z_START];
     let cur = Z_START;
     while (cur > 0.0001) {
@@ -427,11 +449,10 @@
         const d = (cur - a.z) / a.width;
         sp -= a.dip * Math.exp(-d * d);
       }
-      // Gentle ease-in at very start and silky ease-out near final stop (camZ -> 0)
-      const startEase = 0.45 + 0.55 * Math.min(1, (Z_START - cur) / 5.0);
-      const endEase = 0.14 + 0.86 * Math.min(1, cur / 7.5);
-      sp = Math.max(0.14, sp * startEase * endEase);
-      cur = Math.max(0, cur - sp * 0.12);
+      const startEase = 0.55 + 0.45 * Math.min(1, (Z_START - cur) / 3.5);
+      const endEase = 0.18 + 0.82 * Math.min(1, cur / 6.0);
+      sp = Math.max(0.18, sp * startEase * endEase);
+      cur = Math.max(0, cur - sp * 0.14);
       rawZ.push(cur);
     }
     for (let i = 0; i <= SAMPLES; i++) {
@@ -450,20 +471,20 @@
   }
 
   // =========================================================================
-  // 4. HOOKED STORYTELLING SCRIPT (Engages her emotionally through every beat!)
+  // 4. HOOKED STORYTELLING SCRIPT (Synced cleanly to the faster 13.8s rhythm!)
   // =========================================================================
   const STORY_BEATS = [
-    { t0: 0.3,  t1: 3.1,  dist: 'DEEP SPACE • TRAVELLING BACK',   text: 'Take a slow breath… we are pulling back through the universe to <em>one unforgettable moment.</em>' },
-    { t0: 3.3,  t1: 6.2,  dist: '2,600 LIGHT-YEARS AWAY',         text: 'Out where light takes centuries to travel, <em>Deneb</em> was already glowing for us.' },
-    { t0: 6.4,  t1: 9.5,  dist: '228 → 97 LIGHT-YEARS',           text: 'Star by star… <em>Schedar, Markab, Alpheratz</em>… the sky was quietly taking its place.' },
-    { t0: 9.7,  t1: 12.6, dist: '48 → 25 LIGHT-YEARS',            text: 'Even though it was <em>3:00 PM in broad daylight</em> above Dhaka…' },
-    { t0: 12.8, t1: 15.3, dist: '16.7 LIGHT-YEARS • ALTAIR',      text: '…every single star above <em>Ascott Palace</em> was watching us.' },
-    { t0: 15.5, t1: 18.6, dist: '384,400 KM • CLOSEST TO EARTH',  text: 'And closest of all… a <em>100% Full Supermoon</em> arrived to bless our forever.' },
+    { t0: 0.15, t1: 2.35, dist: 'DEEP SPACE • TRAVELLING BACK',  text: 'Pulling back through space and time… to <em>one unforgettable moment.</em>' },
+    { t0: 2.45, t1: 4.70, dist: '2,600 LIGHT-YEARS • DENEB',     text: '2,600 light-years away, <em>Deneb</em> was already glowing warm for us.' },
+    { t0: 4.80, t1: 7.20, dist: '228 → 97 LIGHT-YEARS',          text: '<em>Schedar, Markab, Alpheratz</em>… star by star, our sky came together.' },
+    { t0: 7.30, t1: 9.50, dist: '48 → 25 LIGHT-YEARS',           text: 'Even at <em>3:00 PM in broad daylight</em> above Dhaka…' },
+    { t0: 9.60, t1: 11.40, dist: '16.7 LIGHT-YEARS • ALTAIR',    text: '…every star above <em>Ascott Palace</em> was watching over us.' },
+    { t0: 11.50, t1: 13.60, dist: '384,400 KM • CLOSEST TO US',  text: 'And closest of all… a <em>100% Full Supermoon</em> rose for our forever.' },
   ];
 
   const narDistEl = document.getElementById('narDist');
   const narLineEl = document.getElementById('narLine');
-  const finaleStage = document.getElementById('finaleStage');
+  const ascottHorizon = document.getElementById('ascottHorizon');
   const finEye = document.getElementById('finEye');
   const finMain = document.getElementById('finMain');
   const finSub = document.getElementById('finSub');
@@ -473,14 +494,13 @@
 
   let activeBeatIdx = -1;
   let finaleShown = false;
+  let ascottShown = false;
 
   function updateStoryUI(t) {
-    // Progress bar
     const pct = Math.min(100, (t / TOTAL_DUR) * 100);
     progFill.style.width = pct.toFixed(2) + '%';
-    progTrack.classList.toggle('done', t >= TOTAL_DUR + 0.6);
+    progTrack.classList.toggle('done', t >= TOTAL_DUR + 0.5);
 
-    // Find active storytelling beat
     let foundIdx = -1;
     for (let i = 0; i < STORY_BEATS.length; i++) {
       if (t >= STORY_BEATS[i].t0 && t < STORY_BEATS[i].t1) {
@@ -498,36 +518,39 @@
         const b = STORY_BEATS[foundIdx];
         narDistEl.classList.remove('show');
         narLineEl.classList.remove('show');
-        // Update text cleanly
         narDistEl.textContent = b.dist;
         narLineEl.innerHTML = b.text;
-        // Force reflow so transition always plays smoothly
         void narLineEl.offsetWidth;
         narDistEl.classList.add('show');
         narLineEl.classList.add('show');
       }
     }
 
-    // Finale hero title blooms gently in the clean lower third after the Full Supermoon settles!
-    if (t >= 18.8 && !finaleShown) {
+    // Tiny dark Ascott Palace cutout rises gently at the very bottom right as we reach Dhaka!
+    if (t >= 13.1 && !ascottShown) {
+      ascottShown = true;
+      if (forcedTime !== null) ascottHorizon.style.transition = 'none';
+      ascottHorizon.classList.add('show');
+    }
+
+    // Finale Hero Title blooms right above the tiny Ascott Palace silhouette
+    if (t >= 13.65 && !finaleShown) {
       finaleShown = true;
       narDistEl.classList.remove('show');
       narLineEl.classList.remove('show');
-      finaleStage.classList.add('show-bg');
       if (forcedTime !== null) {
-        finaleStage.style.transition = 'none';
         [finEye, finMain, finSub, finLine].forEach(el => { el.style.transition = 'none'; el.classList.add('show'); });
       } else {
-        setTimeout(() => finEye.classList.add('show'), 180);
-        setTimeout(() => finMain.classList.add('show'), 700);
-        setTimeout(() => { finSub.classList.add('show'); spawnMeteor(); }, 1400);
-        setTimeout(() => finLine.classList.add('show'), 2000);
+        setTimeout(() => finEye.classList.add('show'), 120);
+        setTimeout(() => finMain.classList.add('show'), 520);
+        setTimeout(() => { finSub.classList.add('show'); spawnMeteor(); }, 1050);
+        setTimeout(() => finLine.classList.add('show'), 1550);
       }
     }
   }
 
   // =========================================================================
-  // 5. CANVAS RENDERER (SILKY WARM GLOWS, ZERO LASER LINES!)
+  // 5. REAL 3D DEPTH RENDERER (HUGE CLOSE-PASS STARS SHRINKING INTO DISTANCE!)
   // =========================================================================
   let W = window.innerWidth, H = window.innerHeight, DPR = Math.min(window.devicePixelRatio || 1, 2);
   let ready = false;
@@ -543,68 +566,68 @@
   resize();
   window.addEventListener('resize', resize);
 
-  // Subtle breathing parallax on pointer/touch move
   let lookX = 0, lookY = 0, targetLookX = 0, targetLookY = 0;
   window.addEventListener('pointermove', (e) => {
-    targetLookX = ((e.clientX / W) - 0.5) * 34;
-    targetLookY = ((e.clientY / H) - 0.5) * 24;
+    targetLookX = ((e.clientX / W) - 0.5) * 30;
+    targetLookY = ((e.clientY / H) - 0.5) * 20;
   });
 
-  // Gentle shooting stars after arrival
   let meteors = [];
   function spawnMeteor() {
     meteors.push({
       x: W * (0.20 + Math.random() * 0.60),
-      y: H * (0.08 + Math.random() * 0.28),
-      vx: -(4.8 + Math.random() * 3.2),
-      vy: 2.0 + Math.random() * 1.8,
+      y: H * (0.08 + Math.random() * 0.25),
+      vx: -(5.2 + Math.random() * 3.4),
+      vy: 2.1 + Math.random() * 1.8,
       len: 80 + Math.random() * 65,
       life: 1.0
     });
   }
-  setInterval(() => {
-    if (finaleShown && Math.random() < 0.5) spawnMeteor();
-  }, 4600);
+  setInterval(() => { if (finaleShown && Math.random() < 0.5) spawnMeteor(); }, 4200);
 
   function smoothstep(e0, e1, x) {
     const u = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
     return u * u * (3 - 2 * u);
   }
 
-  function drawWarmGlowStar(x, y, coreR, auraR, rgb, alpha, spikeScale) {
+  // Draws a photorealistic warm glowing star with real depth-of-field bokeh when close to the lens!
+  function drawRealDepthStar(x, y, coreR, auraR, rgb, alpha, closeness) {
     const [r, g, b] = rgb;
-    // Soft warm amber-gold outer atmosphere halo
+
+    // 1. Wide warm golden atmospheric / lens bokeh halo (huge & silky when passing close!)
     const g1 = ctx.createRadialGradient(x, y, 0, x, y, auraR);
-    g1.addColorStop(0.00, `rgba(255, 253, 246, ${alpha.toFixed(3)})`);
-    g1.addColorStop(0.18, `rgba(255, 236, 188, ${(alpha * 0.78).toFixed(3)})`);
-    g1.addColorStop(0.45, `rgba(${r}, ${Math.min(255, Math.round(g * 0.94))}, ${Math.round(b * 0.82)}, ${(alpha * 0.30).toFixed(3)})`);
-    g1.addColorStop(0.75, `rgba(240, 192, 118, ${(alpha * 0.08).toFixed(3)})`);
-    g1.addColorStop(1.00, 'rgba(240, 192, 118, 0)');
+    g1.addColorStop(0.00, `rgba(255, 253, 246, ${Math.min(1, alpha * 1.05).toFixed(3)})`);
+    g1.addColorStop(0.16, `rgba(255, 236, 184, ${(alpha * (0.82 - closeness * 0.14)).toFixed(3)})`);
+    g1.addColorStop(0.42, `rgba(${r}, ${Math.min(255, Math.round(g * 0.92))}, ${Math.round(b * 0.78)}, ${(alpha * (0.34 + closeness * 0.18)).toFixed(3)})`);
+    g1.addColorStop(0.74, `rgba(245, 192, 112, ${(alpha * (0.10 + closeness * 0.10)).toFixed(3)})`);
+    g1.addColorStop(1.00, 'rgba(240, 185, 105, 0)');
     ctx.fillStyle = g1;
     ctx.beginPath(); ctx.arc(x, y, auraR, 0, Math.PI * 2); ctx.fill();
 
-    // Delicate warm 4-point star shimmer
-    if (spikeScale > 0.2) {
-      const sl = coreR * 4.4 * spikeScale;
-      const gh = ctx.createLinearGradient(x - sl, y, x + sl, y);
-      gh.addColorStop(0, 'rgba(255,232,175,0)');
-      gh.addColorStop(0.5, `rgba(255,250,234,${(alpha * 0.78).toFixed(3)})`);
-      gh.addColorStop(1, 'rgba(255,232,175,0)');
-      ctx.strokeStyle = gh;
-      ctx.lineWidth = Math.max(0.85, coreR * 0.36);
-      ctx.beginPath(); ctx.moveTo(x - sl, y); ctx.lineTo(x + sl, y); ctx.stroke();
+    // 2. Soft warm lens-flare cross shimmer (scales naturally with star size!)
+    const sl = coreR * (3.8 + closeness * 2.4);
+    const gh = ctx.createLinearGradient(x - sl, y, x + sl, y);
+    gh.addColorStop(0, 'rgba(255,228,165,0)');
+    gh.addColorStop(0.5, `rgba(255,250,234,${(alpha * 0.72).toFixed(3)})`);
+    gh.addColorStop(1, 'rgba(255,228,165,0)');
+    ctx.strokeStyle = gh;
+    ctx.lineWidth = Math.max(0.9, coreR * 0.28);
+    ctx.beginPath(); ctx.moveTo(x - sl, y); ctx.lineTo(x + sl, y); ctx.stroke();
 
-      const gv = ctx.createLinearGradient(x, y - sl, x, y + sl);
-      gv.addColorStop(0, 'rgba(255,232,175,0)');
-      gv.addColorStop(0.5, `rgba(255,250,234,${(alpha * 0.78).toFixed(3)})`);
-      gv.addColorStop(1, 'rgba(255,232,175,0)');
-      ctx.strokeStyle = gv;
-      ctx.beginPath(); ctx.moveTo(x, y - sl); ctx.lineTo(x, y + sl); ctx.stroke();
-    }
+    const gv = ctx.createLinearGradient(x, y - sl, x, y + sl);
+    gv.addColorStop(0, 'rgba(255,228,165,0)');
+    gv.addColorStop(0.5, `rgba(255,250,234,${(alpha * 0.72).toFixed(3)})`);
+    gv.addColorStop(1, 'rgba(255,228,165,0)');
+    ctx.strokeStyle = gv;
+    ctx.beginPath(); ctx.moveTo(x, y - sl); ctx.lineTo(x, y + sl); ctx.stroke();
 
-    // Pure warm-white star core
-    ctx.fillStyle = `rgba(255, 253, 245, ${alpha.toFixed(3)})`;
-    ctx.beginPath(); ctx.arc(x, y, coreR, 0, Math.PI * 2); ctx.fill();
+    // 3. Soft glowing star photosphere core (soft-edged bokeh when super close, crisp pinpoint when far!)
+    const coreGrad = ctx.createRadialGradient(x, y, 0, x, y, coreR * (1.2 + closeness * 0.9));
+    coreGrad.addColorStop(0.0, `rgba(255, 254, 248, ${alpha.toFixed(3)})`);
+    coreGrad.addColorStop(0.55, `rgba(255, 245, 214, ${(alpha * (0.9 - closeness * 0.28)).toFixed(3)})`);
+    coreGrad.addColorStop(1.0, 'rgba(255, 232, 180, 0)');
+    ctx.fillStyle = coreGrad;
+    ctx.beginPath(); ctx.arc(x, y, coreR * (1.2 + closeness * 0.9), 0, Math.PI * 2); ctx.fill();
   }
 
   const urlParams = new URLSearchParams(location.search);
@@ -616,39 +639,38 @@
     tick++;
     const t = forcedTime !== null ? forcedTime : (performance.now() - startTime) / 1000;
     const camZ = getCamZ(t);
-    const journeyProgress = 1.0 - (camZ / Z_START); // 0.0 -> 1.0
+    const journeyProgress = 1.0 - (camZ / Z_START);
 
     updateStoryUI(t);
 
-    // Gentle weightless spacecraft camera float + pointer parallax
     lookX += (targetLookX - lookX) * 0.04;
     lookY += (targetLookY - lookY) * 0.04;
-    const swayX = Math.sin(t * 0.35) * 10 + lookX;
-    const swayY = Math.cos(t * 0.28) * 7 + lookY;
+    const swayX = Math.sin(t * 0.40) * 9 + lookX;
+    const swayY = Math.cos(t * 0.32) * 6 + lookY;
     const cx = W * 0.5 + swayX;
-    const cy = H * 0.37 + swayY;
-    const span = Math.min(W, H) * 0.94;
+    const cy = H * 0.34 + swayY;
+    const span = Math.min(W, H) * 0.92;
 
-    // 1. Deep Velvet Midnight Space Backdrop (warms & deepens subtly as Moon arrives!)
-    const moonPresence = smoothstep(MOON_OBJ.z + 2.5, 1.5, camZ);
-    const bg = ctx.createRadialGradient(cx, cy * 0.9, 0, W * 0.5, H * 0.5, Math.max(W, H) * 0.95);
-    bg.addColorStop(0.0, `rgb(${Math.round(5 + journeyProgress * 7 + moonPresence * 4)}, ${Math.round(12 + journeyProgress * 20 + moonPresence * 7)}, ${Math.round(30 + journeyProgress * 38 + moonPresence * 12)})`);
+    // 1. Deep Velvet Cosmic Sky
+    const moonPresence = smoothstep(MOON_OBJ.z + 2.0, 1.0, camZ);
+    const bg = ctx.createRadialGradient(cx, cy * 0.9, 0, W * 0.5, H * 0.45, Math.max(W, H) * 0.95);
+    bg.addColorStop(0.0, `rgb(${Math.round(5 + journeyProgress * 7 + moonPresence * 5)}, ${Math.round(12 + journeyProgress * 20 + moonPresence * 8)}, ${Math.round(30 + journeyProgress * 38 + moonPresence * 14)})`);
     bg.addColorStop(0.55, `rgb(${Math.round(3 + journeyProgress * 4)}, ${Math.round(8 + journeyProgress * 12)}, ${Math.round(22 + journeyProgress * 24)})`);
     bg.addColorStop(1.0, '#010510');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // 2. Real 3D Milky Way Nebulae opening up smoothly as the camera pulls back!
+    // 2. Real 3D Milky Way Nebulae opening up as we pull back
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
     for (const m of mwClouds) {
       const dz = m.z - camZ;
       if (dz <= 4) continue;
-      const pScale = m.z / dz; // 1.0 at final position (camZ=0), gently zoomed wider when camera is closer!
+      const pScale = m.z / dz;
       const mx = cx + m.nx * span * pScale;
       const my = cy + m.ny * span * pScale;
-      const rad = Math.min(W, H) * 0.42 * Math.min(2.2, pScale);
-      const vis = smoothstep(4, 24, dz) * (0.28 + 0.72 * journeyProgress);
+      const rad = Math.min(W, H) * 0.40 * Math.min(2.4, pScale);
+      const vis = smoothstep(4, 22, dz) * (0.28 + 0.72 * journeyProgress);
       const g = ctx.createRadialGradient(mx, my, 0, mx, my, rad);
       g.addColorStop(0.0, `rgba(118, 174, 248, ${(m.s * 0.34 * vis).toFixed(3)})`);
       g.addColorStop(0.5, `rgba(56, 108, 212, ${(m.s * 0.16 * vis).toFixed(3)})`);
@@ -658,31 +680,34 @@
     }
     ctx.restore();
 
-    // 3. Real 3D Background Stars of 5 Dec 2025 entering smoothly from behind camera as camZ pulls back!
+    // 3. REAL 3D BACKGROUND STARS — CLOSE STARS PASS BIG & SOFT-BOKEH NEAR LENS, SHRINKING INTO SHARP POINTS!
     for (let i = 0; i < bgStars.length; i++) {
       const s = bgStars[i];
       const dz = s.z - camZ;
-      if (dz <= 1.2) continue; // Still behind camera — hasn't entered view yet!
+      if (dz <= 0.55) continue;
 
-      // True 3D perspective pull-back ratio (reaches exact 1.0 at camZ = 0!)
       const pScale = s.z / dz;
       const sx = cx + s.nx * span * pScale;
       const sy = cy + s.ny * span * pScale;
-      if (sx < -24 || sx > W + 24 || sy < -24 || sy > H + 24) continue;
+      if (sx < -60 || sx > W + 60 || sy < -60 || sy > H + 60) continue;
 
-      const enterFade = smoothstep(1.2, 8.0, dz);
-      const tw = 0.78 + 0.22 * Math.sin(tick * s.twSpeed + s.phase);
+      const enterFade = smoothstep(0.55, 3.2, dz);
+      const tw = 0.80 + 0.20 * Math.sin(tick * s.twSpeed + s.phase);
       const [r, g, b] = s.rgb;
-      const baseR = Math.max(0.65, (5.5 - s.mag) * 0.44);
-      const rad = baseR * Math.min(1.9, Math.pow(pScale, 0.38));
+      const baseR = Math.max(0.62, (5.5 - s.mag) * 0.42);
+
+      // TRUE physical 1/dz size scaling (big soft foreground bokeh when passing close, shrinking smoothly to pinpoint!)
+      const depthGrow = Math.min(9.5, Math.pow(pScale, 0.92));
+      const rad = baseR * depthGrow;
+      const closeness = Math.max(0, Math.min(1, (depthGrow - 1.4) / 6.5));
       const op = Math.min(0.95, (0.30 + (5.5 - s.mag) * 0.14) * enterFade * tw);
 
-      if (s.mag <= 2.4) {
-        const halo = rad * 4.2;
+      if (rad > 2.2 || s.mag <= 2.4) {
+        const halo = rad * (3.2 + closeness * 2.2);
         const hg = ctx.createRadialGradient(sx, sy, 0, sx, sy, halo);
-        hg.addColorStop(0, `rgba(255, 250, 238, ${op.toFixed(2)})`);
-        hg.addColorStop(0.32, `rgba(${r}, ${g}, ${b}, ${(op * 0.48).toFixed(2)})`);
-        hg.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+        hg.addColorStop(0.0, `rgba(255, 251, 240, ${(op * (1.0 - closeness * 0.25)).toFixed(2)})`);
+        hg.addColorStop(0.32, `rgba(${r}, ${g}, ${b}, ${(op * 0.46).toFixed(2)})`);
+        hg.addColorStop(1.0, `rgba(${r}, ${g}, ${b}, 0)`);
         ctx.fillStyle = hg;
         ctx.beginPath(); ctx.arc(sx, sy, halo, 0, Math.PI * 2); ctx.fill();
       } else {
@@ -691,8 +716,8 @@
       }
     }
 
-    // 4. Whisper-Thin Real Constellation Lines gently tracing in as the full sky locks into place!
-    const lineAlpha = smoothstep(18, 2, camZ) * 0.15;
+    // 4. Whisper-thin Real Constellation Lines tracing in as the 5 Dec 2025 sky settles
+    const lineAlpha = smoothstep(15, 1.5, camZ) * 0.15;
     if (lineAlpha > 0.004) {
       ctx.save();
       ctx.strokeStyle = `rgba(205, 228, 255, ${lineAlpha.toFixed(3)})`;
@@ -706,76 +731,77 @@
       ctx.restore();
     }
 
-    // 5. THE 7 HERO STARS OF 5 DECEMBER 2025 — ENTERING ONE BY ONE WITH WARM GOLDEN GLOW & NAMES!
+    // 5. THE 7 HERO STARS OF 5 DECEMBER 2025 — LOOMING LARGE RIGHT PAST THE CAMERA LENS, THEN SHRINKING INTO DEEP SPACE!
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
     for (let i = 0; i < heroStars.length; i++) {
       const h = heroStars[i];
       const dz = h.z - camZ;
-      if (dz <= 1.2) continue; // Not passed yet!
+      if (dz <= 0.7) continue;
 
-      // Smooth 3D pull-back glide into exact resting spot (clamped gently near entry so it sweeps cleanly from edge)
-      const pScale = h.z / dz;
-      const sx = cx + h.nx * span * pScale;
-      const sy = cy + h.ny * span * pScale;
-      if (sx < -90 || sx > W + 90 || sy < -90 || sy > H + 90) continue;
+      // TRUE 3D PERSPECTIVE: When dz is small (passing right beside the camera!), pScale is HUGE (8x..18x)!
+      // Gently dampen outer xy slightly only when super close so the giant star visibly glides right inside the viewport edge!
+      const rawScale = h.z / dz;
+      const xyScale = 1.0 + (rawScale - 1.0) * 0.34; // Keeps the huge passing star right inside the frame edge as it sweeps in!
+      const sx = cx + h.nx * span * xyScale;
+      const sy = cy + h.ny * span * xyScale;
+      if (sx < -220 || sx > W + 220 || sy < -220 || sy > H + 220) continue;
 
-      const enterAlpha = smoothstep(1.2, 6.2, dz);
-      // Warm arrival bloom peaks gently when the star first enters during its slow-motion beat!
-      const arrivalBloom = Math.exp(-Math.pow((dz - 7.5) / 5.5, 2));
-      const gentlePulse = 0.86 + 0.14 * Math.sin(tick * 0.042 + h.glowSeed);
+      const enterAlpha = smoothstep(0.7, 2.8, dz);
+      // TRUE dramatic size shrink: starts HUGE (core ~26-38px, aura ~145px!) when passing close, shrinks to ~2.8px jewel as camera pulls back!
+      const sizeScale = Math.min(11.5, Math.pow(rawScale, 0.88));
+      const closeness = Math.max(0, Math.min(1, (sizeScale - 1.2) / 7.5));
+      const gentlePulse = 0.90 + 0.10 * Math.sin(tick * 0.045 + h.glowSeed);
 
-      const coreR = (2.6 + arrivalBloom * 2.2) * Math.min(1.5, Math.pow(pScale, 0.25));
-      const auraR = (20 + arrivalBloom * 26) * gentlePulse;
-      drawWarmGlowStar(sx, sy, coreR, auraR, h.rgb, enterAlpha, 0.85 + arrivalBloom * 0.55);
+      const coreR = (2.7 * sizeScale) * gentlePulse;
+      const auraR = Math.min(220, (19 + coreR * 4.8) * gentlePulse);
+      drawRealDepthStar(sx, sy, coreR, auraR, h.rgb, enterAlpha, closeness);
 
-      // Clean floating star name (+ subtle distance whisper during its spotlight moment!)
+      // Floating Star Name + Light-Year distance (scales down naturally as the star recedes!)
       ctx.save();
       ctx.globalCompositeOperation = 'source-over';
-      const lblAlpha = enterAlpha * (0.80 + arrivalBloom * 0.20);
-
+      const lblAlpha = enterAlpha * (0.82 + closeness * 0.18);
+      const fontSize = Math.round(14 + closeness * 8);
       ctx.textAlign = 'center';
       ctx.shadowColor = 'rgba(2, 6, 18, 0.98)';
       ctx.shadowBlur = 10;
-      ctx.font = `italic ${arrivalBloom > 0.3 ? 600 : 500} ${Math.round(14 + arrivalBloom * 3)}px "Cormorant Garamond", Georgia, serif`;
-      ctx.fillStyle = `rgba(252, 234, 190, ${lblAlpha.toFixed(3)})`;
-      ctx.fillText(`✧ ${h.name}`, sx, sy - coreR - 13);
+      ctx.font = `italic ${closeness > 0.25 ? 600 : 500} ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillStyle = `rgba(253, 236, 192, ${lblAlpha.toFixed(3)})`;
+      ctx.fillText(`✧ ${h.name}`, sx, sy - Math.min(54, coreR * 1.45) - 12);
 
-      // Show real light-year distance right below star name while that star is in its slow-mo spotlight!
-      if (arrivalBloom > 0.14) {
+      if (closeness > 0.12) {
         ctx.font = '400 8.5px Montserrat, sans-serif';
-        ctx.fillStyle = `rgba(196, 220, 255, ${(arrivalBloom * 0.88).toFixed(3)})`;
-        ctx.fillText(h.distLabel, sx, sy + coreR + 17);
+        ctx.fillStyle = `rgba(198, 222, 255, ${(Math.min(1, closeness * 1.6) * 0.90).toFixed(3)})`;
+        ctx.fillText(h.distLabel, sx, sy + Math.min(54, coreR * 1.45) + 18);
       }
       ctx.restore();
     }
     ctx.restore();
 
-    // 6. FINALE ARRIVAL: THE 100% FULL SUPERMOON (CLOSEST TO EARTH — ARRIVES VERY LAST!)
+    // 6. FINALE ARRIVAL: THE 100% FULL SUPERMOON SWEEPING MASSIVE PAST THE LENS, SHRINKING INTO CRISP FOCUS!
     const moonDz = MOON_OBJ.z - camZ;
-    if (moonDz > 0.9) {
-      const mScale = MOON_OBJ.z / moonDz;
-      const mx = cx + MOON_OBJ.nx * span * mScale;
-      const my = cy + MOON_OBJ.ny * span * mScale;
-      const baseMoonR = Math.min(W, H) * 0.072;
-      // Starts slightly larger & softer as it sweeps past the camera lens, then focuses crisply into place!
-      const mr = baseMoonR * Math.min(2.6, Math.pow(mScale, 0.72));
-      const mAlpha = smoothstep(0.9, 3.8, moonDz);
+    if (moonDz > 0.65) {
+      const rawMScale = MOON_OBJ.z / moonDz;
+      const xyMScale = 1.0 + (rawMScale - 1.0) * 0.42;
+      const mx = cx + MOON_OBJ.nx * span * xyMScale;
+      const my = cy + MOON_OBJ.ny * span * xyMScale;
+      const baseMoonR = Math.min(W, H) * 0.068;
+      // Sweeps HUGE past the lens (up to 4.2x larger!) then shrinks smoothly into crisp resting focus!
+      const mr = baseMoonR * Math.min(4.2, Math.pow(rawMScale, 0.92));
+      const mAlpha = smoothstep(0.65, 2.4, moonDz);
 
       if (mx + mr * 4 > 0 && mx - mr * 4 < W && my + mr * 4 > 0 && my - mr * 4 < H) {
-        // Warm pearlescent moonlight aura illuminating the entire 5 Dec 2025 sky!
         ctx.save();
         ctx.globalCompositeOperation = 'screen';
-        const mg = ctx.createRadialGradient(mx, my, mr * 0.45, mx, my, mr * 5.8);
-        mg.addColorStop(0.00, `rgba(255, 246, 220, ${(0.58 * mAlpha).toFixed(3)})`);
-        mg.addColorStop(0.24, `rgba(245, 228, 190, ${(0.26 * mAlpha).toFixed(3)})`);
-        mg.addColorStop(0.55, `rgba(145, 192, 252, ${(0.11 * mAlpha).toFixed(3)})`);
+        const mg = ctx.createRadialGradient(mx, my, mr * 0.45, mx, my, mr * 5.2);
+        mg.addColorStop(0.00, `rgba(255, 246, 218, ${(0.60 * mAlpha).toFixed(3)})`);
+        mg.addColorStop(0.24, `rgba(245, 226, 184, ${(0.28 * mAlpha).toFixed(3)})`);
+        mg.addColorStop(0.55, `rgba(145, 192, 252, ${(0.12 * mAlpha).toFixed(3)})`);
         mg.addColorStop(1.00, 'rgba(15, 38, 90, 0)');
         ctx.fillStyle = mg;
-        ctx.beginPath(); ctx.arc(mx, my, mr * 5.8, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(mx, my, mr * 5.2, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
 
-        // Photorealistic Full Supermoon Disk
         ctx.save();
         ctx.globalAlpha = mAlpha;
         ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.clip();
@@ -796,8 +822,7 @@
         }
         ctx.restore();
 
-        // Delicate Full Supermoon label fades in as Moon settles
-        const mLabelAlpha = smoothstep(5.5, 9.2, moonDz);
+        const mLabelAlpha = smoothstep(5.2, 9.8, moonDz);
         if (mLabelAlpha > 0.02) {
           ctx.save();
           ctx.textAlign = 'center';
@@ -805,16 +830,16 @@
           ctx.shadowBlur = 10;
           ctx.font = 'italic 500 14.5px "Cormorant Garamond", Georgia, serif';
           ctx.fillStyle = `rgba(252, 238, 200, ${(0.92 * mLabelAlpha).toFixed(3)})`;
-          ctx.fillText('✧ Full Supermoon', mx, my + mr + 20);
+          ctx.fillText('✧ Full Supermoon', mx, my + mr + 19);
           ctx.font = '400 8.5px Montserrat, sans-serif';
           ctx.fillStyle = `rgba(202, 224, 255, ${(0.78 * mLabelAlpha).toFixed(3)})`;
-          ctx.fillText('100% ILLUMINATED', mx, my + mr + 34);
+          ctx.fillText('100% ILLUMINATED', mx, my + mr + 33);
           ctx.restore();
         }
       }
     }
 
-    // 7. Gentle Shooting Stars after arrival
+    // 7. Shooting Stars after arrival
     for (let i = meteors.length - 1; i >= 0; i--) {
       const m = meteors[i];
       m.x += m.vx; m.y += m.vy; m.life -= 0.017;
@@ -836,10 +861,11 @@
     startTime = performance.now();
     activeBeatIdx = -1;
     finaleShown = false;
+    ascottShown = false;
     meteors = [];
     narDistEl.classList.remove('show');
     narLineEl.classList.remove('show');
-    finaleStage.classList.remove('show-bg');
+    ascottHorizon.classList.remove('show');
     finEye.classList.remove('show');
     finMain.classList.remove('show');
     finSub.classList.remove('show');
@@ -852,7 +878,7 @@
   render();
 
   // =========================================================================
-  // 6. WARM AMBIENT COSMIC SOUND (Soft Interstellar Pad + Celestial Notes)
+  // 6. WARM AMBIENT COSMIC SOUND
   // =========================================================================
   let audioCtx = null, soundOn = false, soundTimer = null;
   const soundBtn = document.getElementById('soundBtn');
