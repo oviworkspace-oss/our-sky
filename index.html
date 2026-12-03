@@ -336,8 +336,9 @@
     });
   }
 
-  // Resize canvas
+  // Resize canvas (and redraw immediately if paused at a preview timestamp!)
   let W = window.innerWidth, H = window.innerHeight, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  let readyToRender = false;
   function resize() {
     W = window.innerWidth;
     H = window.innerHeight;
@@ -345,6 +346,7 @@
     canvas.width = W * DPR;
     canvas.height = H * DPR;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (readyToRender) render();
   }
   resize();
   window.addEventListener('resize', resize);
@@ -563,19 +565,19 @@
       }
 
       // 3D. Photorealistic 100% Full Supermoon of 5 December 2025 glowing in upper-right sky!
-      const moonX = W * 0.78 + swayX * 0.5;
-      const moonY = H * 0.21 + swayY * 0.5;
-      const moonR = Math.min(W, H) * 0.068 * arriveZoom;
+      const moonX = W * 0.77 + swayX * 0.5;
+      const moonY = H * 0.20 + swayY * 0.5;
+      const moonR = Math.min(W, H) * 0.072 * arriveZoom;
 
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
-      const mg = ctx.createRadialGradient(moonX, moonY, moonR * 0.5, moonX, moonY, moonR * 5.6);
-      mg.addColorStop(0, `rgba(255, 246, 222, ${(0.52 * arrivalAlpha).toFixed(3)})`);
-      mg.addColorStop(0.26, `rgba(195, 222, 255, ${(0.22 * arrivalAlpha).toFixed(3)})`);
-      mg.addColorStop(0.60, `rgba(92, 148, 235, ${(0.08 * arrivalAlpha).toFixed(3)})`);
+      const mg = ctx.createRadialGradient(moonX, moonY, moonR * 0.5, moonX, moonY, moonR * 5.8);
+      mg.addColorStop(0, `rgba(255, 246, 222, ${(0.55 * arrivalAlpha).toFixed(3)})`);
+      mg.addColorStop(0.26, `rgba(195, 222, 255, ${(0.24 * arrivalAlpha).toFixed(3)})`);
+      mg.addColorStop(0.60, `rgba(92, 148, 235, ${(0.09 * arrivalAlpha).toFixed(3)})`);
       mg.addColorStop(1, 'rgba(15, 38, 90, 0)');
       ctx.fillStyle = mg;
-      ctx.beginPath(); ctx.arc(moonX, moonY, moonR * 5.6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(moonX, moonY, moonR * 5.8, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
 
       ctx.save();
@@ -597,6 +599,29 @@
         ctx.beginPath(); ctx.arc(moonX + dx * moonR, moonY + dy * moonR, sr * moonR, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
+
+      // Subtle Moon & Hero Star whispers upon arrival
+      if (arrivalAlpha > 0.35) {
+        const lblA = (arrivalAlpha - 0.35) / 0.65;
+        ctx.save();
+        ctx.font = 'italic 13px "Cormorant Garamond", Georgia, serif';
+        ctx.fillStyle = `rgba(250, 236, 198, ${(0.82 * lblA).toFixed(2)})`;
+        ctx.textAlign = 'center';
+        ctx.fillText('✧ Full Supermoon', moonX, moonY + moonR + 18);
+
+        if (typeof heroStarLabels !== 'undefined') {
+          ctx.font = 'italic 12.5px "Cormorant Garamond", Georgia, serif';
+          ctx.fillStyle = `rgba(246, 224, 174, ${(0.72 * lblA).toFixed(2)})`;
+          for (const hs of heroStarLabels) {
+            const hx = skyCx + hs.nx * skyScale;
+            const hy = skyCy + hs.ny * skyScale;
+            if (hx > 30 && hx < W - 30 && hy > 40 && hy < H - 60 && Math.abs(hy - H * 0.5) > 95) {
+              ctx.fillText(`✧ ${hs.name}`, hx, hy - 12);
+            }
+          }
+        }
+        ctx.restore();
+      }
     }
 
     // 4. 3D FIRST-PERSON SPACECRAFT PASSING STARS (Stars smoothly zooming past you!)
@@ -678,6 +703,18 @@
 
     if (forcedTime === null) requestAnimationFrame(render);
   }
+  // Named hero stars of 5 Dec 2025 sky that softly emerge upon arrival
+  const heroStarLabels = [
+    ['Vega', 279.23, 38.78],
+    ['Deneb', 310.36, 45.28],
+    ['Altair', 297.70, 8.87],
+  ].map(([name, ra, dec]) => {
+    const p = eqToScreenNorm(ra, dec);
+    return p ? { name, nx: p.nx, ny: p.ny } : null;
+  }).filter(Boolean);
+
+  // Start rendering loop
+  readyToRender = true;
   render();
 
   // =========================================================================
