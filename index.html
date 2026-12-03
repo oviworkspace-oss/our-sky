@@ -41,7 +41,96 @@
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background: radial-gradient(circle at 50% 45%, transparent 48%, rgba(1, 5, 16, 0.72) 100%);
+    background: radial-gradient(circle at 50% 45%, transparent 48%, rgba(1, 5, 16, 0.74) 100%);
+  }
+
+  /* ==================== OPENING CENTER HOOK SCREEN ==================== */
+  .intro-hook {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 28px;
+    text-align: center;
+    background: radial-gradient(circle at 50% 48%, rgba(7, 18, 44, 0.36), rgba(2, 6, 18, 0.78));
+    transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 1.5s;
+  }
+  .intro-hook.started {
+    opacity: 0;
+    transform: scale(1.07);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .hook-eyebrow {
+    font-size: clamp(10px, 2.6vw, 12px);
+    letter-spacing: 5.5px;
+    text-transform: uppercase;
+    color: rgba(248, 224, 166, 0.92);
+    margin-bottom: 18px;
+    animation: gentleIn 0.7s ease-out both;
+  }
+
+  .hook-line {
+    max-width: 560px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(29px, 7.4vw, 48px);
+    font-weight: 500;
+    line-height: 1.32;
+    color: #fffcf5;
+    text-shadow: 0 0 38px rgba(244, 212, 140, 0.36), 0 4px 24px rgba(1, 5, 16, 0.96);
+    margin-bottom: 36px;
+    animation: gentleIn 0.95s ease-out both;
+  }
+  .hook-line em {
+    color: #fae1a5;
+    font-style: italic;
+  }
+
+  .begin-btn {
+    padding: 14px 30px;
+    border-radius: 999px;
+    border: 1px solid rgba(245, 218, 156, 0.65);
+    background: linear-gradient(135deg, rgba(245, 218, 156, 0.16), rgba(62, 118, 216, 0.18));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #fdf8eb;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(12px, 3vw, 14px);
+    letter-spacing: 3.6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 0 32px rgba(245, 214, 144, 0.22);
+    transition: all 0.28s ease;
+    animation: btnPulse 3.2s ease-in-out infinite;
+  }
+  .begin-btn:hover, .begin-btn:active {
+    background: rgba(245, 218, 156, 0.28);
+    border-color: #f8e2aa;
+    transform: scale(1.03);
+    box-shadow: 0 0 42px rgba(245, 214, 144, 0.42);
+  }
+  .sound-note {
+    margin-top: 14px;
+    font-size: 10px;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    color: rgba(186, 212, 255, 0.72);
+  }
+
+  @keyframes gentleIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes btnPulse {
+    0%, 100% { box-shadow: 0 0 26px rgba(245, 214, 144, 0.18); }
+    50% { box-shadow: 0 0 42px rgba(245, 214, 144, 0.38); }
   }
 
   /* ==================== SUBTLE TINY ASCOTT PALACE CUTOUT AT VERY BOTTOM ==================== */
@@ -93,55 +182,7 @@
     opacity: 0.94;
   }
 
-  /* ==================== HOOKED STORYTELLING NARRATION ==================== */
-  .narration-stage {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: max(48px, calc(env(safe-area-inset-bottom) + 38px));
-    z-index: 6;
-    pointer-events: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0 26px;
-    text-align: center;
-  }
-
-  .narration-distance {
-    font-size: clamp(9.5px, 2.4vw, 11.5px);
-    letter-spacing: 4.2px;
-    text-transform: uppercase;
-    color: rgba(246, 219, 154, 0.88);
-    margin-bottom: 7px;
-    min-height: 15px;
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 0.75s ease, transform 0.75s ease;
-    text-shadow: 0 2px 16px rgba(2, 6, 18, 0.98);
-  }
-  .narration-distance.show { opacity: 1; transform: translateY(0); }
-
-  .narration-line {
-    max-width: 580px;
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
-    font-size: clamp(22px, 5.5vw, 33px);
-    font-weight: 400;
-    line-height: 1.35;
-    color: #fdf8ec;
-    opacity: 0;
-    transform: translateY(9px);
-    filter: blur(4px);
-    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 0.8s ease;
-    text-shadow: 0 0 26px rgba(245, 212, 138, 0.28), 0 3px 20px rgba(1, 5, 16, 0.98);
-  }
-  .narration-line.show { opacity: 1; transform: translateY(0); filter: blur(0); }
-  .narration-line em { color: #f7dda2; font-style: italic; }
-
-  /* ==================== FINALE HERO TITLE (Sits cleanly right above tiny Ascott silhouette!) ==================== */
+  /* ==================== FINALE HERO TITLE (Above tiny Ascott cutout) ==================== */
   .finale-stage {
     position: fixed;
     left: 0;
@@ -219,15 +260,20 @@
   }
   .finale-hairline.show { width: min(210px, 50vw); opacity: 1; }
 
-  /* Subtle top-right controls */
+  /* Subtle top-right controls (shown only after journey begins) */
   .top-controls {
     position: fixed;
     top: max(14px, env(safe-area-inset-top));
     right: 14px;
-    z-index: 12;
+    z-index: 15;
     display: flex;
     gap: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.0s ease;
   }
+  .top-controls.visible { opacity: 1; pointer-events: auto; }
+
   .pill-btn {
     padding: 7px 12px;
     border-radius: 999px;
@@ -247,26 +293,6 @@
     color: #fff;
     background: rgba(244, 218, 158, 0.14);
   }
-
-  .progress-track {
-    position: fixed;
-    left: 24px;
-    right: 24px;
-    bottom: max(14px, env(safe-area-inset-bottom));
-    height: 1.5px;
-    background: rgba(244, 218, 158, 0.14);
-    z-index: 8;
-    border-radius: 2px;
-    overflow: hidden;
-    transition: opacity 1.2s ease;
-  }
-  .progress-track.done { opacity: 0; }
-  .progress-fill {
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(90deg, rgba(244, 218, 158, 0.4), #f8e2aa);
-    box-shadow: 0 0 10px rgba(248, 226, 170, 0.7);
-  }
 </style>
 </head>
 <body>
@@ -274,20 +300,22 @@
 <canvas id="cosmos"></canvas>
 <div class="cinema-vignette"></div>
 
-<!-- Tiny Dark Silhouette of Real Ascott Palace Rising at Very Bottom at the Finale -->
+<!-- OPENING CENTER HOOK (Zero bottom clutter — unlocks full cinema audio + launches flight!) -->
+<div class="intro-hook" id="introHook">
+  <div class="hook-eyebrow">5 December 2025 &nbsp;&#x2022;&nbsp; 3:00 PM</div>
+  <div class="hook-line">You never saw the sky the moment we said Qubool… <em>until now.</em></div>
+  <button class="begin-btn" id="beginBtn">&#x2726;&nbsp; Enter Our Sky</button>
+  <div class="sound-note">♪ Turn up your sound</div>
+</div>
+
+<!-- Tiny Dark Silhouette of Real Ascott Palace Rising at Very Bottom at Finale -->
 <div class="ascott-horizon" id="ascottHorizon">
   <div class="ascott-mist"></div>
   <img class="ascott-img" src="photos/ascott-silhouette.png" alt="Ascott Palace, Dhaka" />
   <div class="ascott-ground"></div>
 </div>
 
-<!-- Hooked Storytelling Narration -->
-<div class="narration-stage" id="narrationStage">
-  <div class="narration-distance" id="narDist"></div>
-  <div class="narration-line" id="narLine"></div>
-</div>
-
-<!-- Finale Hero Title (Cleanly above Ascott Palace & below the stars!) -->
+<!-- Finale Hero Title (Cleanly above tiny Ascott cutout) -->
 <div class="finale-stage" id="finaleStage">
   <div class="finale-eyebrow" id="finEye">5 December 2025 &nbsp;&#x2022;&nbsp; 3:00 PM &nbsp;&#x2022;&nbsp; Dhaka</div>
   <div class="finale-main" id="finMain">The Sky of 5th December 2025</div>
@@ -295,13 +323,9 @@
   <div class="finale-hairline" id="finLine"></div>
 </div>
 
-<div class="top-controls">
-  <button class="pill-btn" id="soundBtn">♪ Sound</button>
+<div class="top-controls" id="topControls">
+  <button class="pill-btn active" id="muteBtn">♪ Sound On</button>
   <button class="pill-btn" id="replayBtn">↻ Replay</button>
-</div>
-
-<div class="progress-track" id="progTrack">
-  <div class="progress-fill" id="progFill"></div>
 </div>
 
 <script src="sky-data.js"></script>
@@ -356,60 +380,42 @@
   }
 
   // =========================================================================
-  // 2. TRUE PHYSICAL 3D DEPTH — STARS PASS HUGE RIGHT BY THE LENS & SHRINK!
+  // 2. HERO STARS + MOON + REAL 3D SKY DEPTH
   // =========================================================================
-  // Each hero star sits at true depth Z (farthest -> closest -> Moon last!).
-  // When camZ pulls back past Z (dz = Z - camZ goes 0.5 -> 2 -> 6 -> Z):
-  //   - TRUE 1/dz perspective ratio pScale = Z / dz starts HUGE (10x - 25x)!
-  //   - So each star literally LOOMS MASSIVE & SOFT-GLOWING RIGHT PAST THE CAMERA EDGE,
-  //     then visibly SHRINKS IN REAL 3D DEPTH down to a crisp jewel in the 5 Dec 2025 sky!
   const HERO_SPECS = [
-    { name: 'Deneb',      distLabel: '2,600 LIGHT-YEARS', ra: 310.36, dec: 45.28, z: 96,  bv: 0.09 },
-    { name: 'Schedar',    distLabel: '228 LIGHT-YEARS',   ra: 10.13,  dec: 56.54, z: 82,  bv: 1.17 },
-    { name: 'Markab',     distLabel: '133 LIGHT-YEARS',   ra: 346.19, dec: 15.21, z: 68,  bv: -0.04 },
-    { name: 'Alpheratz',  distLabel: '97 LIGHT-YEARS',    ra: 2.10,   dec: 29.09, z: 55,  bv: -0.11 },
-    { name: 'Rasalhague', distLabel: '48 LIGHT-YEARS',    ra: 263.73, dec: 12.56, z: 43,  bv: 0.15 },
-    { name: 'Vega',       distLabel: '25 LIGHT-YEARS',    ra: 279.23, dec: 38.78, z: 32,  bv: 0.00 },
-    { name: 'Altair',     distLabel: '16.7 LIGHT-YEARS',  ra: 297.70, dec: 8.87,  z: 22,  bv: 0.22 },
+    { id: 'deneb',      name: 'Deneb',      distLabel: '2,600 LIGHT-YEARS', ra: 310.36, dec: 45.28, z: 96,  bv: 0.09, note: 261.63 },
+    { id: 'schedar',    name: 'Schedar',    distLabel: '228 LIGHT-YEARS',   ra: 10.13,  dec: 56.54, z: 82,  bv: 1.17, note: 293.66 },
+    { id: 'markab',     name: 'Markab',     distLabel: '133 LIGHT-YEARS',   ra: 346.19, dec: 15.21, z: 68,  bv: -0.04, note: 329.63 },
+    { id: 'alpheratz',  name: 'Alpheratz',  distLabel: '97 LIGHT-YEARS',    ra: 2.10,   dec: 29.09, z: 55,  bv: -0.11, note: 392.00 },
+    { id: 'rasalhague', name: 'Rasalhague', distLabel: '48 LIGHT-YEARS',    ra: 263.73, dec: 12.56, z: 43,  bv: 0.15, note: 440.00 },
+    { id: 'vega',       name: 'Vega',       distLabel: '25 LIGHT-YEARS',    ra: 279.23, dec: 38.78, z: 32,  bv: 0.00, note: 493.88 },
+    { id: 'altair',     name: 'Altair',     distLabel: '16.7 LIGHT-YEARS',  ra: 297.70, dec: 8.87,  z: 22,  bv: 0.22, note: 523.25 },
   ];
 
   const heroStars = HERO_SPECS.map((h) => {
     const real = eqToNorm(h.ra, h.dec);
     const nx = real ? Math.max(-0.36, Math.min(0.36, real.nx * 0.72)) : 0;
     const ny = real ? Math.max(-0.34, Math.min(0.30, real.ny * 0.70)) : 0;
-    return { ...h, nx, ny, rgb: warmStarRgb(h.bv), glowSeed: Math.random() * Math.PI * 2 };
+    return { ...h, nx, ny, rgb: warmStarRgb(h.bv), glowSeed: Math.random() * Math.PI * 2, triggered: false };
   });
 
-  // Full Supermoon — CLOSEST TO EARTH (~384,400 km), sweeps HUGE past the lens VERY LAST!
-  const MOON_OBJ = {
-    name: 'Full Supermoon',
-    nx: 0.27,
-    ny: -0.25,
-    z: 11.5
-  };
+  const MOON_OBJ = { id: 'moon', name: 'Full Supermoon', nx: 0.27, ny: -0.25, z: 11.5, triggered: false };
 
-  // Real 5 Dec 2025 Background Sky Stars across rich 3D depth shells (Z = 14 .. 128)
-  // Closer stars genuinely pass big & soft-bokeh near the lens and shrink into sharp distant points!
   const bgStars = [];
   for (let i = 0; i < DATA.stars.length; i++) {
     const [ra, dec, mag, bv] = DATA.stars[i];
     const p = eqToNorm(ra, dec);
     if (!p) continue;
     const hash = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
-    // Spread some real stars closer (Z=14..45) so you constantly feel 3D depth passing close to the lens!
     const z = 14 + Math.pow(hash, 1.35) * 92 + (mag / 5.5) * 26;
     bgStars.push({
-      nx: p.nx * 0.86,
-      ny: p.ny * 0.86,
-      z,
-      mag,
+      nx: p.nx * 0.86, ny: p.ny * 0.86, z, mag,
       rgb: warmStarRgb(bv),
       phase: hash * Math.PI * 2,
       twSpeed: 0.025 + (i % 7) * 0.005
     });
   }
 
-  // Real IAU Constellation Lines
   const constLines = [];
   for (let i = 0; i < DATA.lines.length; i++) {
     const l = DATA.lines[i];
@@ -418,7 +424,13 @@
     if (p1 && p2) constLines.push([p1.nx * 0.86, p1.ny * 0.86, p2.nx * 0.86, p2.ny * 0.86]);
   }
 
-  // Real Milky Way Nebulae
+  const deepDust = Array.from({ length: 160 }, (_, i) => {
+    const h1 = Math.abs(Math.sin((i + 1) * 78.233) * 43758.5453) % 1;
+    const h2 = Math.abs(Math.sin((i + 1) * 19.191) * 24634.6345) % 1;
+    const h3 = Math.abs(Math.sin((i + 1) * 45.164) * 12345.6789) % 1;
+    return { fx: h1, fy: h2, r: 0.45 + h3 * 1.15, phase: h1 * Math.PI * 2, speed: 0.018 + h2 * 0.025, warm: h3 > 0.45 };
+  });
+
   const mwClouds = [
     [328, 56, 0.24, 118], [316, 48, 0.30, 108], [306, 40, 0.36, 98],
     [298, 28, 0.34, 92],  [292, 16, 0.32, 86],  [286, 4, 0.36, 82],
@@ -429,15 +441,274 @@
   }).filter(Boolean);
 
   // =========================================================================
-  // 3. FASTER, PUNCHIER REVERSE PULL-BACK CURVE (13.8s total + subtle slow-mo beats!)
+  // 3. CINEMA SPACE SOUNDSCAPE + 3D PASS-BY WHOOSH + ECHOING STAR VOICEOVER!
   // =========================================================================
-  const TOTAL_DUR = 13.8;
+  let audioCtx = null;
+  let masterGain = null;
+  let reverbNode = null;
+  let noiseBuf = null;
+  let droneNodes = [];
+  let pianoTimer = null;
+  let muted = false;
+  const rawVoiceData = {};
+  const voiceBuffers = {};
+  const VOICE_IDS = [...heroStars.map(h => h.id), 'moon'];
+
+  // Prefetch all spoken star-name clips immediately while user reads the Opening Hook!
+  VOICE_IDS.forEach((id) => {
+    fetch(`audio/${id}.m4a`)
+      .then(r => r.ok ? r.arrayBuffer() : null)
+      .then(ab => {
+        if (!ab) return;
+        rawVoiceData[id] = ab;
+        if (audioCtx && !voiceBuffers[id]) {
+          audioCtx.decodeAudioData(ab.slice(0)).then(decoded => { voiceBuffers[id] = decoded; }).catch(() => {});
+        }
+      })
+      .catch(() => {});
+  });
+
+  function decodePreloadedVoices() {
+    if (!audioCtx) return;
+    VOICE_IDS.forEach((id) => {
+      if (voiceBuffers[id]) return;
+      if (rawVoiceData[id]) {
+        audioCtx.decodeAudioData(rawVoiceData[id].slice(0))
+          .then(decoded => { voiceBuffers[id] = decoded; })
+          .catch(() => {});
+      } else {
+        fetch(`audio/${id}.m4a`)
+          .then(r => r.ok ? r.arrayBuffer() : null)
+          .then(ab => ab ? audioCtx.decodeAudioData(ab) : null)
+          .then(decoded => { if (decoded) voiceBuffers[id] = decoded; })
+          .catch(() => {});
+      }
+    });
+  }
+  function buildCosmicReverb(ac) {
+    const len = ac.sampleRate * 2.6;
+    const buf = ac.createBuffer(2, len, ac.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = buf.getChannelData(ch);
+      for (let i = 0; i < len; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.7);
+      }
+    }
+    const conv = ac.createConvolver();
+    conv.buffer = buf;
+    return conv;
+  }
+
+  function buildNoiseBuffer(ac) {
+    const len = ac.sampleRate * 3.0;
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const data = buf.getChannelData(0);
+    // Warm pink-ish noise for deep cinema space whooshes
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < len; i++) {
+      const w = Math.random() * 2 - 1;
+      b0 = 0.997 * b0 + w * 0.029;
+      b1 = 0.985 * b1 + w * 0.032;
+      b2 = 0.950 * b2 + w * 0.048;
+      data[i] = (b0 + b1 + b2 + w * 0.06) * 1.8;
+    }
+    return buf;
+  }
+
+  function initCinemaAudio() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) {
+      audioCtx = new AC();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(muted ? 0 : 0.92, audioCtx.currentTime);
+      masterGain.connect(audioCtx.destination);
+
+      reverbNode = buildCosmicReverb(audioCtx);
+      const revGain = audioCtx.createGain();
+      revGain.gain.setValueAtTime(0.45, audioCtx.currentTime);
+      reverbNode.connect(revGain);
+      revGain.connect(masterGain);
+
+      noiseBuf = buildNoiseBuffer(audioCtx);
+      decodePreloadedVoices();
+    } else {
+      decodePreloadedVoices();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  // Deep Interstellar-style warm sub-bass spacecraft cabin hum & cosmic pad
+  function startSpaceDrone() {
+    stopSpaceDrone();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+
+    const droneGain = audioCtx.createGain();
+    droneGain.gain.setValueAtTime(0.0001, now);
+    droneGain.gain.exponentialRampToValueAtTime(0.16, now + 2.0);
+    droneGain.connect(masterGain);
+    droneGain.connect(reverbNode);
+
+    const lp = audioCtx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(175, now);
+    lp.Q.setValueAtTime(1.8, now);
+    lp.connect(droneGain);
+
+    // Warm 5th cosmic organ chord: A1 (55Hz), E2 (82.4Hz), A2 (110Hz), C#3/E3 shimmer
+    const freqs = [55.0, 82.41, 110.0, 164.81];
+    freqs.forEach((f, idx) => {
+      const osc = audioCtx.createOscillator();
+      osc.type = idx < 2 ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(f, now);
+      const og = audioCtx.createGain();
+      og.gain.setValueAtTime(idx === 0 ? 0.45 : (idx === 1 ? 0.25 : 0.12), now);
+      osc.connect(og);
+      og.connect(lp);
+      osc.start(now);
+      droneNodes.push(osc);
+    });
+
+    // Subtle deep space wind layer (very quiet filtered pink noise)
+    const wind = audioCtx.createBufferSource();
+    wind.buffer = noiseBuf;
+    wind.loop = true;
+    const wFilter = audioCtx.createBiquadFilter();
+    wFilter.type = 'bandpass';
+    wFilter.frequency.setValueAtTime(160, now);
+    wFilter.Q.setValueAtTime(0.9, now);
+    const wGain = audioCtx.createGain();
+    wGain.gain.setValueAtTime(0.038, now);
+    wind.connect(wFilter); wFilter.connect(wGain); wGain.connect(droneGain);
+    wind.start(now);
+    droneNodes.push(wind);
+    droneNodes.push({ stop: () => { try { droneGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5); } catch(e){} } });
+  }
+
+  function stopSpaceDrone() {
+    droneNodes.forEach(n => { try { n.stop(); } catch (e) {} });
+    droneNodes = [];
+    if (pianoTimer) { clearInterval(pianoTimer); pianoTimer = null; }
+  }
+
+  // Movie-grade 3D Star Pass-By Whoosh + Warm Golden Chime + Echoing Spoken Star Name!
+  function playStarPassBy(id, freq, screenNx, isMoon) {
+    if (!audioCtx || muted) return;
+    const now = audioCtx.currentTime;
+
+    // 1. Cinematic Doppler Space Whoosh (filtered pink noise sweeping up & down like passing a giant star!)
+    if (noiseBuf) {
+      const src = audioCtx.createBufferSource();
+      src.buffer = noiseBuf;
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.Q.setValueAtTime(isMoon ? 1.4 : 2.2, now);
+      const peakF = isMoon ? 380 : 620;
+      bp.frequency.setValueAtTime(110, now);
+      bp.frequency.exponentialRampToValueAtTime(peakF, now + (isMoon ? 0.95 : 0.52));
+      bp.frequency.exponentialRampToValueAtTime(95, now + (isMoon ? 2.4 : 1.45));
+
+      const wg = audioCtx.createGain();
+      wg.gain.setValueAtTime(0.0001, now);
+      wg.gain.exponentialRampToValueAtTime(isMoon ? 0.34 : 0.22, now + (isMoon ? 0.85 : 0.42));
+      wg.gain.exponentialRampToValueAtTime(0.0001, now + (isMoon ? 2.5 : 1.55));
+
+      // Stereo pan slightly matching whether the star passes left or right of the camera!
+      let outNode = wg;
+      if (audioCtx.createStereoPanner) {
+        const pan = audioCtx.createStereoPanner();
+        pan.pan.setValueAtTime(Math.max(-0.7, Math.min(0.7, screenNx * 1.4)), now);
+        wg.connect(pan);
+        outNode = pan;
+      }
+      src.connect(bp); bp.connect(wg);
+      outNode.connect(masterGain);
+      outNode.connect(reverbNode);
+      src.start(now);
+      src.stop(now + 2.6);
+    }
+
+    // 2. Warm Golden Celestial Chime (or Grand Orchestral Chord Swell for the Full Supermoon!)
+    if (isMoon) {
+      const moonChord = [110.0, 164.81, 220.0, 277.18, 329.63, 440.0]; // Warm A Major cosmic swell!
+      moonChord.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        osc.type = idx < 2 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(f, now);
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(idx < 2 ? 0.08 : 0.045, now + 1.2);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 4.8);
+        osc.connect(g); g.connect(reverbNode); g.connect(masterGain);
+        osc.start(now); osc.stop(now + 5.0);
+      });
+    } else {
+      const osc = audioCtx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + 0.12);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.0001, now + 0.12);
+      g.gain.exponentialRampToValueAtTime(0.065, now + 0.25);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+      osc.connect(g); g.connect(reverbNode); g.connect(masterGain);
+      osc.start(now + 0.12); osc.stop(now + 2.5);
+    }
+
+    // 3. Soft Echoing Documentary Voice speaking the Star's / Moon's name through Cosmic Reverb!
+    const vBuf = voiceBuffers[id];
+    if (vBuf) {
+      const vs = audioCtx.createBufferSource();
+      vs.buffer = vBuf;
+      // Gentle warm documentary tone (subtle low-pass to remove harsh sibilance)
+      const vFilter = audioCtx.createBiquadFilter();
+      vFilter.type = 'lowpass';
+      vFilter.frequency.setValueAtTime(4200, now);
+      const vg = audioCtx.createGain();
+      vg.gain.setValueAtTime(isMoon ? 0.68 : 0.56, now);
+
+      vs.connect(vFilter);
+      vFilter.connect(vg);
+      vg.connect(masterGain);
+      vg.connect(reverbNode);
+      vs.start(now + (isMoon ? 0.35 : 0.16));
+    }
+  }
+
+  // Gentle lingering celestial piano shimmer after the Finale Title blooms
+  function startFinalePiano() {
+    if (!audioCtx || pianoTimer) return;
+    const notes = [[220.0, 277.18, 329.63, 440.0], [174.61, 220.0, 261.63, 329.63], [196.0, 246.94, 293.66, 392.0], [164.81, 220.0, 277.18, 329.63]];
+    let idx = 0;
+    const playBar = () => {
+      if (!audioCtx || muted) return;
+      const bar = notes[idx++ % notes.length];
+      bar.forEach((f, j) => {
+        const t0 = audioCtx.currentTime + j * 0.52;
+        const o = audioCtx.createOscillator();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f, t0);
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(0.036, t0 + 0.14);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 3.6);
+        o.connect(g); g.connect(reverbNode); g.connect(masterGain);
+        o.start(t0); o.stop(t0 + 3.8);
+      });
+    };
+    playBar();
+    pianoTimer = setInterval(playBar, 4000);
+  }
+
+  // =========================================================================
+  // 4. REVERSE PULL-BACK CURVE (14.2s snappy cinema pace + slow-mo beats!)
+  // =========================================================================
+  const TOTAL_DUR = 14.2;
   const Z_START = 103.0;
   const SAMPLES = 1200;
   const zCurve = new Float32Array(SAMPLES + 1);
 
   (function buildCurve() {
-    // Crisp subtle slow-mo breath right as each star sweeps close past the camera lens!
     const slowAnchors = heroStars.map(h => ({ z: h.z - 4.2, dip: 0.52, width: 3.4 }));
     slowAnchors.push({ z: MOON_OBJ.z - 2.8, dip: 0.65, width: 3.8 });
 
@@ -471,87 +742,72 @@
   }
 
   // =========================================================================
-  // 4. HOOKED STORYTELLING SCRIPT (Synced cleanly to the faster 13.8s rhythm!)
+  // 5. SCENE STATE, CONTROLS & RENDERER
   // =========================================================================
-  const STORY_BEATS = [
-    { t0: 0.15, t1: 2.35, dist: 'DEEP SPACE • TRAVELLING BACK',  text: 'Pulling back through space and time… to <em>one unforgettable moment.</em>' },
-    { t0: 2.45, t1: 4.70, dist: '2,600 LIGHT-YEARS • DENEB',     text: '2,600 light-years away, <em>Deneb</em> was already glowing warm for us.' },
-    { t0: 4.80, t1: 7.20, dist: '228 → 97 LIGHT-YEARS',          text: '<em>Schedar, Markab, Alpheratz</em>… star by star, our sky came together.' },
-    { t0: 7.30, t1: 9.50, dist: '48 → 25 LIGHT-YEARS',           text: 'Even at <em>3:00 PM in broad daylight</em> above Dhaka…' },
-    { t0: 9.60, t1: 11.40, dist: '16.7 LIGHT-YEARS • ALTAIR',    text: '…every star above <em>Ascott Palace</em> was watching over us.' },
-    { t0: 11.50, t1: 13.60, dist: '384,400 KM • CLOSEST TO US',  text: 'And closest of all… a <em>100% Full Supermoon</em> rose for our forever.' },
-  ];
-
-  const narDistEl = document.getElementById('narDist');
-  const narLineEl = document.getElementById('narLine');
+  const introHook = document.getElementById('introHook');
+  const beginBtn = document.getElementById('beginBtn');
+  const topControls = document.getElementById('topControls');
+  const muteBtn = document.getElementById('muteBtn');
+  const replayBtn = document.getElementById('replayBtn');
   const ascottHorizon = document.getElementById('ascottHorizon');
   const finEye = document.getElementById('finEye');
   const finMain = document.getElementById('finMain');
   const finSub = document.getElementById('finSub');
   const finLine = document.getElementById('finLine');
-  const progTrack = document.getElementById('progTrack');
-  const progFill = document.getElementById('progFill');
 
-  let activeBeatIdx = -1;
-  let finaleShown = false;
+  const urlParams = new URLSearchParams(location.search);
+  const forcedTime = urlParams.has('t') ? parseFloat(urlParams.get('t')) : null;
+  const previewHook = urlParams.has('hook');
+
+  let journeyActive = forcedTime !== null;
+  let startTime = performance.now();
   let ascottShown = false;
+  let finaleShown = false;
+  let finaleTimers = [];
+  let tick = 0;
 
-  function updateStoryUI(t) {
-    const pct = Math.min(100, (t / TOTAL_DUR) * 100);
-    progFill.style.width = pct.toFixed(2) + '%';
-    progTrack.classList.toggle('done', t >= TOTAL_DUR + 0.5);
-
-    let foundIdx = -1;
-    for (let i = 0; i < STORY_BEATS.length; i++) {
-      if (t >= STORY_BEATS[i].t0 && t < STORY_BEATS[i].t1) {
-        foundIdx = i;
-        break;
-      }
-    }
-
-    if (foundIdx !== activeBeatIdx) {
-      activeBeatIdx = foundIdx;
-      if (foundIdx === -1) {
-        narDistEl.classList.remove('show');
-        narLineEl.classList.remove('show');
-      } else {
-        const b = STORY_BEATS[foundIdx];
-        narDistEl.classList.remove('show');
-        narLineEl.classList.remove('show');
-        narDistEl.textContent = b.dist;
-        narLineEl.innerHTML = b.text;
-        void narLineEl.offsetWidth;
-        narDistEl.classList.add('show');
-        narLineEl.classList.add('show');
-      }
-    }
-
-    // Tiny dark Ascott Palace cutout rises gently at the very bottom right as we reach Dhaka!
-    if (t >= 13.1 && !ascottShown) {
-      ascottShown = true;
-      if (forcedTime !== null) ascottHorizon.style.transition = 'none';
-      ascottHorizon.classList.add('show');
-    }
-
-    // Finale Hero Title blooms right above the tiny Ascott Palace silhouette
-    if (t >= 13.65 && !finaleShown) {
-      finaleShown = true;
-      narDistEl.classList.remove('show');
-      narLineEl.classList.remove('show');
-      if (forcedTime !== null) {
-        [finEye, finMain, finSub, finLine].forEach(el => { el.style.transition = 'none'; el.classList.add('show'); });
-      } else {
-        setTimeout(() => finEye.classList.add('show'), 120);
-        setTimeout(() => finMain.classList.add('show'), 520);
-        setTimeout(() => { finSub.classList.add('show'); spawnMeteor(); }, 1050);
-        setTimeout(() => finLine.classList.add('show'), 1550);
-      }
-    }
+  if (forcedTime !== null && !previewHook) {
+    introHook.style.display = 'none';
+    topControls.classList.add('visible');
+  }
+  if (previewHook) {
+    document.querySelectorAll('.hook-eyebrow, .hook-line').forEach(el => { el.style.animation = 'none'; });
   }
 
-  // =========================================================================
-  // 5. REAL 3D DEPTH RENDERER (HUGE CLOSE-PASS STARS SHRINKING INTO DISTANCE!)
-  // =========================================================================
+  function startJourney() {
+    finaleTimers.forEach(clearTimeout);
+    finaleTimers = [];
+    initCinemaAudio();
+    startSpaceDrone();
+    journeyActive = true;
+    startTime = performance.now();
+    ascottShown = false;
+    finaleShown = false;
+    heroStars.forEach(h => { h.triggered = false; });
+    MOON_OBJ.triggered = false;
+    meteors = [];
+    introHook.classList.add('started');
+    topControls.classList.add('visible');
+    ascottHorizon.classList.remove('show');
+    finEye.classList.remove('show');
+    finMain.classList.remove('show');
+    finSub.classList.remove('show');
+    finLine.classList.remove('show');
+  }
+
+  beginBtn.addEventListener('click', startJourney);
+  replayBtn.addEventListener('click', startJourney);
+
+  muteBtn.addEventListener('click', () => {
+    muted = !muted;
+    muteBtn.classList.toggle('active', !muted);
+    muteBtn.textContent = muted ? '♪ Muted' : '♪ Sound On';
+    if (masterGain && audioCtx) {
+      masterGain.gain.setTargetAtTime(muted ? 0 : 0.92, audioCtx.currentTime, 0.12);
+    }
+  });
+
+  // Canvas Setup
   let W = window.innerWidth, H = window.innerHeight, DPR = Math.min(window.devicePixelRatio || 1, 2);
   let ready = false;
   function resize() {
@@ -590,11 +846,8 @@
     return u * u * (3 - 2 * u);
   }
 
-  // Draws a photorealistic warm glowing star with real depth-of-field bokeh when close to the lens!
   function drawRealDepthStar(x, y, coreR, auraR, rgb, alpha, closeness) {
     const [r, g, b] = rgb;
-
-    // 1. Wide warm golden atmospheric / lens bokeh halo (huge & silky when passing close!)
     const g1 = ctx.createRadialGradient(x, y, 0, x, y, auraR);
     g1.addColorStop(0.00, `rgba(255, 253, 246, ${Math.min(1, alpha * 1.05).toFixed(3)})`);
     g1.addColorStop(0.16, `rgba(255, 236, 184, ${(alpha * (0.82 - closeness * 0.14)).toFixed(3)})`);
@@ -604,7 +857,6 @@
     ctx.fillStyle = g1;
     ctx.beginPath(); ctx.arc(x, y, auraR, 0, Math.PI * 2); ctx.fill();
 
-    // 2. Soft warm lens-flare cross shimmer (scales naturally with star size!)
     const sl = coreR * (3.8 + closeness * 2.4);
     const gh = ctx.createLinearGradient(x - sl, y, x + sl, y);
     gh.addColorStop(0, 'rgba(255,228,165,0)');
@@ -621,7 +873,6 @@
     ctx.strokeStyle = gv;
     ctx.beginPath(); ctx.moveTo(x, y - sl); ctx.lineTo(x, y + sl); ctx.stroke();
 
-    // 3. Soft glowing star photosphere core (soft-edged bokeh when super close, crisp pinpoint when far!)
     const coreGrad = ctx.createRadialGradient(x, y, 0, x, y, coreR * (1.2 + closeness * 0.9));
     coreGrad.addColorStop(0.0, `rgba(255, 254, 248, ${alpha.toFixed(3)})`);
     coreGrad.addColorStop(0.55, `rgba(255, 245, 214, ${(alpha * (0.9 - closeness * 0.28)).toFixed(3)})`);
@@ -630,23 +881,34 @@
     ctx.beginPath(); ctx.arc(x, y, coreR * (1.2 + closeness * 0.9), 0, Math.PI * 2); ctx.fill();
   }
 
-  const urlParams = new URLSearchParams(location.search);
-  const forcedTime = urlParams.has('t') ? parseFloat(urlParams.get('t')) : null;
-  let startTime = performance.now();
-  let tick = 0;
-
   function render() {
     tick++;
-    const t = forcedTime !== null ? forcedTime : (performance.now() - startTime) / 1000;
+    const t = !journeyActive ? 0 : (forcedTime !== null ? forcedTime : (performance.now() - startTime) / 1000);
     const camZ = getCamZ(t);
     const journeyProgress = 1.0 - (camZ / Z_START);
 
-    updateStoryUI(t);
+    // Finale triggers cleanly once the Full Supermoon finishes sweeping in!
+    if (journeyActive && t >= 13.4 && !ascottShown) {
+      ascottShown = true;
+      if (forcedTime !== null) ascottHorizon.style.transition = 'none';
+      ascottHorizon.classList.add('show');
+    }
+    if (journeyActive && t >= 13.9 && !finaleShown) {
+      finaleShown = true;
+      if (forcedTime !== null) {
+        [finEye, finMain, finSub, finLine].forEach(el => { el.style.transition = 'none'; el.classList.add('show'); });
+      } else {
+        finaleTimers.push(setTimeout(() => finEye.classList.add('show'), 120));
+        finaleTimers.push(setTimeout(() => finMain.classList.add('show'), 520));
+        finaleTimers.push(setTimeout(() => { finSub.classList.add('show'); spawnMeteor(); }, 1050));
+        finaleTimers.push(setTimeout(() => { finLine.classList.add('show'); startFinalePiano(); }, 1550));
+      }
+    }
 
     lookX += (targetLookX - lookX) * 0.04;
     lookY += (targetLookY - lookY) * 0.04;
-    const swayX = Math.sin(t * 0.40) * 9 + lookX;
-    const swayY = Math.cos(t * 0.32) * 6 + lookY;
+    const swayX = Math.sin(tick * 0.0065) * 9 + lookX;
+    const swayY = Math.cos(tick * 0.0052) * 6 + lookY;
     const cx = W * 0.5 + swayX;
     const cy = H * 0.34 + swayY;
     const span = Math.min(W, H) * 0.92;
@@ -660,7 +922,19 @@
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // 2. Real 3D Milky Way Nebulae opening up as we pull back
+    // 1b. Ultra-deep tranquil star dust (visible even on the Opening Hook screen!)
+    for (let i = 0; i < deepDust.length; i++) {
+      const d = deepDust[i];
+      const tw = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(tick * d.speed + d.phase));
+      ctx.fillStyle = d.warm
+        ? `rgba(255, 240, 205, ${(tw * 0.62).toFixed(2)})`
+        : `rgba(210, 228, 255, ${(tw * 0.55).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(d.fx * W + swayX * 0.25, d.fy * H + swayY * 0.25, d.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 2. Real 3D Milky Way Nebulae
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
     for (const m of mwClouds) {
@@ -680,7 +954,7 @@
     }
     ctx.restore();
 
-    // 3. REAL 3D BACKGROUND STARS — CLOSE STARS PASS BIG & SOFT-BOKEH NEAR LENS, SHRINKING INTO SHARP POINTS!
+    // 3. REAL 3D BACKGROUND STARS (Big soft bokeh close to lens -> crisp pinpoints in distance!)
     for (let i = 0; i < bgStars.length; i++) {
       const s = bgStars[i];
       const dz = s.z - camZ;
@@ -695,8 +969,6 @@
       const tw = 0.80 + 0.20 * Math.sin(tick * s.twSpeed + s.phase);
       const [r, g, b] = s.rgb;
       const baseR = Math.max(0.62, (5.5 - s.mag) * 0.42);
-
-      // TRUE physical 1/dz size scaling (big soft foreground bokeh when passing close, shrinking smoothly to pinpoint!)
       const depthGrow = Math.min(9.5, Math.pow(pScale, 0.92));
       const rad = baseR * depthGrow;
       const closeness = Math.max(0, Math.min(1, (depthGrow - 1.4) / 6.5));
@@ -716,7 +988,7 @@
       }
     }
 
-    // 4. Whisper-thin Real Constellation Lines tracing in as the 5 Dec 2025 sky settles
+    // 4. Whisper-thin Real Constellation Lines
     const lineAlpha = smoothstep(15, 1.5, camZ) * 0.15;
     if (lineAlpha > 0.004) {
       ctx.save();
@@ -731,7 +1003,7 @@
       ctx.restore();
     }
 
-    // 5. THE 7 HERO STARS OF 5 DECEMBER 2025 — LOOMING LARGE RIGHT PAST THE CAMERA LENS, THEN SHRINKING INTO DEEP SPACE!
+    // 5. THE 7 HERO STARS — PASS HUGE BY THE LENS + TRIGGER MOVIE WHOOSH & SPOKEN STAR NAME!
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
     for (let i = 0; i < heroStars.length; i++) {
@@ -739,16 +1011,19 @@
       const dz = h.z - camZ;
       if (dz <= 0.7) continue;
 
-      // TRUE 3D PERSPECTIVE: When dz is small (passing right beside the camera!), pScale is HUGE (8x..18x)!
-      // Gently dampen outer xy slightly only when super close so the giant star visibly glides right inside the viewport edge!
+      // Trigger cinematic Doppler whoosh + warm chime + echoing spoken star name the moment it sweeps in!
+      if (journeyActive && forcedTime === null && !h.triggered && dz > 1.2) {
+        h.triggered = true;
+        playStarPassBy(h.id, h.note, h.nx, false);
+      }
+
       const rawScale = h.z / dz;
-      const xyScale = 1.0 + (rawScale - 1.0) * 0.34; // Keeps the huge passing star right inside the frame edge as it sweeps in!
+      const xyScale = 1.0 + (rawScale - 1.0) * 0.34;
       const sx = cx + h.nx * span * xyScale;
       const sy = cy + h.ny * span * xyScale;
       if (sx < -220 || sx > W + 220 || sy < -220 || sy > H + 220) continue;
 
       const enterAlpha = smoothstep(0.7, 2.8, dz);
-      // TRUE dramatic size shrink: starts HUGE (core ~26-38px, aura ~145px!) when passing close, shrinks to ~2.8px jewel as camera pulls back!
       const sizeScale = Math.min(11.5, Math.pow(rawScale, 0.88));
       const closeness = Math.max(0, Math.min(1, (sizeScale - 1.2) / 7.5));
       const gentlePulse = 0.90 + 0.10 * Math.sin(tick * 0.045 + h.glowSeed);
@@ -757,10 +1032,9 @@
       const auraR = Math.min(220, (19 + coreR * 4.8) * gentlePulse);
       drawRealDepthStar(sx, sy, coreR, auraR, h.rgb, enterAlpha, closeness);
 
-      // Floating Star Name + Light-Year distance (scales down naturally as the star recedes!)
       ctx.save();
       ctx.globalCompositeOperation = 'source-over';
-      const lblAlpha = enterAlpha * (0.82 + closeness * 0.18);
+      const lblAlpha = enterAlpha * (0.84 + closeness * 0.16);
       const fontSize = Math.round(14 + closeness * 8);
       ctx.textAlign = 'center';
       ctx.shadowColor = 'rgba(2, 6, 18, 0.98)';
@@ -778,15 +1052,19 @@
     }
     ctx.restore();
 
-    // 6. FINALE ARRIVAL: THE 100% FULL SUPERMOON SWEEPING MASSIVE PAST THE LENS, SHRINKING INTO CRISP FOCUS!
+    // 6. FINALE: FULL SUPERMOON SWEEPING MASSIVE PAST THE LENS + GRAND SWELL + SPOKEN "FULL SUPERMOON"
     const moonDz = MOON_OBJ.z - camZ;
     if (moonDz > 0.65) {
+      if (journeyActive && forcedTime === null && !MOON_OBJ.triggered && moonDz > 1.0) {
+        MOON_OBJ.triggered = true;
+        playStarPassBy('moon', 220, MOON_OBJ.nx, true);
+      }
+
       const rawMScale = MOON_OBJ.z / moonDz;
       const xyMScale = 1.0 + (rawMScale - 1.0) * 0.42;
       const mx = cx + MOON_OBJ.nx * span * xyMScale;
       const my = cy + MOON_OBJ.ny * span * xyMScale;
       const baseMoonR = Math.min(W, H) * 0.068;
-      // Sweeps HUGE past the lens (up to 4.2x larger!) then shrinks smoothly into crisp resting focus!
       const mr = baseMoonR * Math.min(4.2, Math.pow(rawMScale, 0.92));
       const mAlpha = smoothstep(0.65, 2.4, moonDz);
 
@@ -857,74 +1135,8 @@
     if (forcedTime === null) requestAnimationFrame(render);
   }
 
-  function replayJourney() {
-    startTime = performance.now();
-    activeBeatIdx = -1;
-    finaleShown = false;
-    ascottShown = false;
-    meteors = [];
-    narDistEl.classList.remove('show');
-    narLineEl.classList.remove('show');
-    ascottHorizon.classList.remove('show');
-    finEye.classList.remove('show');
-    finMain.classList.remove('show');
-    finSub.classList.remove('show');
-    finLine.classList.remove('show');
-    progTrack.classList.remove('done');
-  }
-  document.getElementById('replayBtn').addEventListener('click', replayJourney);
-
   ready = true;
   render();
-
-  // =========================================================================
-  // 6. WARM AMBIENT COSMIC SOUND
-  // =========================================================================
-  let audioCtx = null, soundOn = false, soundTimer = null;
-  const soundBtn = document.getElementById('soundBtn');
-  const chords = [
-    [261.63, 329.63, 392.00, 493.88],
-    [220.00, 261.63, 329.63, 392.00],
-    [174.61, 220.00, 261.63, 329.63],
-    [196.00, 246.94, 293.66, 392.00],
-  ];
-  let step = 0;
-
-  function playNote(freq, delay) {
-    if (!audioCtx || !soundOn) return;
-    const now = audioCtx.currentTime + delay;
-    const o = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    o.type = 'sine';
-    o.frequency.setValueAtTime(freq, now);
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(0.038, now + 0.16);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 4.0);
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(now); o.stop(now + 4.1);
-  }
-
-  soundBtn.addEventListener('click', () => {
-    soundOn = !soundOn;
-    soundBtn.classList.toggle('active', soundOn);
-    soundBtn.textContent = soundOn ? '♪ Playing' : '♪ Sound';
-    if (soundOn) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const trig = () => {
-        if (!soundOn) return;
-        const ch = chords[step++ % chords.length];
-        ch.forEach((f, idx) => playNote(f, idx * 0.50));
-        playNote(ch[3] * 2, 2.1);
-      };
-      trig();
-      soundTimer = setInterval(trig, 4000);
-    } else if (soundTimer) {
-      clearInterval(soundTimer); soundTimer = null;
-    }
-  });
 })();
 </script>
 </body>
