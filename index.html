@@ -3,721 +3,205 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>Our Living Sky — Prattasha &amp; Ovi</title>
-<meta name="theme-color" content="#030918" />
+<title>The Sky of 5th December 2025 — Prattasha &amp; Ovi</title>
+<meta name="theme-color" content="#020612" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --gold: #f0d79e;
-    --gold-dim: rgba(240, 215, 158, 0.42);
-    --ivory: #fbf7ee;
-    --sky-ice: #bad4ff;
-    --glass-bg: rgba(5, 14, 34, 0.58);
-    --glass-border: rgba(240, 215, 158, 0.24);
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
   }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
 
   html, body {
     width: 100%;
     height: 100%;
     height: 100dvh;
     overflow: hidden;
-    background: #030918;
-    color: var(--ivory);
+    background: #020612;
+    color: #fbf7ee;
     font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-    touch-action: none;
   }
 
-  /* ==================== FULL-SCREEN 3D LIVING SKY CANVAS ==================== */
-  #skyCanvas {
+  #cosmos {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
     display: block;
     z-index: 1;
-    cursor: grab;
   }
-  #skyCanvas:active { cursor: grabbing; }
 
-  /* Subtle cinematic vignette around viewport edges */
-  .vignette {
+  /* Soft atmospheric lens vignette for deep cinema immersion */
+  .cinema-vignette {
     position: fixed;
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background: radial-gradient(circle at 50% 48%, transparent 56%, rgba(2, 7, 18, 0.62) 100%);
+    background: radial-gradient(circle at 50% 50%, transparent 48%, rgba(1, 5, 15, 0.72) 100%);
   }
 
-  /* ==================== ACT I: CELESTIAL PORTAL (PASSCODE GATE) ==================== */
-  #portal {
+  /* Cinematic Title Layer — emerges smoothly as spacecraft arrives in 5 Dec 2025 sky */
+  .title-stage {
     position: fixed;
     inset: 0;
-    z-index: 50;
+    z-index: 5;
+    pointer-events: none;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 24px 20px;
-    background: radial-gradient(circle at 50% 34%, rgba(12, 32, 74, 0.72), rgba(3, 9, 24, 0.90));
-    backdrop-filter: blur(7px);
-    transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.15s;
-  }
-  #portal.unlocked {
-    opacity: 0;
-    transform: scale(1.16);
-    visibility: hidden;
-    pointer-events: none;
+    padding: 28px 24px;
+    text-align: center;
   }
 
-  .portal-moon {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 32%, #fffef8, #f2e4c2 62%, #bfa97a 100%);
-    box-shadow: 0 0 38px rgba(255, 244, 210, 0.55), 0 0 95px rgba(110, 170, 255, 0.32);
-    margin-bottom: 22px;
-    position: relative;
-    animation: moonBreath 4.6s ease-in-out infinite;
-  }
-  .portal-moon::after {
-    content: "";
-    position: absolute;
-    inset: -11px;
-    border-radius: 50%;
-    border: 1px solid rgba(240, 215, 158, 0.32);
-  }
-  @keyframes moonBreath {
-    0%, 100% { box-shadow: 0 0 36px rgba(255, 244, 210, 0.52), 0 0 85px rgba(110, 170, 255, 0.28); transform: scale(1); }
-    50% { box-shadow: 0 0 54px rgba(255, 244, 210, 0.78), 0 0 120px rgba(110, 170, 255, 0.42); transform: scale(1.03); }
-  }
-
-  .portal-eyebrow {
-    font-size: 9.5px;
-    letter-spacing: 5px;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 8px;
-    opacity: 0.88;
-  }
-  .portal-title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
-    font-size: clamp(28px, 7vw, 36px);
+  .eyebrow {
+    font-size: clamp(10px, 2.6vw, 13px);
     font-weight: 400;
-    color: var(--ivory);
-    margin-bottom: 6px;
-    text-align: center;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: rgba(240, 215, 158, 0.88);
+    margin-bottom: 18px;
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+    transition: opacity 2.0s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 2.2s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 2.0s cubic-bezier(0.22, 1, 0.36, 1),
+                letter-spacing 2.6s cubic-bezier(0.22, 1, 0.36, 1);
+    text-shadow: 0 2px 18px rgba(2, 6, 18, 0.95);
   }
-  .portal-sub {
-    font-size: 11.5px;
-    color: var(--sky-ice);
-    opacity: 0.82;
-    letter-spacing: 0.8px;
-    margin-bottom: 24px;
-    text-align: center;
-  }
-
-  .pin-dots {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 24px;
-  }
-  .pin-dots.shake { animation: shake 0.42s ease; }
-  @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    20%, 60% { transform: translateX(-8px); }
-    40%, 80% { transform: translateX(8px); }
-  }
-  .pin-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    border: 1.4px solid var(--gold-dim);
-    transition: all 0.22s ease;
-  }
-  .pin-dot.filled {
-    background: var(--gold);
-    border-color: var(--gold);
-    box-shadow: 0 0 14px rgba(240, 215, 158, 0.9);
-    transform: scale(1.18);
+  .eyebrow.show {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    letter-spacing: 5px;
   }
 
-  .keypad {
-    display: grid;
-    grid-template-columns: repeat(3, 66px);
-    gap: 14px;
-    margin-bottom: 16px;
+  .headline-main {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(24px, 6.2vw, 48px);
+    font-weight: 400;
+    letter-spacing: 5px;
+    line-height: 1.32;
+    color: #fdfaf2;
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+    filter: blur(9px);
+    transition: opacity 2.3s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 2.5s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+    text-shadow: 0 0 34px rgba(135, 188, 255, 0.34), 0 4px 24px rgba(2, 6, 18, 0.95);
   }
-  .key-btn {
-    width: 66px;
-    height: 66px;
-    border-radius: 50%;
-    border: 1px solid rgba(240, 215, 158, 0.24);
-    background: rgba(12, 28, 64, 0.44);
-    color: var(--ivory);
-    font-family: 'Cinzel', serif;
-    font-size: 21px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.16s ease;
-  }
-  .key-btn:active {
-    background: rgba(240, 215, 158, 0.26);
-    border-color: var(--gold);
-    transform: scale(0.92);
-  }
-  .key-btn.ghost {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 12px;
-    letter-spacing: 1.2px;
-    color: var(--gold);
-    border-color: transparent;
-    background: transparent;
-  }
-  .portal-hint {
-    font-size: 11.5px;
-    color: var(--gold);
-    opacity: 0.78;
-    min-height: 18px;
-    text-align: center;
+  .headline-main.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 
-  /* ==================== FLOATING PLANETARIUM HUD ==================== */
-  .hud {
+  .headline-sub {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(28px, 7.6vw, 56px);
+    font-weight: 400;
+    letter-spacing: 1.4px;
+    line-height: 1.2;
+    color: #f4dca0;
+    margin-top: 8px;
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(9px);
+    transition: opacity 2.4s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 2.6s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+    text-shadow: 0 0 32px rgba(244, 214, 146, 0.35), 0 4px 24px rgba(2, 6, 18, 0.96);
+  }
+  .headline-sub.show {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  .gold-hairline {
+    width: 0;
+    height: 1px;
+    margin-top: 24px;
+    background: linear-gradient(90deg, transparent, rgba(244, 214, 146, 0.8), transparent);
+    opacity: 0;
+    transition: width 2.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.8s ease;
+  }
+  .gold-hairline.show {
+    width: min(240px, 56vw);
+    opacity: 1;
+  }
+
+  /* Discreet whisper controls in bottom corner (invisible during initial warp) */
+  .micro-controls {
     position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    width: 100%;
-    max-width: 100vw;
-    overflow: hidden;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    right: 18px;
     z-index: 10;
-    pointer-events: none;
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: max(12px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
-    opacity: 0;
-    transition: opacity 1.2s ease 0.4s;
-  }
-  .hud.visible { opacity: 1; }
-
-  /* Top Whisper Bar */
-  .hud-top {
-    width: 100%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
     gap: 8px;
+    opacity: 0;
+    transition: opacity 1.2s ease;
   }
-  .brand-pill {
-    pointer-events: auto;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-radius: 14px;
-    padding: 8px 12px;
-    min-width: 0;
-  }
-  .brand-names {
-    font-family: 'Cinzel', serif;
-    font-size: 11.5px;
-    letter-spacing: 2px;
-    color: var(--ivory);
-    white-space: nowrap;
-  }
-  .brand-counter {
-    font-size: 9.5px;
-    letter-spacing: 1px;
-    color: var(--gold);
-    margin-top: 2px;
-    opacity: 0.92;
-    white-space: nowrap;
-  }
+  .micro-controls.show { opacity: 1; }
 
-  .top-actions {
-    pointer-events: auto;
-    display: flex;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-  .icon-pill {
-    height: 36px;
-    padding: 0 10px;
+  .micro-btn {
+    padding: 8px 13px;
     border-radius: 999px;
-    border: 1px solid var(--glass-border);
-    background: var(--glass-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: var(--gold);
-    font-size: 10.5px;
-    letter-spacing: 1px;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .icon-pill:hover, .icon-pill.active {
-    border-color: var(--gold);
-    background: rgba(240, 215, 158, 0.16);
-    color: #fff;
-  }
-  .eq-bars {
-    display: inline-flex;
-    align-items: flex-end;
-    gap: 2px;
-    height: 11px;
-  }
-  .eq-bars span { width: 2px; height: 4px; background: currentColor; border-radius: 2px; }
-  .icon-pill.playing .eq-bars span:nth-child(1) { animation: eq 0.9s infinite ease-in-out; }
-  .icon-pill.playing .eq-bars span:nth-child(2) { animation: eq 0.65s infinite ease-in-out 0.15s; }
-  .icon-pill.playing .eq-bars span:nth-child(3) { animation: eq 1.0s infinite ease-in-out 0.3s; }
-  @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 11px; } }
-
-  /* Subtle floating interaction hint pill (leaves center 100% unobstructed pure sky!) */
-  .drag-hint-pill {
-    pointer-events: none;
-    align-self: center;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(5, 14, 34, 0.56);
-    border: 1px solid rgba(240, 215, 158, 0.22);
-    font-size: 9.5px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--sky-ice);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-  .drag-hint-pill.quiet {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-
-  /* Bottom Floating Time-Travel & Story Dock */
-  .hud-bottom {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .year-caption {
-    pointer-events: none;
-    text-align: center;
-    width: 100%;
-    max-width: 440px;
-    padding: 0 8px;
-    transition: opacity 0.35s ease;
-  }
-  .year-caption-date {
-    font-size: 9.5px;
-    letter-spacing: 2px;
-    color: var(--gold);
-    text-transform: uppercase;
-    text-shadow: 0 2px 12px rgba(2, 6, 18, 0.95);
-  }
-  .year-caption-line {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
-    font-size: clamp(15.5px, 3.8vw, 19px);
-    color: var(--ivory);
-    margin-top: 3px;
-    line-height: 1.35;
-    text-shadow: 0 2px 16px rgba(2, 6, 18, 0.95);
-  }
-
-  .dock {
-    pointer-events: auto;
-    width: min(100%, 420px);
-    background: rgba(5, 14, 34, 0.76);
-    border: 1px solid rgba(240, 215, 158, 0.28);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-radius: 20px;
-    padding: 8px;
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
-  }
-
-  /* Year Switcher Segmented Control */
-  .year-switch {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-  .yr-btn {
-    padding: 8px 10px;
-    border-radius: 14px;
-    border: 1px solid transparent;
-    background: rgba(255, 255, 255, 0.04);
-    color: #c9daf7;
-    font-size: 11px;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: all 0.28s ease;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .yr-btn small {
-    font-size: 8.5px;
-    letter-spacing: 2.2px;
-    color: var(--gold);
-    opacity: 0.78;
-    margin-bottom: 2px;
-  }
-  .yr-btn.active {
-    background: linear-gradient(135deg, rgba(240, 215, 158, 0.22), rgba(76, 136, 232, 0.26));
-    border-color: rgba(240, 215, 158, 0.65);
-    color: #fff;
-    box-shadow: 0 0 18px rgba(240, 215, 158, 0.18);
-  }
-
-  /* Bottom Action Pills */
-  .dock-actions {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-  }
-  .dock-btn {
-    padding: 9px 6px;
-    border-radius: 13px;
-    border: 1px solid rgba(240, 215, 158, 0.16);
-    background: rgba(12, 28, 62, 0.55);
-    color: var(--ivory);
-    font-size: 10.5px;
-    letter-spacing: 1.2px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-  }
-  .dock-btn:hover, .dock-btn:active {
-    border-color: var(--gold);
-    background: rgba(240, 215, 158, 0.16);
-    color: #fff;
-  }
-  .dock-btn .accent { color: var(--gold); }
-
-  /* ==================== FLOATING OVERLAYS (MEMORY CAPSULE / LETTER / SKY COMPARE) ==================== */
-  .overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 40;
-    background: rgba(2, 7, 20, 0.72);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px 18px;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.32s ease, visibility 0.32s ease;
-  }
-  .overlay.open { opacity: 1; visibility: visible; }
-
-  .capsule {
-    width: 100%;
-    max-width: 430px;
-    max-height: 86dvh;
-    overflow-y: auto;
-    background: linear-gradient(180deg, rgba(12, 30, 68, 0.94), rgba(5, 14, 34, 0.97));
-    border: 1px solid rgba(240, 215, 158, 0.36);
-    border-radius: 24px;
-    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
-    transform: translateY(18px) scale(0.97);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .overlay.open .capsule { transform: translateY(0) scale(1); }
-
-  .cap-media-img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    display: block;
-    border-bottom: 1px solid rgba(240, 215, 158, 0.2);
-  }
-  .cap-media-celestial {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: radial-gradient(circle at 50% 45%, #183d80, #06132e);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    border-bottom: 1px solid rgba(240, 215, 158, 0.18);
-  }
-  .cap-star-orb {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #fff 0%, #f4d898 35%, rgba(244,216,152,0) 72%);
-    box-shadow: 0 0 36px rgba(244, 216, 152, 0.75);
-  }
-  .cap-body { padding: 22px 22px 22px; }
-  .cap-eyebrow {
-    font-size: 9.5px;
-    letter-spacing: 3.2px;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-  .cap-title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 27px;
-    font-weight: 500;
-    color: var(--ivory);
-    margin-bottom: 10px;
-  }
-  .cap-text {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 19.5px;
-    line-height: 1.62;
-    color: #efe9dc;
-    margin-bottom: 20px;
-  }
-  .cap-nav {
-    display: flex;
-    gap: 8px;
-  }
-  .cap-btn {
-    flex: 1;
-    padding: 11px 12px;
-    border-radius: 13px;
-    border: 1px solid rgba(240, 215, 158, 0.32);
-    background: rgba(240, 215, 158, 0.12);
-    color: var(--gold);
-    font-size: 11px;
+    border: 1px solid rgba(240, 215, 158, 0.24);
+    background: rgba(4, 11, 28, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: rgba(240, 215, 158, 0.85);
+    font-size: 10px;
     letter-spacing: 2px;
     text-transform: uppercase;
     cursor: pointer;
+    transition: all 0.25s ease;
   }
-  .cap-btn.primary {
-    background: rgba(240, 215, 158, 0.24);
+  .micro-btn:hover, .micro-btn.active {
+    border-color: rgba(240, 215, 158, 0.72);
     color: #fff;
-    border-color: var(--gold);
-  }
-
-  /* Letter Envelope Capsule */
-  .envelope-seal-view {
-    padding: 38px 24px;
-    text-align: center;
-    cursor: pointer;
-  }
-  .wax-seal {
-    width: 66px;
-    height: 66px;
-    margin: 0 auto 18px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 32%, #faebc2, #c89f54 72%, #8c6827);
-    color: #07132c;
-    font-size: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 30px rgba(240, 215, 158, 0.52);
-    animation: moonBreath 3.5s ease-in-out infinite;
-  }
-  .letter-content {
-    display: none;
-    padding: 26px 24px 24px;
-  }
-  .letter-content.open { display: block; animation: fadeIn 0.65s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-  .letter-content .greeting {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
-    font-size: 28px;
-    color: var(--gold);
-    margin-bottom: 14px;
-  }
-  .letter-content p {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 19px;
-    line-height: 1.7;
-    color: #f3eee2;
-    margin-bottom: 13px;
-  }
-  .letter-sign {
-    text-align: right;
-    margin: 18px 0 20px;
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
-    font-size: 20px;
-    color: var(--gold);
-  }
-  .letter-sign strong {
-    display: block;
-    font-family: 'Cinzel', serif;
-    font-style: normal;
-    font-size: 21px;
-    letter-spacing: 3px;
-    color: var(--ivory);
-    margin-top: 4px;
-  }
-
-  /* Sky Evolution Comparison Capsule */
-  .evo-row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px;
-    border-radius: 16px;
-    background: rgba(4, 11, 28, 0.56);
-    border: 1px solid rgba(240, 215, 158, 0.18);
-    margin-bottom: 12px;
-  }
-  .evo-moon { width: 48px; height: 48px; flex-shrink: 0; }
-  .evo-info h4 {
-    font-family: 'Cinzel', serif;
-    font-size: 13.5px;
-    color: var(--gold);
-    letter-spacing: 1.5px;
-    margin-bottom: 3px;
-  }
-  .evo-info p {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 16.5px;
-    color: #e4e9f5;
-    line-height: 1.4;
+    background: rgba(240, 215, 158, 0.14);
   }
 </style>
 </head>
 <body>
 
-<!-- FULL-SCREEN 3D INTERACTIVE PLANETARIUM CANVAS -->
-<canvas id="skyCanvas"></canvas>
-<div class="vignette"></div>
+<canvas id="cosmos"></canvas>
+<div class="cinema-vignette"></div>
 
-<!-- ACT I: CELESTIAL PORTAL (PASSCODE 051225) -->
-<div id="portal">
-  <div class="portal-moon"></div>
-  <div class="portal-eyebrow">Ascott Palace • Dhaka</div>
-  <div class="portal-title">Enter Our Living Sky</div>
-  <div class="portal-sub">Enter the day our forever began (DDMMYY)</div>
-  <div class="pin-dots" id="pinDots">
-    <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
-    <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
-  </div>
-  <div class="keypad" id="keypad">
-    <button class="key-btn" data-key="1">1</button>
-    <button class="key-btn" data-key="2">2</button>
-    <button class="key-btn" data-key="3">3</button>
-    <button class="key-btn" data-key="4">4</button>
-    <button class="key-btn" data-key="5">5</button>
-    <button class="key-btn" data-key="6">6</button>
-    <button class="key-btn" data-key="7">7</button>
-    <button class="key-btn" data-key="8">8</button>
-    <button class="key-btn" data-key="9">9</button>
-    <button class="key-btn ghost" id="hintBtn">Hint</button>
-    <button class="key-btn" data-key="0">0</button>
-    <button class="key-btn ghost" id="delBtn">&#x232B;</button>
-  </div>
-  <div class="portal-hint" id="portalHint"></div>
+<div class="title-stage">
+  <div class="eyebrow" id="elEyebrow">5 December 2025 &nbsp;&#x2022;&nbsp; 3:00 PM &nbsp;&#x2022;&nbsp; Dhaka</div>
+  <div class="headline-main" id="elMain">The Sky of 5th December 2025</div>
+  <div class="headline-sub" id="elSub">when we said Qubool</div>
+  <div class="gold-hairline" id="elLine"></div>
 </div>
 
-<!-- ACT II: FLOATING PLANETARIUM HUD (ZERO SCROLLING, 100% SKY!) -->
-<div class="hud" id="hud">
-  <div class="hud-top">
-    <div class="brand-pill">
-      <div class="brand-names">PRATTASHA &amp; OVI</div>
-      <div class="brand-counter" id="liveCounter">365d · 00h · 00m · 00s</div>
-    </div>
-    <div class="top-actions">
-      <button class="icon-pill active" id="constBtn" title="Toggle Constellations">✦ Lines</button>
-      <button class="icon-pill" id="musicBtn" title="Toggle Celestial Music">
-        <span class="eq-bars"><span></span><span></span><span></span></span>
-        <span id="musicLbl">Sound</span>
-      </button>
-    </div>
-  </div>
-
-  <div class="hud-bottom">
-    <div class="drag-hint-pill" id="centerWhisper">✦ Drag to explore sky • Tap any golden star</div>
-    <div class="year-caption" id="yearCaption">
-      <div class="year-caption-date" id="capDate">5 DECEMBER 2025 • 3:00 PM • FULL SUPERMOON</div>
-      <div class="year-caption-line" id="capLine">Even in the daylight, the stars aligned for us.</div>
-    </div>
-    <div class="dock">
-      <div class="year-switch" id="yearSwitch"></div>
-      <div class="dock-actions">
-        <button class="dock-btn" id="tourBtn"><span class="accent">✧</span> Memories</button>
-        <button class="dock-btn" id="letterBtn"><span class="accent">✉</span> Letter</button>
-        <button class="dock-btn" id="storyBtn"><span class="accent">☾</span> Sky Shift</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- MEMORY CAPSULE OVERLAY -->
-<div class="overlay" id="memoryOverlay">
-  <div class="capsule">
-    <div id="capMedia"></div>
-    <div class="cap-body">
-      <div class="cap-eyebrow" id="capEyebrow"></div>
-      <h3 class="cap-title" id="capTitle"></h3>
-      <p class="cap-text" id="capText"></p>
-      <div class="cap-nav">
-        <button class="cap-btn" id="closeMemBtn">Back to Sky</button>
-        <button class="cap-btn primary" id="nextMemBtn">Next Star ✧</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- SEALED LETTER OVERLAY -->
-<div class="overlay" id="letterOverlay">
-  <div class="capsule">
-    <div class="envelope-seal-view" id="sealView">
-      <div class="wax-seal">✦</div>
-      <div class="cap-eyebrow">Sealed For Prattasha</div>
-      <h3 class="cap-title" style="font-style:italic;color:#f0d79e;">Tap to Break the Wax Seal</h3>
-      <p style="font-size:12px;color:#bad4ff;opacity:0.8;margin-top:6px;">Ovi's 1st Anniversary Letter</p>
-    </div>
-    <div class="letter-content" id="letterContent"></div>
-  </div>
-</div>
-
-<!-- SKY EVOLUTION OVERLAY -->
-<div class="overlay" id="storyOverlay">
-  <div class="capsule">
-    <div class="cap-body">
-      <div class="cap-eyebrow">Living Astronomical Comparison</div>
-      <h3 class="cap-title" style="font-style:italic;">How Our Sky Evolved</h3>
-      <div id="evoRows"></div>
-      <p class="cap-text" style="font-size:17.5px;margin-top:8px;">
-        Every 5 December, this exact same QR code on your wall will unlock a new year of stars and memories — growing with us for life.
-      </p>
-      <div class="cap-nav">
-        <button class="cap-btn primary" id="closeStoryBtn">Return to Live Sky ✦</button>
-      </div>
-    </div>
-  </div>
+<div class="micro-controls" id="microControls">
+  <button class="micro-btn" id="soundBtn">♪ Sound</button>
+  <button class="micro-btn" id="replayBtn">↻ Replay</button>
 </div>
 
 <script src="sky-data.js"></script>
-<script src="config.js"></script>
 <script>
 (function() {
-  const CFG = window.OUR_SKY_CONFIG;
   const DATA = window.SKY_DATA;
-  const LAT = CFG.lat * Math.PI / 180;
+  const canvas = document.getElementById('cosmos');
+  const ctx = canvas.getContext('2d');
+
+  // Exact astronomy constants for 5 December 2025, 3:00 PM BST (09:00 UTC) at Ascott Palace, Dhaka
+  const LAT = 23.80352 * Math.PI / 180;
+  const LON = 90.41992;
   const DEG = Math.PI / 180;
 
-  // =========================================================================
-  // 1. ASTRONOMY ENGINE (3D Unit Sphere Projection for Real Dhaka Sky!)
-  // =========================================================================
   function julianDate(year, month, dayFrac) {
     let y = year, m = month;
     if (m <= 2) { y -= 1; m += 12; }
@@ -725,28 +209,18 @@
     const B = 2 - A + Math.floor(A / 4);
     return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + dayFrac + B - 1524.5;
   }
+  const JD = julianDate(2025, 12, 5 + 9.0 / 24.0);
+  const T = (JD - 2451545.0) / 36525.0;
+  const GMST = (280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000.0) % 360.0;
+  const LST = ((GMST + LON) % 360 + 360) % 360;
 
-  function computeLST(year, month, day, hourUTC) {
-    const JD = julianDate(year, month, day + hourUTC / 24.0);
-    const T = (JD - 2451545.0) / 36525.0;
-    const GMST = (280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000.0) % 360.0;
-    return ((GMST + CFG.lon) % 360 + 360) % 360;
-  }
-
-  function computeMoonIllum(year, month, day, hourUTC) {
-    const JD = julianDate(year, month, day + hourUTC / 24.0);
-    const age = (((JD - 2451550.2597) % 29.530588853) + 29.530588853) % 29.530588853;
-    const frac = age / 29.530588853;
-    return { frac, illum: 0.5 * (1 - Math.cos(2 * Math.PI * frac)) };
-  }
-
-  // Convert Equatorial (RA, Dec) -> Horizontal (Alt, Az) -> 3D Unit Vector (East=X, Up=Y, North=Z)
-  function eqToVec3(raDeg, decDeg, lstDeg) {
-    const ha = (((lstDeg - raDeg) % 360 + 360) % 360) * DEG;
+  function eqToScreenNorm(raDeg, decDeg) {
+    const ha = (((LST - raDeg) % 360 + 360) % 360) * DEG;
     const dec = decDeg * DEG;
     let sinAlt = Math.sin(dec) * Math.sin(LAT) + Math.cos(dec) * Math.cos(LAT) * Math.cos(ha);
     sinAlt = Math.max(-1, Math.min(1, sinAlt));
     const alt = Math.asin(sinAlt);
+    if (alt < 0.02) return null;
     const cosAlt = Math.cos(alt);
     let az = 0;
     if (cosAlt > 1e-8) {
@@ -754,22 +228,116 @@
       const cosAz = (Math.sin(dec) - sinAlt * Math.sin(LAT)) / (cosAlt * Math.cos(LAT));
       az = Math.atan2(sinAz, cosAz);
     }
-    // 3D Celestial Sphere Unit Vector (looking out from center)
-    return {
-      x: cosAlt * Math.sin(az),
-      y: sinAlt,
-      z: cosAlt * Math.cos(az),
-      alt, az
-    };
+    const r = Math.tan((Math.PI / 2 - alt) / 2);
+    // Normalized panoramic sky coordinates centered around zenith
+    return { nx: -r * Math.sin(az), ny: -r * Math.cos(az), alt };
   }
 
-  // =========================================================================
-  // 2. INTERACTIVE 3D PLANETARIUM RENDERER (60 FPS + DRAG INERTIA + WARP!)
-  // =========================================================================
-  const canvas = document.getElementById('skyCanvas');
-  const ctx = canvas.getContext('2d');
-  let W = window.innerWidth, H = window.innerHeight, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function bvColor(bv) {
+    if (bv < -0.05) return [172, 214, 255];
+    if (bv < 0.25)  return [222, 238, 255];
+    if (bv < 0.65)  return [255, 252, 244];
+    if (bv < 1.05)  return [255, 234, 192];
+    return [255, 198, 142];
+  }
 
+  // Pre-project the REAL 5 December 2025 Dhaka sky once for silky 60fps performance
+  const realSkyStars = [];
+  for (let i = 0; i < DATA.stars.length; i++) {
+    const [ra, dec, mag, bv] = DATA.stars[i];
+    const p = eqToScreenNorm(ra, dec);
+    if (!p) continue;
+    realSkyStars.push({
+      nx: p.nx,
+      ny: p.ny,
+      mag,
+      rgb: bvColor(bv),
+      phase: (i * 1.6180339) % (Math.PI * 2),
+      twSpeed: 0.025 + (i % 7) * 0.006
+    });
+  }
+
+  const realConstLines = [];
+  for (let i = 0; i < DATA.lines.length; i++) {
+    const l = DATA.lines[i];
+    const p1 = eqToScreenNorm(l[0], l[1]);
+    const p2 = eqToScreenNorm(l[2], l[3]);
+    if (p1 && p2) realConstLines.push([p1.nx, p1.ny, p2.nx, p2.ny]);
+  }
+
+  // Real Milky Way nodes on 5 Dec 2025
+  const mwNodes = [
+    [328, 56, 0.24], [316, 48, 0.30], [306, 40, 0.36], [298, 28, 0.34],
+    [292, 16, 0.32], [286, 4, 0.36],  [280, -8, 0.38], [274, -20, 0.42],
+    [268, -30, 0.38], [10, 60, 0.22]
+  ].map(([ra, dec, s]) => {
+    const p = eqToScreenNorm(ra, dec);
+    return p ? { nx: p.nx, ny: p.ny, s } : null;
+  }).filter(Boolean);
+
+  // =========================================================================
+  // 3D FIRST-PERSON SPACECRAFT FLIGHT STARFIELD (Stars flying past camera!)
+  // =========================================================================
+  const FLIGHT_COUNT = 920;
+  const flightStars = [];
+  const palette = [
+    [255, 255, 255],
+    [195, 224, 255],
+    [255, 238, 198],
+    [155, 204, 255],
+    [255, 212, 158]
+  ];
+
+  function createFlightStar(randomZ) {
+    // Distribute evenly around 3D tunnel with slight organic cluster near center-to-outer cone
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 0.04 + Math.pow(Math.random(), 0.72) * 1.45;
+    return {
+      x: Math.cos(angle) * dist,
+      y: Math.sin(angle) * dist,
+      z: randomZ ? (0.04 + Math.random() * 1.96) : (1.55 + Math.random() * 0.45),
+      pz: 0,
+      size: 0.7 + Math.pow(Math.random(), 2.2) * 2.4,
+      rgb: palette[Math.floor(Math.random() * palette.length)],
+      bright: 0.55 + Math.random() * 0.45
+    };
+  }
+  for (let i = 0; i < FLIGHT_COUNT; i++) {
+    const s = createFlightStar(true);
+    s.pz = s.z;
+    flightStars.push(s);
+  }
+
+  // 3D Volumetric Cosmic Nebula Clouds rushing gently past the spacecraft!
+  const spaceClouds = [];
+  for (let i = 0; i < 18; i++) {
+    const a = (i / 18) * Math.PI * 2 + Math.random() * 0.5;
+    const d = 0.25 + Math.random() * 0.85;
+    spaceClouds.push({
+      x: Math.cos(a) * d,
+      y: Math.sin(a) * d,
+      z: 0.25 + Math.random() * 1.75,
+      r: 0.22 + Math.random() * 0.30,
+      hue: i % 3 === 0 ? [48, 108, 224] : (i % 3 === 1 ? [76, 138, 238] : [132, 168, 240]),
+      op: 0.08 + Math.random() * 0.09
+    });
+  }
+
+  // Occasional shooting stars after arrival
+  let meteors = [];
+  function spawnMeteor() {
+    meteors.push({
+      x: W * (0.18 + Math.random() * 0.65),
+      y: H * (0.08 + Math.random() * 0.30),
+      vx: -(5.5 + Math.random() * 4.0),
+      vy: 2.2 + Math.random() * 2.2,
+      len: 85 + Math.random() * 75,
+      life: 1.0
+    });
+  }
+
+  // Resize canvas
+  let W = window.innerWidth, H = window.innerHeight, DPR = Math.min(window.devicePixelRatio || 1, 2);
   function resize() {
     W = window.innerWidth;
     H = window.innerHeight;
@@ -781,648 +349,389 @@
   resize();
   window.addEventListener('resize', resize);
 
-  // Camera state (Azimuth in radians, Altitude in radians)
-  // Framed so Milky Way, Altair, Vega, Deneb & the Full Supermoon sit cleanly inside portrait mobile screens!
-  let camAz = -0.18;
-  let camAlt = 1.08;
-  let targetAz = camAz;
-  let targetAlt = camAlt;
-  let velAz = 0, velAlt = 0;
-  let dragging = false, movedDist = 0, lastX = 0, lastY = 0;
-  let hasInteracted = false;
+  // Subtle interactive parallax when user tilts/moves pointer/finger in the sky
+  let lookX = 0, lookY = 0, targetLookX = 0, targetLookY = 0;
+  window.addEventListener('pointermove', (e) => {
+    targetLookX = ((e.clientX / W) - 0.5) * 44;
+    targetLookY = ((e.clientY / H) - 0.5) * 32;
+  });
 
-  // Cinematic warp state when unlocking passcode
-  let warpEnergy = 0; // peaks to 1.0 on unlock and decays smoothly to 0
-  let unlocked = false;
+  // =========================================================================
+  // CINEMA TIMELINE & ANIMATION ENGINE
+  // =========================================================================
+  const elEyebrow = document.getElementById('elEyebrow');
+  const elMain = document.getElementById('elMain');
+  const elSub = document.getElementById('elSub');
+  const elLine = document.getElementById('elLine');
+  const microControls = document.getElementById('microControls');
 
-  // Active Milestone Year & Smooth Astronomical Morphing (2025 <-> 2026)
-  let activeYearIdx = 0;
-  let curLST = computeLST(CFG.milestones[0].year, CFG.milestones[0].month, CFG.milestones[0].day, CFG.milestones[0].hourUTC);
-  let targetLST = curLST;
-  let curMoonFrac = computeMoonIllum(CFG.milestones[0].year, CFG.milestones[0].month, CFG.milestones[0].day, CFG.milestones[0].hourUTC).frac;
-  let targetMoonFrac = curMoonFrac;
-  let showLines = true;
-
-  // Pre-build Milky Way 3D galactic nodes along real Cygnus -> Aquila -> Sagittarius band
-  const mwBand = [
-    [328, 56, 0.22], [316, 48, 0.30], [306, 40, 0.36], [298, 28, 0.34],
-    [292, 16, 0.32], [286, 4, 0.36],  [280, -8, 0.40], [274, -20, 0.44],
-    [268, -30, 0.42], [10, 60, 0.22], [344, 58, 0.24]
-  ];
-
-  // Shooting stars
-  let meteors = [];
-  function spawnMeteor() {
-    meteors.push({
-      x: W * (0.25 + Math.random() * 0.65),
-      y: H * (0.06 + Math.random() * 0.32),
-      vx: -(6 + Math.random() * 4.5),
-      vy: 2.8 + Math.random() * 2.5,
-      len: 85 + Math.random() * 75,
-      life: 1.0
-    });
-  }
-  setInterval(() => { if (Math.random() < 0.58) spawnMeteor(); }, 3800);
-
-  // Project 3D unit vector to 2D screen using tangent/stereographic camera basis
-  function projectVec3(v, fwd, right, up, focal) {
-    const dotF = v.x * fwd.x + v.y * fwd.y + v.z * fwd.z;
-    if (dotF <= -0.15) return null; // Behind camera
-    const rx = v.x * right.x + v.y * right.y + v.z * right.z;
-    const ry = v.x * up.x + v.y * up.y + v.z * up.z;
-    // Stereographic-style wide spherical projection (distortion-free, gorgeous planetarium dome!)
-    const denom = 1.0 + dotF;
-    const sx = W * 0.5 + (rx / denom) * focal;
-    const sy = H * 0.5 - (ry / denom) * focal;
-    return { x: sx, y: sy, depth: dotF };
-  }
-
-  function bvColor(bv) {
-    if (bv < -0.05) return [176, 214, 255];
-    if (bv < 0.30)  return [225, 240, 255];
-    if (bv < 0.70)  return [255, 252, 242];
-    if (bv < 1.15)  return [255, 234, 192];
-    return [255, 198, 142];
-  }
-
-  // Screen positions of our 5 glowing Memory Stars (for instant hit-testing on tap!)
-  let memoryScreenPts = [];
+  let startTime = performance.now();
   let tick = 0;
+  let timers = [];
 
-  function drawFrame() {
+  // Optional URL param `?t=1.8` or `?t=7.5` for exact frame inspection
+  const urlParams = new URLSearchParams(location.search);
+  const forcedTime = urlParams.has('t') ? parseFloat(urlParams.get('t')) : null;
+
+  function scheduleTitles() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    elEyebrow.classList.remove('show');
+    elMain.classList.remove('show');
+    elSub.classList.remove('show');
+    elLine.classList.remove('show');
+    microControls.classList.remove('show');
+
+    if (forcedTime !== null) {
+      if (forcedTime >= 3.8) elEyebrow.classList.add('show');
+      if (forcedTime >= 4.4) elMain.classList.add('show');
+      if (forcedTime >= 5.2) elSub.classList.add('show');
+      if (forcedTime >= 6.0) elLine.classList.add('show');
+      if (forcedTime >= 6.4) microControls.classList.add('show');
+      return;
+    }
+
+    timers.push(setTimeout(() => elEyebrow.classList.add('show'), 3800));
+    timers.push(setTimeout(() => elMain.classList.add('show'), 4450));
+    timers.push(setTimeout(() => { elSub.classList.add('show'); spawnMeteor(); }, 5350));
+    timers.push(setTimeout(() => elLine.classList.add('show'), 6150));
+    timers.push(setTimeout(() => microControls.classList.add('show'), 6600));
+  }
+
+  function resetFlight() {
+    startTime = performance.now();
+    meteors = [];
+    for (let i = 0; i < flightStars.length; i++) {
+      const s = createFlightStar(true);
+      s.pz = s.z;
+      flightStars[i] = s;
+    }
+    scheduleTitles();
+  }
+  scheduleTitles();
+  document.getElementById('replayBtn').addEventListener('click', resetFlight);
+
+  setInterval(() => {
+    const elapsed = (performance.now() - startTime) / 1000;
+    if (elapsed > 6.5 && Math.random() < 0.52) spawnMeteor();
+  }, 4200);
+
+  // Smoothstep helper
+  function smoothstep(edge0, edge1, x) {
+    const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
+  }
+
+  function render() {
     tick++;
+    const t = forcedTime !== null ? forcedTime : (performance.now() - startTime) / 1000;
 
-    // Gentle living auto-drift when idle
-    if (!dragging && Math.abs(velAz) < 0.0002 && Math.abs(velAlt) < 0.0002) {
-      if (!unlocked) {
-        targetAz += 0.00045;
-      } else {
-        targetAz += 0.00018;
-      }
-    }
+    // -----------------------------------------------------------------------
+    // SPACECRAFT VELOCITY CURVE (First-person immersive journey into 5 Dec 2025!)
+    // 0.0s -> 1.1s : Smooth cinematic acceleration into deep space cruise
+    // 1.1s -> 3.0s : Thrilling full-speed star-passing voyage (stars rushing past you!)
+    // 3.0s -> 6.0s : Graceful smooth deceleration as we arrive at 5 Dec 2025 sky
+    // 6.0s+        : Serene, almost weightless gentle forward drift through stars
+    // -----------------------------------------------------------------------
+    const accel = smoothstep(0.0, 1.0, t);
+    const decel = 1.0 - smoothstep(2.9, 6.2, t);
+    const speed = 0.0022 + (0.004 + 0.028 * accel) * decel; // forward z-velocity per frame
+    const streakFactor = (0.25 + 4.4 * accel) * decel;      // star trail stretch during high-speed flight
 
-    // Apply momentum & smooth camera easing
-    if (!dragging) {
-      targetAz += velAz;
-      targetAlt += velAlt;
-      velAz *= 0.92;
-      velAlt *= 0.92;
-    }
-    targetAlt = Math.max(0.28, Math.min(1.48, targetAlt));
-    camAz += (targetAz - camAz) * 0.10;
-    camAlt += (targetAlt - camAlt) * 0.10;
+    // Arrival blend: Real 5 December 2025 Dhaka sky fades in smoothly between 2.8s and 5.8s
+    const arrivalAlpha = smoothstep(2.6, 5.8, t);
 
-    // Smooth astronomical morph between years
-    curLST += (targetLST - curLST) * 0.06;
-    curMoonFrac += (targetMoonFrac - curMoonFrac) * 0.06;
+    // Subtle organic spacecraft weightlessness sway + gentle pointer parallax
+    lookX += (targetLookX - lookX) * 0.04;
+    lookY += (targetLookY - lookY) * 0.04;
+    const swayX = Math.sin(t * 0.42) * 14 + lookX;
+    const swayY = Math.cos(t * 0.34) * 10 + lookY;
+    const cx = W * 0.5 + swayX;
+    const cy = H * 0.5 + swayY;
+    const fov = Math.min(W, H) * 0.82;
 
-    // Decay warp speed
-    if (warpEnergy > 0.002) warpEnergy *= 0.955;
-    else warpEnergy = 0;
-
-    // Camera orthonormal basis (Right-handed)
-    const cosA = Math.cos(camAlt), sinA = Math.sin(camAlt);
-    const cosZ = Math.cos(camAz), sinZ = Math.sin(camAz);
-    const fwd = { x: cosA * sinZ, y: sinA, z: cosA * cosZ };
-    const right = { x: cosZ, y: 0, z: -sinZ };
-    const up = {
-      x: -sinA * sinZ,
-      y: cosA,
-      z: -sinA * cosZ
-    };
-    const focal = Math.min(W, H) * (1.28 + warpEnergy * 0.45);
-
-    // 1. Deep Atmospheric Midnight Sky Backdrop
-    const skyBg = ctx.createLinearGradient(0, 0, 0, H);
-    skyBg.addColorStop(0.00, '#020816');
-    skyBg.addColorStop(0.45, '#071636');
-    skyBg.addColorStop(0.82, '#0c234f');
-    skyBg.addColorStop(1.00, '#123166');
-    ctx.fillStyle = skyBg;
+    // 1. Deep Cosmic Void Backdrop (transitions from deep space void -> velvety sapphire 5 Dec sky!)
+    const bgGrad = ctx.createRadialGradient(cx, cy * 0.9, 0, W * 0.5, H * 0.5, Math.max(W, H) * 0.92);
+    const rTop = Math.round(4 + arrivalAlpha * 8);
+    const gTop = Math.round(10 + arrivalAlpha * 22);
+    const bTop = Math.round(26 + arrivalAlpha * 46);
+    bgGrad.addColorStop(0.0, `rgb(${rTop}, ${gTop}, ${bTop})`);
+    bgGrad.addColorStop(0.55, `rgb(${Math.round(3 + arrivalAlpha * 4)}, ${Math.round(8 + arrivalAlpha * 11)}, ${Math.round(22 + arrivalAlpha * 24)})`);
+    bgGrad.addColorStop(1.0, '#010510');
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // 2. Volumetric Glowing Milky Way Band projected in true 3D!
+    // 2. 3D Volumetric Space Clouds rushing past the spacecraft viewport!
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
-    for (const [mra, mdec, strength] of mwBand) {
-      const v = eqToVec3(mra, mdec, curLST);
-      const p = projectVec3(v, fwd, right, up, focal);
-      if (!p) continue;
-      const rad = Math.min(W, H) * 0.46;
-      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
-      g.addColorStop(0.0, `rgba(118, 174, 248, ${(strength * 0.42).toFixed(3)})`);
-      g.addColorStop(0.45, `rgba(52, 108, 212, ${(strength * 0.22).toFixed(3)})`);
-      g.addColorStop(1.0, 'rgba(12, 32, 80, 0)');
+    for (let i = 0; i < spaceClouds.length; i++) {
+      const c = spaceClouds[i];
+      if (forcedTime === null) {
+        c.z -= speed * 0.85;
+        if (c.z <= 0.08) {
+          c.z = 1.95;
+        }
+      }
+      const scale = fov / c.z;
+      const sx = cx + c.x * scale;
+      const sy = cy + c.y * scale;
+      const sr = c.r * scale;
+      if (sx + sr < 0 || sx - sr > W || sy + sr < 0 || sy - sr > H) continue;
+      // Fade in smoothly at distance & fade out gently as cloud washes past the lens
+      const zFade = smoothstep(2.0, 1.35, c.z) * smoothstep(0.08, 0.45, c.z);
+      const op = c.op * zFade * (0.45 + 0.55 * decel);
+      if (op <= 0.002) continue;
+      const [cr, cg, cb] = c.hue;
+      const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr);
+      g.addColorStop(0, `rgba(${cr},${cg},${cb},${op.toFixed(3)})`);
+      g.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
       ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
 
-    // 3. Real 3D IAU Constellation Lines
-    if (showLines) {
-      ctx.save();
-      ctx.strokeStyle = 'rgba(195, 224, 255, 0.20)';
-      ctx.lineWidth = 0.95;
-      ctx.beginPath();
-      for (let i = 0; i < DATA.lines.length; i++) {
-        const l = DATA.lines[i];
-        const v1 = eqToVec3(l[0], l[1], curLST);
-        const v2 = eqToVec3(l[2], l[3], curLST);
-        if (v1.alt < -0.05 && v2.alt < -0.05) continue;
-        const p1 = projectVec3(v1, fwd, right, up, focal);
-        const p2 = projectVec3(v2, fwd, right, up, focal);
-        if (p1 && p2 && Math.hypot(p1.x - p2.x, p1.y - p2.y) < Math.max(W, H) * 0.6) {
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(p2.x, p2.y);
-        }
-      }
-      ctx.stroke();
+    // 3. REAL 5 DECEMBER 2025 MILKY WAY + FULL SUPERMOON + CONSTELLATIONS + 2,416 REAL STARS
+    // Smoothly zooms forward into place from deep space as the spacecraft arrives!
+    if (arrivalAlpha > 0.005) {
+      const arriveZoom = 0.72 + 0.28 * arrivalAlpha; // Gentle zoom-in sensation as sky arrives!
+      const skyScale = Math.max(W, H) * 0.92 * arriveZoom;
+      const skyCx = W * 0.5 + swayX * 0.65;
+      const skyCy = H * 0.52 + swayY * 0.65;
 
-      // Subtle Constellation Names
-      ctx.font = '400 10px Montserrat, sans-serif';
-      ctx.fillStyle = 'rgba(205, 226, 255, 0.46)';
-      ctx.textAlign = 'center';
-      for (const lb of DATA.labels) {
-        const v = eqToVec3(lb[0], lb[1], curLST);
-        if (v.alt < 0.08) continue;
-        const p = projectVec3(v, fwd, right, up, focal);
-        if (p && p.x > 30 && p.x < W - 30 && p.y > 65 && p.y < H - 140) {
-          ctx.fillText(lb[2].split('').join(' '), p.x, p.y + 15);
-        }
+      // 3A. Real Milky Way Band of 5 Dec 2025
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      for (const m of mwNodes) {
+        const mx = skyCx + m.nx * skyScale;
+        const my = skyCy + m.ny * skyScale;
+        const rad = Math.min(W, H) * 0.46 * arriveZoom;
+        const g = ctx.createRadialGradient(mx, my, 0, mx, my, rad);
+        g.addColorStop(0.0, `rgba(116, 174, 248, ${(m.s * 0.36 * arrivalAlpha).toFixed(3)})`);
+        g.addColorStop(0.5, `rgba(48, 102, 208, ${(m.s * 0.16 * arrivalAlpha).toFixed(3)})`);
+        g.addColorStop(1.0, 'rgba(12, 32, 80, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(mx, my, rad, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
-    }
 
-    // 4. 2,416 REAL Hipparcos Stars in 3D + Cinematic Warp Streaks on Unlock!
-    for (let i = 0; i < DATA.stars.length; i++) {
-      const [ra, dec, mag, bv] = DATA.stars[i];
-      const v = eqToVec3(ra, dec, curLST);
-      if (v.alt < -0.04) continue;
-      const p = projectVec3(v, fwd, right, up, focal);
-      if (!p || p.x < -30 || p.x > W + 30 || p.y < -30 || p.y > H + 30) continue;
+      // 3B. Whisper-thin Real Constellation Threads of 5 Dec 2025
+      ctx.save();
+      ctx.strokeStyle = `rgba(195, 224, 255, ${(0.14 * arrivalAlpha).toFixed(3)})`;
+      ctx.lineWidth = 0.85;
+      ctx.beginPath();
+      for (let i = 0; i < realConstLines.length; i++) {
+        const l = realConstLines[i];
+        ctx.moveTo(skyCx + l[0] * skyScale, skyCy + l[1] * skyScale);
+        ctx.lineTo(skyCx + l[2] * skyScale, skyCy + l[3] * skyScale);
+      }
+      ctx.stroke();
+      ctx.restore();
 
-      const [r, g, b] = bvColor(bv);
-      const twinkle = 0.80 + 0.20 * Math.sin(tick * 0.048 + i * 1.37);
+      // 3C. Real 5 Dec 2025 Hipparcos Stars twinkling peacefully!
+      for (let i = 0; i < realSkyStars.length; i++) {
+        const st = realSkyStars[i];
+        const sx = skyCx + st.nx * skyScale;
+        const sy = skyCy + st.ny * skyScale;
+        if (sx < -20 || sx > W + 20 || sy < -20 || sy > H + 20) continue;
+        const [r, g, b] = st.rgb;
+        const tw = 0.78 + 0.22 * Math.sin(tick * st.twSpeed + st.phase);
+        const a = arrivalAlpha * tw;
 
-      if (warpEnergy > 0.04) {
-        // Radial star-flight warp trails!
-        const dx = p.x - W * 0.5;
-        const dy = p.y - H * 0.5;
-        const streak = warpEnergy * 0.16;
-        ctx.strokeStyle = `rgba(${r},${g},${b},${Math.min(0.95, 0.45 + warpEnergy * 0.5).toFixed(2)})`;
-        ctx.lineWidth = Math.max(0.8, (4.8 - mag) * 0.55);
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(p.x + dx * streak, p.y + dy * streak);
-        ctx.stroke();
-        continue;
+        if (st.mag <= 2.0) {
+          const rad = Math.max(1.8, 4.0 - st.mag * 0.9);
+          const halo = rad * 4.6;
+          const hg = ctx.createRadialGradient(sx, sy, 0, sx, sy, halo);
+          hg.addColorStop(0, `rgba(255,255,255,${a.toFixed(2)})`);
+          hg.addColorStop(0.28, `rgba(${r},${g},${b},${(0.55 * a).toFixed(2)})`);
+          hg.addColorStop(1, `rgba(${r},${g},${b},0)`);
+          ctx.fillStyle = hg;
+          ctx.beginPath(); ctx.arc(sx, sy, halo, 0, Math.PI * 2); ctx.fill();
+
+          ctx.strokeStyle = `rgba(255,255,255,${(0.48 * a).toFixed(2)})`;
+          ctx.lineWidth = 0.85;
+          const sp = rad * 3.0;
+          ctx.beginPath();
+          ctx.moveTo(sx - sp, sy); ctx.lineTo(sx + sp, sy);
+          ctx.moveTo(sx, sy - sp); ctx.lineTo(sx, sy + sp);
+          ctx.stroke();
+        } else {
+          const rad = Math.max(0.65, (5.5 - st.mag) * 0.45);
+          const op = Math.min(0.92, (0.28 + (5.5 - st.mag) * 0.15) * a);
+          ctx.fillStyle = `rgba(${r},${g},${b},${op.toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(sx, sy, rad, 0, Math.PI * 2); ctx.fill();
+        }
       }
 
-      if (mag <= 2.1) {
-        const rad = Math.max(2.0, 4.4 - mag * 0.95);
-        const halo = rad * 4.8 * twinkle;
-        const hg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, halo);
-        hg.addColorStop(0, 'rgba(255,255,255,1)');
-        hg.addColorStop(0.28, `rgba(${r},${g},${b},0.60)`);
-        hg.addColorStop(1, `rgba(${r},${g},${b},0)`);
-        ctx.fillStyle = hg;
-        ctx.beginPath(); ctx.arc(p.x, p.y, halo, 0, Math.PI * 2); ctx.fill();
-
-        ctx.strokeStyle = `rgba(255,255,255,${(0.55 * twinkle).toFixed(2)})`;
-        ctx.lineWidth = 0.9;
-        const sp = rad * 3.2;
-        ctx.beginPath();
-        ctx.moveTo(p.x - sp, p.y); ctx.lineTo(p.x + sp, p.y);
-        ctx.moveTo(p.x, p.y - sp); ctx.lineTo(p.x, p.y + sp);
-        ctx.stroke();
-      } else {
-        const rad = Math.max(0.7, (5.5 - mag) * 0.50);
-        const al = Math.min(0.92, (0.30 + (5.5 - mag) * 0.16) * twinkle);
-        ctx.fillStyle = `rgba(${r},${g},${b},${al.toFixed(2)})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
-      }
-    }
-
-    // 5. LIVE MORPHING PHOTOREALISTIC MOON INSIDE THE 3D SKY (100% Full Supermoon 2025 <-> 15% Crescent 2026!)
-    // Placed high in the upper-right sky so it frames beautifully on both narrow mobile & desktop!
-    const moonVec = eqToVec3(276, 52, curLST);
-    const mp = projectVec3(moonVec, fwd, right, up, focal);
-    if (mp && mp.x > -100 && mp.x < W + 100 && mp.y > -100 && mp.y < H + 100) {
-      const illum = 0.5 * (1 - Math.cos(2 * Math.PI * curMoonFrac));
-      const mr = Math.min(W, H) * 0.068;
+      // 3D. Photorealistic 100% Full Supermoon of 5 December 2025 glowing in upper-right sky!
+      const moonX = W * 0.78 + swayX * 0.5;
+      const moonY = H * 0.21 + swayY * 0.5;
+      const moonR = Math.min(W, H) * 0.068 * arriveZoom;
 
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
-      const glowR = mr * (2.6 + illum * 3.6);
-      const mg = ctx.createRadialGradient(mp.x, mp.y, mr * 0.4, mp.x, mp.y, glowR);
-      mg.addColorStop(0, `rgba(255, 246, 220, ${(0.22 + illum * 0.38).toFixed(3)})`);
-      mg.addColorStop(0.4, `rgba(140, 190, 255, ${(0.08 + illum * 0.16).toFixed(3)})`);
-      mg.addColorStop(1, 'rgba(20, 55, 130, 0)');
+      const mg = ctx.createRadialGradient(moonX, moonY, moonR * 0.5, moonX, moonY, moonR * 5.6);
+      mg.addColorStop(0, `rgba(255, 246, 222, ${(0.52 * arrivalAlpha).toFixed(3)})`);
+      mg.addColorStop(0.26, `rgba(195, 222, 255, ${(0.22 * arrivalAlpha).toFixed(3)})`);
+      mg.addColorStop(0.60, `rgba(92, 148, 235, ${(0.08 * arrivalAlpha).toFixed(3)})`);
+      mg.addColorStop(1, 'rgba(15, 38, 90, 0)');
       ctx.fillStyle = mg;
-      ctx.beginPath(); ctx.arc(mp.x, mp.y, glowR, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(moonX, moonY, moonR * 5.6, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
 
       ctx.save();
-      ctx.beginPath(); ctx.arc(mp.x, mp.y, mr, 0, Math.PI * 2); ctx.clip();
-      ctx.fillStyle = '#091736';
-      ctx.fillRect(mp.x - mr, mp.y - mr, mr * 2, mr * 2);
+      ctx.globalAlpha = arrivalAlpha;
+      ctx.beginPath(); ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2); ctx.clip();
+      const md = ctx.createRadialGradient(moonX - moonR * 0.25, moonY - moonR * 0.25, 2, moonX, moonY, moonR * 1.15);
+      md.addColorStop(0, '#fffef8');
+      md.addColorStop(0.62, '#f4e6c4');
+      md.addColorStop(1, '#bfa878');
+      ctx.fillStyle = md;
+      ctx.fillRect(moonX - moonR, moonY - moonR, moonR * 2, moonR * 2);
 
-      const litGrad = ctx.createRadialGradient(mp.x - mr * 0.25, mp.y - mr * 0.25, 2, mp.x, mp.y, mr * 1.15);
-      litGrad.addColorStop(0, '#fffef8');
-      litGrad.addColorStop(0.60, '#f4e6c4');
-      litGrad.addColorStop(1, '#bfa878');
-
-      if (illum > 0.94) {
-        ctx.fillStyle = litGrad;
-        ctx.beginPath(); ctx.arc(mp.x, mp.y, mr, 0, Math.PI * 2); ctx.fill();
-      } else {
-        ctx.fillStyle = litGrad;
-        ctx.beginPath();
-        const waxing = curMoonFrac < 0.5;
-        ctx.arc(mp.x, mp.y, mr, -Math.PI / 2, Math.PI / 2, !waxing);
-        const rx = Math.abs(Math.cos(2 * Math.PI * curMoonFrac)) * mr;
-        const innerCCW = illum > 0.5 ? !waxing : waxing;
-        ctx.ellipse(mp.x, mp.y, rx, mr, 0, Math.PI / 2, -Math.PI / 2, innerCCW);
-        ctx.closePath();
-        ctx.fill();
-      }
-
-      // Soft photorealistic radial lunar maria shading (never hard circles!)
-      const mSpots = [[-0.28, -0.22, 0.36, 0.16], [0.26, 0.06, 0.34, 0.15], [-0.10, 0.24, 0.28, 0.11], [0.14, -0.30, 0.26, 0.12]];
+      const mSpots = [[-0.28, -0.22, 0.36, 0.15], [0.26, 0.06, 0.34, 0.14], [-0.10, 0.24, 0.28, 0.10], [0.14, -0.30, 0.26, 0.11]];
       for (const [dx, dy, sr, sop] of mSpots) {
-        const sg = ctx.createRadialGradient(mp.x + dx * mr, mp.y + dy * mr, 0, mp.x + dx * mr, mp.y + dy * mr, sr * mr);
+        const sg = ctx.createRadialGradient(moonX + dx * moonR, moonY + dy * moonR, 0, moonX + dx * moonR, moonY + dy * moonR, sr * moonR);
         sg.addColorStop(0, `rgba(76, 88, 118, ${sop})`);
         sg.addColorStop(1, 'rgba(76, 88, 118, 0)');
         ctx.fillStyle = sg;
-        ctx.beginPath(); ctx.arc(mp.x + dx * mr, mp.y + dy * mr, sr * mr, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(moonX + dx * moonR, moonY + dy * moonR, sr * moonR, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
-
-      ctx.font = 'italic 13px "Cormorant Garamond", Georgia, serif';
-      ctx.fillStyle = 'rgba(250, 236, 198, 0.90)';
-      ctx.textAlign = 'center';
-      ctx.shadowColor = 'rgba(2, 6, 18, 0.95)';
-      ctx.shadowBlur = 8;
-      const mText = illum > 0.8 ? '✧ Full Supermoon (100%)' : `✧ Crescent Moon (${Math.round(illum * 100)}%)`;
-      ctx.fillText(mText, mp.x, mp.y + mr + 18);
-      ctx.shadowBlur = 0;
     }
 
-    // 6. Shooting Stars
+    // 4. 3D FIRST-PERSON SPACECRAFT PASSING STARS (Stars smoothly zooming past you!)
+    // During cruise: stars streak gracefully past your periphery; after arrival: gentle floating 3D stardust!
+    const flightVis = 0.35 + 0.65 * decel;
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (let i = 0; i < flightStars.length; i++) {
+      const s = flightStars[i];
+      if (forcedTime === null) {
+        s.pz = s.z;
+        s.z -= speed;
+        if (s.z <= 0.025) {
+          const fresh = createFlightStar(false);
+          s.x = fresh.x; s.y = fresh.y; s.z = fresh.z; s.pz = fresh.z;
+          s.size = fresh.size; s.rgb = fresh.rgb; s.bright = fresh.bright;
+          continue;
+        }
+      } else {
+        // Synthetic motion trail for static frame preview at forcedTime
+        s.pz = s.z + speed * 2.2;
+      }
+
+      const sx = cx + (s.x / s.z) * fov;
+      const sy = cy + (s.y / s.z) * fov;
+      if (sx < -60 || sx > W + 60 || sy < -60 || sy > H + 60) continue;
+
+      // Tail position behind star along radial flight vector
+      const tailZ = s.z + speed * (1.2 + streakFactor * 1.9);
+      const px = cx + (s.x / tailZ) * fov;
+      const py = cy + (s.y / tailZ) * fov;
+
+      const depthFactor = Math.max(0, Math.min(1, 1.0 - s.z / 2.0));
+      const radius = Math.max(0.55, s.size * (0.4 + depthFactor * 1.55));
+      const alpha = Math.min(1, depthFactor * s.bright * flightVis * 1.15);
+      const [r, g, b] = s.rgb;
+
+      const distStreak = Math.hypot(sx - px, sy - py);
+      if (distStreak > 1.8) {
+        // Silky glowing light-streak as the star rushes past your spacecraft!
+        const lg = ctx.createLinearGradient(px, py, sx, sy);
+        lg.addColorStop(0.0, `rgba(${r},${g},${b},0)`);
+        lg.addColorStop(0.65, `rgba(${r},${g},${b},${(alpha * 0.55).toFixed(3)})`);
+        lg.addColorStop(1.0, `rgba(255,255,255,${alpha.toFixed(3)})`);
+        ctx.strokeStyle = lg;
+        ctx.lineWidth = radius * 1.05;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(sx, sy);
+        ctx.stroke();
+
+        // Luminous leading starhead when passing close!
+        if (depthFactor > 0.55) {
+          ctx.fillStyle = `rgba(255,255,255,${(alpha * 0.92).toFixed(3)})`;
+          ctx.beginPath(); ctx.arc(sx, sy, radius * 0.85, 0, Math.PI * 2); ctx.fill();
+        }
+      } else {
+        // Gentle floating 3D starlight dot after arrival
+        ctx.fillStyle = `rgba(${r},${g},${b},${(alpha * 0.85).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(sx, sy, radius * 0.72, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.restore();
+
+    // 5. Shooting stars gliding softly across the 5 Dec 2025 sky
     for (let i = meteors.length - 1; i >= 0; i--) {
       const m = meteors[i];
-      m.x += m.vx; m.y += m.vy; m.life -= 0.022;
+      m.x += m.vx; m.y += m.vy; m.life -= 0.018;
       if (m.life <= 0) { meteors.splice(i, 1); continue; }
       const tx = m.x - m.vx * (m.len / 8);
       const ty = m.y - m.vy * (m.len / 8);
       const mg = ctx.createLinearGradient(tx, ty, m.x, m.y);
-      mg.addColorStop(0, 'rgba(200,230,255,0)');
-      mg.addColorStop(1, `rgba(255,248,225,${(m.life * 0.9).toFixed(2)})`);
+      mg.addColorStop(0, 'rgba(195,225,255,0)');
+      mg.addColorStop(1, `rgba(255,248,224,${(m.life * 0.9).toFixed(2)})`);
       ctx.strokeStyle = mg;
       ctx.lineWidth = 1.8;
       ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(m.x, m.y); ctx.stroke();
     }
 
-    // 7. 5 RADIANT INTERACTIVE GOLDEN MEMORY STARS FLOATING RIGHT INSIDE THE 3D SKY!
-    memoryScreenPts = [];
-    if (unlocked) {
-      const pulse = 0.5 + 0.5 * Math.sin(tick * 0.065);
-      for (let i = 0; i < CFG.memories.length; i++) {
-        const mem = CFG.memories[i];
-        const v = eqToVec3(mem.ra, mem.dec, curLST);
-        const p = projectVec3(v, fwd, right, up, focal);
-        if (!p || p.x < 18 || p.x > W - 18 || p.y < 60 || p.y > H - 150) continue;
-
-        memoryScreenPts.push({ idx: i, x: p.x, y: p.y });
-
-        // Pulsing champagne-gold sonar ring inviting tap!
-        const ringR = 13 + pulse * 10;
-        ctx.strokeStyle = `rgba(244, 214, 146, ${(0.55 - pulse * 0.36).toFixed(3)})`;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.arc(p.x, p.y, ringR, 0, Math.PI * 2); ctx.stroke();
-
-        // Warm golden optical bloom
-        const gg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 26);
-        gg.addColorStop(0, 'rgba(255, 254, 245, 1)');
-        gg.addColorStop(0.26, 'rgba(248, 218, 146, 0.85)');
-        gg.addColorStop(0.60, 'rgba(235, 185, 95, 0.22)');
-        gg.addColorStop(1, 'rgba(235, 185, 95, 0)');
-        ctx.fillStyle = gg;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 26, 0, Math.PI * 2); ctx.fill();
-
-        // Crisp 4-point diamond star
-        ctx.strokeStyle = 'rgba(255, 248, 224, 0.92)';
-        ctx.lineWidth = 1.3;
-        const sl = 11 + pulse * 3;
-        ctx.beginPath();
-        ctx.moveTo(p.x - sl, p.y); ctx.lineTo(p.x + sl, p.y);
-        ctx.moveTo(p.x, p.y - sl); ctx.lineTo(p.x, p.y + sl);
-        ctx.stroke();
-
-        // Floating golden star name label
-        ctx.font = 'italic 500 15px "Cormorant Garamond", Georgia, serif';
-        ctx.fillStyle = '#fae8ba';
-        ctx.textAlign = 'center';
-        ctx.shadowColor = 'rgba(2, 6, 18, 0.95)';
-        ctx.shadowBlur = 8;
-        ctx.fillText(`✧ ${mem.starName}`, p.x, p.y - 19);
-        ctx.shadowBlur = 0;
-      }
-    }
-
-    requestAnimationFrame(drawFrame);
+    if (forcedTime === null) requestAnimationFrame(render);
   }
-  drawFrame();
+  render();
 
   // =========================================================================
-  // 3. POINTER / TOUCH INTERACTION (DRAG TO EXPLORE SKY, TAP GOLDEN STAR!)
+  // SUBTLE AMBIENT COSMIC SOUND (Soft Interstellar-inspired space pad + piano)
   // =========================================================================
-  const centerWhisper = document.getElementById('centerWhisper');
-
-  function onDown(x, y) {
-    if (!unlocked) return;
-    dragging = true;
-    movedDist = 0;
-    lastX = x;
-    lastY = y;
-    velAz = 0;
-    velAlt = 0;
-  }
-  function onMove(x, y) {
-    if (!dragging) return;
-    const dx = x - lastX;
-    const dy = y - lastY;
-    movedDist += Math.hypot(dx, dy);
-    const sens = 0.0036;
-    targetAz -= dx * sens;
-    targetAlt += dy * sens;
-    velAz = -dx * sens * 0.55;
-    velAlt = dy * sens * 0.55;
-    lastX = x;
-    lastY = y;
-    if (!hasInteracted && movedDist > 18) {
-      hasInteracted = true;
-      centerWhisper.classList.add('quiet');
-    }
-  }
-  function onUp(x, y) {
-    if (!dragging) return;
-    dragging = false;
-    // Detect clean tap on a floating golden Memory Star!
-    if (movedDist < 12) {
-      let best = null, bestD = 42;
-      for (const pt of memoryScreenPts) {
-        const d = Math.hypot(x - pt.x, y - pt.y);
-        if (d < bestD) { bestD = d; best = pt; }
-      }
-      if (best) openMemory(best.idx);
-    }
-  }
-
-  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); onDown(e.clientX, e.clientY); });
-  canvas.addEventListener('pointermove', e => onMove(e.clientX, e.clientY));
-  canvas.addEventListener('pointerup', e => onUp(e.clientX, e.clientY));
-  canvas.addEventListener('pointercancel', () => { dragging = false; });
-
-  // =========================================================================
-  // 4. CELESTIAL MUSIC SYNTH + CUSTOM MP3 SUPPORT
-  // =========================================================================
-  let audioCtx = null, musicPlaying = false, musicTimer = null, customAudio = null;
-  const musicBtn = document.getElementById('musicBtn');
-  const musicLbl = document.getElementById('musicLbl');
+  let audioCtx = null, soundOn = false, soundTimer = null;
+  const soundBtn = document.getElementById('soundBtn');
   const chords = [
     [261.63, 329.63, 392.00, 493.88],
     [220.00, 261.63, 329.63, 392.00],
     [174.61, 220.00, 261.63, 329.63],
     [196.00, 246.94, 293.66, 392.00],
   ];
-  let stepIdx = 0;
+  let step = 0;
 
-  function playNote(freq, delay) {
-    if (!audioCtx || !musicPlaying) return;
+  function playCosmicNote(freq, delay) {
+    if (!audioCtx || !soundOn) return;
     const now = audioCtx.currentTime + delay;
     const o1 = audioCtx.createOscillator();
-    const o2 = audioCtx.createOscillator();
     const g = audioCtx.createGain();
-    const g2 = audioCtx.createGain();
-    o1.type = 'sine'; o2.type = 'triangle';
+    o1.type = 'sine';
     o1.frequency.setValueAtTime(freq, now);
-    o2.frequency.setValueAtTime(freq * 2, now);
-    g2.gain.setValueAtTime(0.05, now);
     g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(0.042, now + 0.09);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
-    o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(audioCtx.destination);
-    o1.start(now); o2.start(now); o1.stop(now + 3.5); o2.stop(now + 3.5);
+    g.gain.exponentialRampToValueAtTime(0.04, now + 0.14);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 3.8);
+    o1.connect(g);
+    g.connect(audioCtx.destination);
+    o1.start(now);
+    o1.stop(now + 3.9);
   }
 
-  function startMusic() {
-    if (musicPlaying) return;
-    musicPlaying = true;
-    musicBtn.classList.add('playing', 'active');
-    musicLbl.textContent = 'On';
-    if (!customAudio && CFG.customSongPath) {
-      const a = new Audio(CFG.customSongPath);
-      a.loop = true; a.volume = 0.45;
-      a.play().then(() => { customAudio = a; }).catch(startSynth);
-    } else if (customAudio) {
-      customAudio.play().catch(() => {});
-    } else {
-      startSynth();
+  function toggleSound() {
+    soundOn = !soundOn;
+    soundBtn.classList.toggle('active', soundOn);
+    soundBtn.textContent = soundOn ? '♪ Playing' : '♪ Sound';
+    if (soundOn) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const trig = () => {
+        if (!soundOn) return;
+        const ch = chords[step++ % chords.length];
+        ch.forEach((f, idx) => playCosmicNote(f, idx * 0.48));
+        playCosmicNote(ch[3] * 2, 2.0);
+      };
+      trig();
+      soundTimer = setInterval(trig, 3900);
+    } else if (soundTimer) {
+      clearInterval(soundTimer);
+      soundTimer = null;
     }
   }
-  function startSynth() {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!audioCtx) audioCtx = new AC();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const trig = () => {
-      if (!musicPlaying) return;
-      const ch = chords[stepIdx++ % chords.length];
-      ch.forEach((f, idx) => playNote(f, idx * 0.44));
-      playNote(ch[3] * 2, 1.9);
-    };
-    trig();
-    musicTimer = setInterval(trig, 3700);
-  }
-  function stopMusic() {
-    musicPlaying = false;
-    musicBtn.classList.remove('playing', 'active');
-    musicLbl.textContent = 'Sound';
-    if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
-    if (customAudio) customAudio.pause();
-  }
-  musicBtn.addEventListener('click', () => musicPlaying ? stopMusic() : startMusic());
-
-  // =========================================================================
-  // 5. PASSCODE PORTAL (051225 -> CINEMATIC STAR-WARP UNLOCK!)
-  // =========================================================================
-  let entered = "";
-  const dots = document.querySelectorAll('.pin-dot');
-  const pinDotsEl = document.getElementById('pinDots');
-  const portalHint = document.getElementById('portalHint');
-  const portal = document.getElementById('portal');
-  const hud = document.getElementById('hud');
-
-  function updateDots() {
-    dots.forEach((d, idx) => d.classList.toggle('filled', idx < entered.length));
-  }
-  function doUnlock() {
-    unlocked = true;
-    warpEnergy = 1.0;
-    portal.classList.add('unlocked');
-    hud.classList.add('visible');
-    spawnMeteor();
-    setTimeout(spawnMeteor, 500);
-    startMusic();
-    setTimeout(() => { centerWhisper.classList.add('quiet'); }, 5800);
-  }
-  function handleDigit(k) {
-    if (entered.length >= CFG.passcode.length) return;
-    entered += k;
-    updateDots();
-    if (entered.length === CFG.passcode.length) {
-      if (entered === CFG.passcode) {
-        portalHint.textContent = "Entering our sky ✦";
-        setTimeout(doUnlock, 240);
-      } else {
-        pinDotsEl.classList.add('shake');
-        portalHint.textContent = "Try our Qubool date (051225)";
-        setTimeout(() => { pinDotsEl.classList.remove('shake'); entered = ""; updateDots(); }, 460);
-      }
-    }
-  }
-
-  document.getElementById('keypad').addEventListener('click', e => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    if (b.id === 'hintBtn') { portalHint.textContent = CFG.passcodeHint; return; }
-    if (b.id === 'delBtn') { entered = entered.slice(0, -1); updateDots(); return; }
-    if (b.dataset.key) handleDigit(b.dataset.key);
-  });
-  window.addEventListener('keydown', e => {
-    if (unlocked) return;
-    if (e.key >= '0' && e.key <= '9') handleDigit(e.key);
-    else if (e.key === 'Backspace') { entered = entered.slice(0, -1); updateDots(); }
-  });
-
-  // =========================================================================
-  // 6. LIVE COUNTER, YEAR TIMELINE SWITCHER & FLOATING CAPSULES
-  // =========================================================================
-  const wedMs = new Date(CFG.weddingDateISO).getTime();
-  function tickCounter() {
-    const diff = Math.max(0, Date.now() - wedMs);
-    const d = Math.floor(diff / 86400000);
-    const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-    const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-    const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-    document.getElementById('liveCounter').textContent = `${d}d · ${h}h · ${m}m · ${s}s`;
-  }
-  tickCounter();
-  setInterval(tickCounter, 1000);
-
-  // Constellations Toggle
-  const constBtn = document.getElementById('constBtn');
-  constBtn.addEventListener('click', () => {
-    showLines = !showLines;
-    constBtn.classList.toggle('active', showLines);
-  });
-
-  // Year Switcher
-  const yearSwitch = document.getElementById('yearSwitch');
-  function selectYear(idx) {
-    activeYearIdx = idx;
-    const ms = CFG.milestones[idx];
-    document.querySelectorAll('.yr-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
-    targetLST = computeLST(ms.year, ms.month, ms.day, ms.hourUTC);
-    targetMoonFrac = computeMoonIllum(ms.year, ms.month, ms.day, ms.hourUTC).frac;
-    // Gentle cinematic camera shift toward the morphing Moon so the user watches the Moon change!
-    if (idx === 1) { targetAz = 0.25; targetAlt = 1.04; }
-    else { targetAz = -0.32; targetAlt = 1.06; }
-    spawnMeteor();
-    document.getElementById('capDate').textContent = `${ms.dateLabel.toUpperCase()} • ${ms.moonName.toUpperCase()}`;
-    document.getElementById('capLine').textContent = ms.whisper;
-  }
-  CFG.milestones.forEach((ms, idx) => {
-    const b = document.createElement('button');
-    b.className = 'yr-btn' + (idx === 0 ? ' active' : '');
-    b.innerHTML = `<small>${ms.badge}</small><span>${ms.shortLabel}</span>`;
-    b.addEventListener('click', () => selectYear(idx));
-    yearSwitch.appendChild(b);
-  });
-  selectYear(0);
-
-  // Guided Star Memory Tour & Capsule
-  let curMemIdx = 0;
-  const memOverlay = document.getElementById('memoryOverlay');
-  function openMemory(idx) {
-    curMemIdx = idx;
-    const mem = CFG.memories[idx];
-    // Fly 3D camera smoothly to center on that real star!
-    const v = eqToVec3(mem.ra, mem.dec, targetLST);
-    targetAz = v.az;
-    targetAlt = Math.max(0.35, Math.min(1.42, v.alt));
-    centerWhisper.classList.add('quiet');
-
-    document.getElementById('capEyebrow').textContent = `✧ ${mem.starName} (${mem.constellation}) • ${mem.date}`;
-    document.getElementById('capTitle').textContent = mem.title;
-    document.getElementById('capText').textContent = mem.caption;
-    const media = document.getElementById('capMedia');
-    if (mem.photo) {
-      media.innerHTML = `<img class="cap-media-img" src="${mem.photo}" alt="${mem.title}" />`;
-    } else {
-      media.innerHTML = `<div class="cap-media-celestial"><div class="cap-star-orb"></div><div style="font-size:10px;letter-spacing:3.2px;color:#f0d79e;opacity:0.85;">${mem.starName.toUpperCase()} • ${mem.constellation}</div></div>`;
-    }
-    memOverlay.classList.add('open');
-  }
-
-  document.getElementById('tourBtn').addEventListener('click', () => openMemory(0));
-  document.getElementById('nextMemBtn').addEventListener('click', () => openMemory((curMemIdx + 1) % CFG.memories.length));
-  document.getElementById('closeMemBtn').addEventListener('click', () => memOverlay.classList.remove('open'));
-  memOverlay.addEventListener('click', e => { if (e.target === memOverlay) memOverlay.classList.remove('open'); });
-
-  // Sealed Letter Overlay
-  const letterOverlay = document.getElementById('letterOverlay');
-  const sealView = document.getElementById('sealView');
-  const letterContent = document.getElementById('letterContent');
-  letterContent.innerHTML = `
-    <div class="greeting">${CFG.letter.greeting}</div>
-    ${CFG.letter.paragraphs.map(p => `<p>${p}</p>`).join('')}
-    <div class="letter-sign">${CFG.letter.closing}<strong>${CFG.letter.signature}</strong></div>
-    <button class="cap-btn primary" id="closeLetterBtn" style="width:100%;">Return to Our Sky ✦</button>
-  `;
-  document.getElementById('letterBtn').addEventListener('click', () => letterOverlay.classList.add('open'));
-  sealView.addEventListener('click', () => {
-    sealView.style.display = 'none';
-    letterContent.classList.add('open');
-    spawnMeteor();
-  });
-  letterContent.addEventListener('click', e => {
-    if (e.target.id === 'closeLetterBtn') letterOverlay.classList.remove('open');
-  });
-  letterOverlay.addEventListener('click', e => { if (e.target === letterOverlay) letterOverlay.classList.remove('open'); });
-
-  // Sky Shift Comparison Overlay
-  const storyOverlay = document.getElementById('storyOverlay');
-  const evoRows = document.getElementById('evoRows');
-  evoRows.innerHTML = CFG.milestones.map((ms, idx) => {
-    const icon = idx === 0
-      ? `<svg class="evo-moon" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="#f5e6c0" filter="drop-shadow(0 0 8px rgba(255,244,210,0.65))"/></svg>`
-      : `<svg class="evo-moon" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="#0b1a3b" stroke="rgba(240,215,158,0.4)"/><path d="M 32 10 A 22 22 0 0 0 32 54 A 15 22 0 0 1 32 10 Z" fill="#f5e6c0"/></svg>`;
-    return `<div class="evo-row">${icon}<div class="evo-info"><h4>${ms.badge} • ${ms.dateLabel}</h4><p>${ms.moonName} (${ms.moonPct}) — ${ms.whisper}</p></div></div>`;
-  }).join('');
-  document.getElementById('storyBtn').addEventListener('click', () => storyOverlay.classList.add('open'));
-  document.getElementById('closeStoryBtn').addEventListener('click', () => storyOverlay.classList.remove('open'));
-  storyOverlay.addEventListener('click', e => { if (e.target === storyOverlay) storyOverlay.classList.remove('open'); });
-
-  // Preview helper: allow `?demo=1` to inspect settled unlocked planetarium immediately
-  if (location.search.includes('demo=1')) {
-    unlocked = true;
-    warpEnergy = 0;
-    portal.style.display = 'none';
-    hud.style.transition = 'none';
-    hud.classList.add('visible');
-  }
+  soundBtn.addEventListener('click', toggleSound);
 })();
 </script>
 </body>
