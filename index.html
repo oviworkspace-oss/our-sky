@@ -267,6 +267,14 @@
     text-shadow: 0 2px 18px rgba(2, 6, 18, 0.98);
   }
   .finale-eyebrow.show { opacity: 1; transform: translateY(0); filter: blur(0); }
+  .finale-eyebrow.collapsed {
+    opacity: 0;
+    max-height: 0;
+    margin-bottom: 0;
+    overflow: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.85s ease, max-height 0.9s ease, margin-bottom 0.9s ease, transform 0.85s ease;
+  }
 
   .finale-main {
     font-family: 'Cinzel', Georgia, serif;
@@ -275,6 +283,7 @@
     letter-spacing: 3.8px;
     line-height: 1.28;
     color: #fdfaf2;
+    max-height: 160px;
     opacity: 0;
     transform: translateY(16px) scale(0.98);
     filter: blur(7px);
@@ -284,6 +293,13 @@
     text-shadow: 0 0 36px rgba(245, 214, 146, 0.30), 0 4px 26px rgba(2, 6, 18, 0.98);
   }
   .finale-main.show { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  .finale-main.collapsed {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transform: translateY(-12px) scale(0.97);
+    transition: opacity 0.85s ease, max-height 0.9s ease, transform 0.85s ease;
+  }
 
   .finale-sub {
     font-family: 'Cormorant Garamond', Georgia, serif;
@@ -304,41 +320,42 @@
   }
   .finale-sub.show { opacity: 1; transform: translateY(0); filter: blur(0); }
 
-  /* Scene 2 Poetic Typewriter Mode */
+  /* Scene 2 Poetic Typewriter Mode — Large, Crisp, Unhurried & Mobile-Readable! */
   .finale-sub.poetic-type {
-    font-size: clamp(17.5px, 4.5vw, 26px);
-    line-height: 1.46;
-    letter-spacing: 0.4px;
-    max-width: min(460px, 88vw);
-    margin-top: 10px;
-    min-height: 4.5em;
-    color: rgba(248, 244, 234, 0.93);
-    text-shadow: 0 2px 22px rgba(2, 6, 18, 0.98);
+    font-size: clamp(23px, 6.1vw, 34px);
+    line-height: 1.42;
+    letter-spacing: 0.35px;
+    max-width: min(500px, 90vw);
+    margin-top: 2px;
+    min-height: 5.4em;
+    color: #fdfaf2;
+    text-shadow: 0 2px 24px rgba(1, 5, 16, 1), 0 0 18px rgba(1, 5, 16, 0.95);
     transition: opacity 0.6s ease;
     transform: none;
     filter: none;
   }
   .poem-l1 {
     display: block;
-    color: rgba(242, 238, 228, 0.90);
-    font-weight: 400;
+    color: rgba(250, 247, 238, 0.96);
+    font-weight: 500;
   }
   .poem-l2 {
     display: block;
-    margin-top: 7px;
-    font-size: 1.12em;
-    font-weight: 500;
-    color: #fae1a4;
-    text-shadow: 0 0 32px rgba(245, 214, 144, 0.48), 0 3px 22px rgba(2, 6, 18, 0.98);
+    margin-top: 14px;
+    font-size: 1.13em;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #fce4a6;
+    text-shadow: 0 0 34px rgba(245, 214, 144, 0.56), 0 3px 24px rgba(1, 5, 16, 1);
   }
   .type-caret {
     display: inline-block;
-    width: 1.8px;
-    height: 0.95em;
-    margin-left: 3px;
+    width: 2.2px;
+    height: 0.92em;
+    margin-left: 4px;
     vertical-align: -0.1em;
-    background: #fae2a6;
-    box-shadow: 0 0 10px rgba(250, 226, 166, 0.9);
+    background: #fce4a6;
+    box-shadow: 0 0 12px rgba(252, 228, 166, 0.95);
     animation: caretBlink 0.78s ease-in-out infinite;
     transition: opacity 1.1s ease;
   }
@@ -346,6 +363,19 @@
   @keyframes caretBlink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.12; }
+  }
+
+  /* Official YouTube IFrame Audio Host (kept rendered off-edge so mobile Safari/Chrome never throttle it) */
+  .yt-audio-host {
+    position: fixed;
+    left: -10px;
+    bottom: -10px;
+    width: 200px;
+    height: 150px;
+    opacity: 0.001;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
   }
 
   .finale-hairline {
@@ -471,6 +501,10 @@
   <button class="pill-btn" id="replayBtn">↻ Replay</button>
 </div>
 
+<!-- Official YouTube IFrame Player for "Porinoti" (starts at 1:55 during Scene 2 poetic typing) -->
+<div class="yt-audio-host" aria-hidden="true"><div id="ytPorinoti"></div></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
 <script src="sky-data.js"></script>
 <script>
 (function() {
@@ -658,8 +692,130 @@
   let reverbNode = null;
   let noiseBuf = null;
   let droneNodes = [];
+  let droneGainNode = null;
   let pianoTimer = null;
   let muted = false;
+
+  // Official YouTube IFrame Player ("Porinoti" — Armanul Haque, starting at 1:55 = 115s)
+  const PORINOTI_START_SEC = 115;
+  const PORINOTI_PLAY_DUR_MS = 34000;
+  let ytPlayer = null;
+  let ytReady = false;
+  let ytPrimed = false;
+  let ytFadeTimer = null;
+  let ytStopTimer = null;
+  let ytPlayingPorinoti = false;
+
+  window.onYouTubeIframeAPIReady = function() {
+    if (typeof YT === 'undefined' || !YT.Player) return;
+    ytPlayer = new YT.Player('ytPorinoti', {
+      height: '150',
+      width: '200',
+      videoId: 'YOWx5Q9KwJI',
+      playerVars: {
+        autoplay: 0,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        iv_load_policy: 3,
+        modestbranding: 1,
+        playsinline: 1,
+        rel: 0,
+        start: PORINOTI_START_SEC
+      },
+      events: {
+        onReady: () => {
+          ytReady = true;
+          try { ytPlayer.mute(); ytPlayer.setVolume(0); } catch (e) {}
+        }
+      }
+    });
+  };
+  if (window.YT && window.YT.Player) window.onYouTubeIframeAPIReady();
+
+  // Pre-unlock YouTube audio inside a user click gesture so iOS Safari & Android Chrome play smoothly at 1:55!
+  function primePorinotiPlayer() {
+    if (!ytReady || !ytPlayer || ytPrimed) return;
+    ytPrimed = true;
+    try {
+      ytPlayer.mute();
+      ytPlayer.setVolume(0);
+      ytPlayer.seekTo(PORINOTI_START_SEC, true);
+      ytPlayer.playVideo();
+      setTimeout(() => {
+        if (!ytPlayingPorinoti) {
+          try {
+            ytPlayer.pauseVideo();
+            ytPlayer.seekTo(PORINOTI_START_SEC, true);
+          } catch (e) {}
+        }
+      }, 450);
+    } catch (e) {}
+  }
+
+  function duckSpaceDrone(duck) {
+    if (!droneGainNode || !audioCtx) return;
+    const target = duck ? 0.022 : 0.16;
+    try {
+      droneGainNode.gain.setTargetAtTime(target, audioCtx.currentTime, 0.8);
+    } catch (e) {}
+  }
+
+  function stopPorinotiClip() {
+    ytPlayingPorinoti = false;
+    if (ytFadeTimer) { clearInterval(ytFadeTimer); ytFadeTimer = null; }
+    if (ytStopTimer) { clearTimeout(ytStopTimer); ytStopTimer = null; }
+    duckSpaceDrone(false);
+    if (ytReady && ytPlayer) {
+      try {
+        ytPlayer.setVolume(0);
+        ytPlayer.mute();
+        ytPlayer.pauseVideo();
+        ytPlayer.seekTo(PORINOTI_START_SEC, true);
+      } catch (e) {}
+    }
+  }
+
+  function startPorinotiClip() {
+    stopPorinotiClip();
+    if (!ytReady || !ytPlayer) {
+      startFinalePiano();
+      return;
+    }
+    ytPlayingPorinoti = true;
+    duckSpaceDrone(true);
+    try {
+      ytPlayer.seekTo(PORINOTI_START_SEC, true);
+      ytPlayer.setVolume(0);
+      if (!muted) ytPlayer.unMute();
+      else ytPlayer.mute();
+      ytPlayer.playVideo();
+
+      // Smooth 1.8s fade-in to warm background level (82%)
+      let vol = 0;
+      ytFadeTimer = setInterval(() => {
+        if (!ytPlayingPorinoti) { clearInterval(ytFadeTimer); return; }
+        vol = Math.min(82, vol + 5);
+        try { ytPlayer.setVolume(vol); } catch (e) {}
+        if (vol >= 82) { clearInterval(ytFadeTimer); ytFadeTimer = null; }
+      }, 110);
+
+      // Play for ~34s (1:55 -> 2:29) then smoothly fade out over 3.5s
+      ytStopTimer = setTimeout(() => {
+        if (!ytPlayingPorinoti) return;
+        let fadeVol = 82;
+        ytFadeTimer = setInterval(() => {
+          fadeVol = Math.max(0, fadeVol - 4);
+          try { ytPlayer.setVolume(fadeVol); } catch (e) {}
+          if (fadeVol <= 0) {
+            clearInterval(ytFadeTimer);
+            ytFadeTimer = null;
+            stopPorinotiClip();
+          }
+        }, 170);
+      }, PORINOTI_PLAY_DUR_MS);
+    } catch (e) {}
+  }
   const rawVoiceData = {};
   const voiceBuffers = {};
   const VOICE_IDS = [...heroStars2025.map(h => h.id), 'moon', 'one_year', 'crescent_moon'];
@@ -772,6 +928,7 @@
     const now = audioCtx.currentTime;
 
     const droneGain = audioCtx.createGain();
+    droneGainNode = droneGain;
     droneGain.gain.setValueAtTime(0.0001, now);
     droneGain.gain.exponentialRampToValueAtTime(0.16, now + 2.0);
     droneGain.connect(masterGain);
@@ -814,6 +971,7 @@
   function stopSpaceDrone() {
     droneNodes.forEach(n => { try { n.stop(); } catch (e) {} });
     droneNodes = [];
+    droneGainNode = null;
     if (pianoTimer) { clearInterval(pianoTimer); pianoTimer = null; }
   }
 
@@ -948,46 +1106,77 @@
     osc.start(now); osc.stop(now + 0.08);
   }
 
-  // Tactile vintage cinema typewriter keystroke sound (soft mechanical click + warm woody resonance)
+  // Crisp, clearly audible vintage mechanical typewriter sound (dual-band strike + woody key thud!)
   function playTypeKeySound(isSoftSpace) {
     if (!audioCtx || muted) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
     const now = audioCtx.currentTime;
-    const pitchJitter = 0.92 + Math.random() * 0.16;
+    const pitchJitter = 0.90 + Math.random() * 0.20;
 
-    // 1. Delicate crisp keystroke click from noise burst
     if (noiseBuf) {
-      const src = audioCtx.createBufferSource();
-      src.buffer = noiseBuf;
-      const bp = audioCtx.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.frequency.setValueAtTime((isSoftSpace ? 1450 : 2750) * pitchJitter, now);
-      bp.Q.setValueAtTime(3.2, now);
+      // 1. High crisp mechanical metal-strike click (clearly cuts through on mobile speakers!)
+      const src1 = audioCtx.createBufferSource();
+      src1.buffer = noiseBuf;
+      const hp = audioCtx.createBiquadFilter();
+      hp.type = 'bandpass';
+      hp.frequency.setValueAtTime((isSoftSpace ? 1500 : 3400) * pitchJitter, now);
+      hp.Q.setValueAtTime(1.6, now);
 
-      const ng = audioCtx.createGain();
-      const amp = (isSoftSpace ? 0.055 : 0.11) * (0.85 + Math.random() * 0.3);
-      ng.gain.setValueAtTime(0.0001, now);
-      ng.gain.exponentialRampToValueAtTime(amp, now + 0.0025);
-      ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.024);
+      const g1 = audioCtx.createGain();
+      const amp1 = (isSoftSpace ? 0.22 : 0.44) * (0.85 + Math.random() * 0.30);
+      g1.gain.setValueAtTime(0.0001, now);
+      g1.gain.exponentialRampToValueAtTime(amp1, now + 0.002);
+      g1.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
 
-      src.connect(bp); bp.connect(ng);
-      ng.connect(masterGain);
-      ng.connect(reverbNode);
-      src.start(now, Math.random() * 1.8, 0.04);
+      src1.connect(hp); hp.connect(g1);
+      g1.connect(masterGain);
+      g1.connect(reverbNode);
+      src1.start(now, Math.random() * 1.6, 0.05);
+
+      // 2. Mid-range typewriter platen snap
+      if (!isSoftSpace) {
+        const src2 = audioCtx.createBufferSource();
+        src2.buffer = noiseBuf;
+        const mid = audioCtx.createBiquadFilter();
+        mid.type = 'bandpass';
+        mid.frequency.setValueAtTime(1250 * pitchJitter, now);
+        mid.Q.setValueAtTime(2.0, now);
+        const g2 = audioCtx.createGain();
+        g2.gain.setValueAtTime(0.0001, now);
+        g2.gain.exponentialRampToValueAtTime(0.28, now + 0.003);
+        g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.038);
+        src2.connect(mid); mid.connect(g2);
+        g2.connect(masterGain);
+        src2.start(now, Math.random() * 1.6, 0.055);
+      }
     }
 
-    // 2. Subtle warm woody typewriter body resonance
-    if (!isSoftSpace) {
-      const osc = audioCtx.createOscillator();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(215 * pitchJitter, now);
-      osc.frequency.exponentialRampToValueAtTime(98, now + 0.022);
-      const og = audioCtx.createGain();
-      og.gain.setValueAtTime(0.0001, now);
-      og.gain.exponentialRampToValueAtTime(0.042, now + 0.002);
-      og.gain.exponentialRampToValueAtTime(0.0001, now + 0.026);
-      osc.connect(og); og.connect(masterGain);
-      osc.start(now); osc.stop(now + 0.032);
-    }
+    // 3. Warm tactile keystroke body thud
+    const osc = audioCtx.createOscillator();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime((isSoftSpace ? 140 : 210) * pitchJitter, now);
+    osc.frequency.exponentialRampToValueAtTime(78, now + 0.028);
+    const og = audioCtx.createGain();
+    og.gain.setValueAtTime(0.0001, now);
+    og.gain.exponentialRampToValueAtTime(isSoftSpace ? 0.11 : 0.17, now + 0.002);
+    og.gain.exponentialRampToValueAtTime(0.0001, now + 0.034);
+    osc.connect(og); og.connect(masterGain);
+    osc.start(now); osc.stop(now + 0.04);
+  }
+
+  // Delicate vintage typewriter carriage-return bell before Line 2 begins!
+  function playCarriageReturn() {
+    if (!audioCtx || muted) return;
+    const now = audioCtx.currentTime;
+    const bell = audioCtx.createOscillator();
+    bell.type = 'sine';
+    bell.frequency.setValueAtTime(2350, now);
+    const bg = audioCtx.createGain();
+    bg.gain.setValueAtTime(0.0001, now);
+    bg.gain.exponentialRampToValueAtTime(0.055, now + 0.006);
+    bg.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+    bell.connect(bg); bg.connect(masterGain); bg.connect(reverbNode);
+    bell.start(now); bell.stop(now + 0.6);
   }
 
   function playSoftChime(freq) {
@@ -1171,19 +1360,24 @@
           if (ch !== ' ') playTypeKeySound(false);
           else playTypeKeySound(true);
 
-          let delay = 44 + Math.random() * 24;
-          if (ch === ',' || ch === '—') delay += 260;
-          else if (ch === '.') delay += 180;
+          // Unhurried, deeply readable pace on mobile screens!
+          let delay = 86 + Math.random() * 34;
+          if (ch === ',' || ch === '—') delay += 420;
+          else if (ch === '.') delay += 260;
           finaleTimers.push(setTimeout(step, delay));
         } else {
-          // Heartfelt breath pause before Line 2!
+          // Heartfelt silence + subtle vintage typewriter return bell before Line 2!
           stage = 2;
           idx = 0;
           finaleTimers.push(setTimeout(() => {
             if (runId !== typeRunId) return;
+            playCarriageReturn();
+          }, 360));
+          finaleTimers.push(setTimeout(() => {
+            if (runId !== typeRunId) return;
             l2El.appendChild(caret);
             step();
-          }, 680));
+          }, 1150));
         }
       } else {
         if (idx < POEM_LINE_2.length) {
@@ -1192,16 +1386,17 @@
           if (ch !== ' ') playTypeKeySound(false);
           else playTypeKeySound(true);
 
-          let delay = 52 + Math.random() * 28; // Slightly slower, more intimate pacing on the promise!
-          if (ch === '…') delay += 420;
-          else if (ch === ',') delay += 280;
+          // Intimate, slower emotional cadence on the promise!
+          let delay = 96 + Math.random() * 36;
+          if (ch === '…') delay += 580;
+          else if (ch === ',') delay += 380;
           finaleTimers.push(setTimeout(step, delay));
         } else {
           // Warm closing chord shimmer + caret gently fades away
           playSoftChime(440.0);
-          finaleTimers.push(setTimeout(() => playSoftChime(554.37), 160));
-          finaleTimers.push(setTimeout(() => playSoftChime(659.25), 320));
-          finaleTimers.push(setTimeout(() => caret.classList.add('done'), 1300));
+          finaleTimers.push(setTimeout(() => playSoftChime(554.37), 180));
+          finaleTimers.push(setTimeout(() => playSoftChime(659.25), 360));
+          finaleTimers.push(setTimeout(() => caret.classList.add('done'), 1400));
           if (onComplete) onComplete();
         }
       }
@@ -1226,6 +1421,8 @@
 
   function resetFinaleEls() {
     finaleStage.classList.remove('dissolve');
+    finEye.classList.remove('collapsed');
+    finMain.classList.remove('collapsed');
     [finEye, finMain, finSub, finLine, oneYearBtn].forEach(el => el.classList.remove('show'));
   }
 
@@ -1245,7 +1442,9 @@
 
   function startScene1() {
     clearFinaleTimers();
+    stopPorinotiClip();
     initCinemaAudio();
+    primePorinotiPlayer();
     startSpaceDrone();
     activeScene = 1;
     journeyActive = true;
@@ -1268,7 +1467,9 @@
 
   function startScene2() {
     clearFinaleTimers();
+    stopPorinotiClip();
     initCinemaAudio();
+    primePorinotiPlayer();
     if (pianoTimer) { clearInterval(pianoTimer); pianoTimer = null; }
     activeScene = 2;
     journeyActive = true;
@@ -1306,6 +1507,12 @@
     muteBtn.textContent = muted ? '♪ Muted' : '♪ Sound On';
     if (masterGain && audioCtx) {
       masterGain.gain.setTargetAtTime(muted ? 0 : 0.92, audioCtx.currentTime, 0.12);
+    }
+    if (ytReady && ytPlayer && ytPlayingPorinoti) {
+      try {
+        if (muted) ytPlayer.mute();
+        else ytPlayer.unMute();
+      } catch (e) {}
     }
   });
 
@@ -1751,27 +1958,35 @@
       if (!isForced) playAnniversaryBloom();
     }
 
-    // Trigger 2026 Finale Title + Intimate Poetic Typewriter once the new winter sky settles!
+    // Trigger 2026 Finale Title briefly -> fade it out cleanly -> start "Porinoti" (1:55) + big slow typewriter!
     if (!finale2Shown && s2 >= 9.4) {
       finale2Shown = true;
       setFinaleCopy(2026);
       finaleStage.classList.remove('dissolve');
       if (forcedS2 !== null) {
+        finEye.classList.add('collapsed');
+        finMain.classList.add('collapsed');
         renderPoemInstant();
-        [finEye, finMain, finSub, finLine].forEach(el => { el.style.transition = 'none'; el.classList.add('show'); });
+        [finSub, finLine].forEach(el => { el.style.transition = 'none'; el.classList.add('show'); });
         oneYearBtn.classList.remove('show');
       } else {
         finaleTimers.push(setTimeout(() => finEye.classList.add('show'), 120));
         finaleTimers.push(setTimeout(() => finMain.classList.add('show'), 520));
+        // After ~2.4s, softly fade out "The Sky After One Year" so the big typed poem gets the entire stage!
         finaleTimers.push(setTimeout(() => {
+          finEye.classList.add('collapsed');
+          finMain.classList.add('collapsed');
+        }, 2900));
+        // Start "Porinoti" from 1:55 + slow, tactile typewriter right as the title fades out!
+        finaleTimers.push(setTimeout(() => {
+          startPorinotiClip();
           startPoeticTypewriter(() => {
             spawnMeteor();
             finaleTimers.push(setTimeout(() => {
               finLine.classList.add('show');
-              startFinalePiano();
             }, 450));
           });
-        }, 1250));
+        }, 3650));
       }
     }
 
