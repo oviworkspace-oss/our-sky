@@ -488,6 +488,8 @@
   <button class="pill-btn" id="replayBtn">↻ Replay</button>
 </div>
 
+<audio id="porinotiAudio" src="audio/porinoti.m4a?v=2" preload="auto" playsinline></audio>
+
 <script src="sky-data.js"></script>
 <script>
 (function() {
@@ -678,82 +680,71 @@
   let droneGainNode = null;
   let pianoTimer = null;
   let muted = false;
-  let porinotiSource = null;
-  let porinotiGainNode = null;
+
+  // Hardware-accelerated HTML5 Audio for "Porinoti" (1:54.65 chorus -> 2:29.2, 34.55s stereo AAC!)
+  const porinotiAudio = document.getElementById('porinotiAudio');
+  let porinotiUnlocked = false;
+  let porinotiActive = false;
+
+  if (porinotiAudio) {
+    porinotiAudio.addEventListener('ended', () => {
+      porinotiActive = false;
+      duckSpaceDrone(false);
+    });
+  }
+
+  function unlockPorinotiAudio() {
+    if (!porinotiAudio || porinotiUnlocked) return;
+    porinotiUnlocked = true;
+    try {
+      porinotiAudio.muted = true;
+      const p = porinotiAudio.play();
+      if (p && p.then) {
+        p.then(() => {
+          if (!porinotiActive) {
+            porinotiAudio.pause();
+            porinotiAudio.currentTime = 0;
+          }
+          porinotiAudio.muted = muted;
+        }).catch(() => { porinotiUnlocked = false; });
+      }
+    } catch (e) { porinotiUnlocked = false; }
+  }
 
   function duckSpaceDrone(duck) {
     if (!droneGainNode || !audioCtx) return;
-    const target = duck ? 0.018 : 0.16;
+    const target = duck ? 0.015 : 0.16;
     try {
       droneGainNode.gain.setTargetAtTime(target, audioCtx.currentTime, 0.75);
     } catch (e) {}
   }
 
   function stopPorinotiClip() {
-    if (porinotiSource) {
-      try { porinotiSource.onended = null; porinotiSource.stop(); } catch (e) {}
-      porinotiSource = null;
+    porinotiActive = false;
+    if (porinotiAudio) {
+      try {
+        porinotiAudio.pause();
+        porinotiAudio.currentTime = 0;
+      } catch (e) {}
     }
-    porinotiGainNode = null;
     duckSpaceDrone(false);
   }
 
-  function playDecodedPorinoti(buf) {
-    if (!audioCtx || !buf) return;
-    stopPorinotiClip();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const now = audioCtx.currentTime;
-    const src = audioCtx.createBufferSource();
-    src.buffer = buf;
-
-    const g = audioCtx.createGain();
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(0.76, now + 0.55);
-
-    src.connect(g);
-    g.connect(masterGain);
-    porinotiSource = src;
-    porinotiGainNode = g;
-    duckSpaceDrone(true);
-
-    src.onended = () => {
-      if (porinotiSource === src) {
-        porinotiSource = null;
-        porinotiGainNode = null;
-        duckSpaceDrone(false);
-      }
-    };
-    src.start(now);
-  }
-
   function startPorinotiClip() {
-    stopPorinotiClip();
-    if (!audioCtx) return;
-    if (voiceBuffers['porinoti']) {
-      playDecodedPorinoti(voiceBuffers['porinoti']);
-    } else if (rawVoiceData['porinoti']) {
-      audioCtx.decodeAudioData(rawVoiceData['porinoti'].slice(0))
-        .then(decoded => {
-          voiceBuffers['porinoti'] = decoded;
-          if (activeScene === 2) playDecodedPorinoti(decoded);
-        })
-        .catch(() => {});
-    } else {
-      fetch('audio/porinoti.m4a')
-        .then(r => r.ok ? r.arrayBuffer() : null)
-        .then(ab => ab ? audioCtx.decodeAudioData(ab) : null)
-        .then(decoded => {
-          if (decoded) {
-            voiceBuffers['porinoti'] = decoded;
-            if (activeScene === 2) playDecodedPorinoti(decoded);
-          }
-        })
-        .catch(() => {});
-    }
+    if (!porinotiAudio) return;
+    porinotiActive = true;
+    duckSpaceDrone(true);
+    try {
+      porinotiAudio.currentTime = 0;
+      porinotiAudio.muted = muted;
+      porinotiAudio.volume = 0.88;
+      const p = porinotiAudio.play();
+      if (p && p.catch) p.catch(() => {});
+    } catch (e) {}
   }
   const rawVoiceData = {};
   const voiceBuffers = {};
-  const VOICE_IDS = [...heroStars2025.map(h => h.id), 'moon', 'one_year', 'crescent_moon', 'porinoti'];
+  const VOICE_IDS = [...heroStars2025.map(h => h.id), 'moon', 'one_year', 'crescent_moon'];
 
   VOICE_IDS.forEach((id) => {
     fetch(`audio/${id}.m4a`)
@@ -1379,6 +1370,7 @@
     clearFinaleTimers();
     stopPorinotiClip();
     initCinemaAudio();
+    unlockPorinotiAudio();
     startSpaceDrone();
     activeScene = 1;
     journeyActive = true;
@@ -1403,6 +1395,7 @@
     clearFinaleTimers();
     stopPorinotiClip();
     initCinemaAudio();
+    unlockPorinotiAudio();
     if (pianoTimer) { clearInterval(pianoTimer); pianoTimer = null; }
     activeScene = 2;
     journeyActive = true;
@@ -1440,6 +1433,9 @@
     muteBtn.textContent = muted ? '♪ Muted' : '♪ Sound On';
     if (masterGain && audioCtx) {
       masterGain.gain.setTargetAtTime(muted ? 0 : 0.92, audioCtx.currentTime, 0.12);
+    }
+    if (porinotiAudio) {
+      porinotiAudio.muted = muted;
     }
   });
 
